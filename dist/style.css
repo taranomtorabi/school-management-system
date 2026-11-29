@@ -92,6 +92,7 @@
     --color-info: #42A5f5;
     --color-ink: #34445C;
     --color-snow: #F8FAFC;
+    --color-mist: #DDF2FF;
     --color-night: #1F2A3C;
     --color-deep: #1E1347;
     --color-royal: #5B3FD0;
@@ -572,6 +573,9 @@
   .border-gray-200 {
     border-color: var(--color-gray-200);
   }
+  .border-mist {
+    border-color: var(--color-mist);
+  }
   .border-red-200 {
     border-color: var(--color-red-200);
   }
@@ -664,6 +668,9 @@
   }
   .bg-lilac {
     background-color: var(--color-lilac);
+  }
+  .bg-mist {
+    background-color: var(--color-mist);
   }
   .bg-orange-100 {
     background-color: var(--color-orange-100);
@@ -905,6 +912,9 @@
     outline-style: none;
   }
   @media (hover: hover) {
+    .hover\:bg-mist:hover {
+      background-color: var(--color-mist);
+    }
     .hover\:bg-amber-50:hover {
       background-color: var(--color-amber-50);
     }
