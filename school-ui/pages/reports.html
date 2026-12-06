@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گزارش‌ها و آمار مدرسه</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #f7f6fa;
+      color: #393647;
+    }
+    .reports-page {
+  padding: 28px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.page-header p {
+  color: #9691a3;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.primary-btn {
+  background: #7963a9;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.report-filter {
+  display: flex;
+  gap: 16px;
+  background: white;
+  padding: 20px;
+  border: 1px solid #eeedf2;
+  border-radius: 18px;
+  margin-bottom: 24px;
+}
+
+.report-filter div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 180px;
+}
+
+.report-filter label {
+  font-size: 13px;
+  color: #777184;
+}
+
+.report-filter select {
+  padding: 11px;
+  border: 1px solid #eeedf2;
+  border-radius: 10px;
+  background: #faf9fc;
+  font-family: inherit;
+  color: #393647;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.report-stat-card {
+  background: white;
+  border: 1px solid #eeedf2;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(50, 40, 70, 0.03);
+}
+
+.report-stat-card span {
+  font-size: 26px;
+}
+
+.report-stat-card p {
+  color: #898496;
+  font-size: 13px;
+  margin: 14px 0 8px;
+}
+
+.report-stat-card h2 {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .report-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .reports-page {
+    padding: 16px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .report-filter {
+    flex-direction: column;
+  }
+
+  .report-filter div {
+    width: 100%;
+  }
+
+  .report-stats {
+    grid-template-columns: 1fr;
+  }
+}
+.report-chart-card {
+  background: white;
+  border: 1px solid #eeedf2;
+  border-radius: 20px;
+  padding: 26px;
+  margin-top: 24px;
+  box-shadow: 0 4px 15px rgba(50, 40, 70, 0.03);
+}
+
+.chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.chart-heading h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.chart-heading p {
+  color: #9691a3;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.chart-period {
+  background: #f1edfa;
+  color: #7963a9;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.subject-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.subject-row {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr) 45px;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.subject-row strong {
+  text-align: left;
+}
+
+.subject-track {
+  height: 12px;
+  background: #f2f1f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.subject-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.math-fill {
+  background: #a99bd8;
+}
+
+.science-fill {
+  background: #91cdb9;
+}
+
+.persian-fill {
+  background: #efb4c3;
+}
+
+.language-fill {
+  background: #f2c58f;
+}
+
+.study-fill {
+  background: #91bfe0;
+}
+
+@media (max-width: 600px) {
+  .report-chart-card {
+    padding: 18px;
+  }
+
+  .subject-row {
+    grid-template-columns: 60px minmax(0, 1fr) 38px;
+    gap: 8px;
+  }
+} 
+.attendance-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+  padding: 20px;
+}
+
+.attendance-donut {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #91cdb9 0% 92%,
+    #efb4c3 92% 97%,
+    #f2c58f 97% 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center strong {
+  font-size: 27px;
+  color: #393647;
+}
+
+.donut-center span {
+  color: #9691a3;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.attendance-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 150px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.legend-item strong {
+  margin-right: auto;
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.present-dot {
+  background: #91cdb9;
+}
+
+.absent-dot {
+  background: #efb4c3;
+}
+
+.late-dot {
+  background: #f2c58f;
+}
+
+@media (max-width: 600px) {
+  .attendance-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .attendance-legend {
+    width: 100%;
+  }
+} 
+.class-comparison {
+  margin-top: 24px;
+}
+
+.class-performance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.class-performance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.class-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #555064;
+  font-size: 14px;
+}
+
+.class-info strong {
+  font-weight: 600;
+}
+
+.class-info span {
+  color: #7963a9;
+  font-weight: 700;
+}
+
+.class-progress {
+  width: 100%;
+  height: 11px;
+  background: #f0eef5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.class-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.class-purple {
+  background: #a998d0;
+}
+
+.class-green {
+  background: #9dcbb5;
+}
+
+.class-pink {
+  background: #e9afc5;
+}
+
+.class-blue {
+  background: #9fc9e3;
+}
+
+@media (max-width: 600px) {
+  .class-info {
+    font-size: 12px;
+  }
+
+  .class-performance-list {
+    gap: 20px;
+  }
+} 
+  </style>
+</head>
+<body>
+
+  <div class="reports-page">
+
+  <header class="page-header">
+    <div>
+      <h1>گزارش‌ها و آمار مدرسه</h1>
+      <p>نمای کلی عملکرد و وضعیت مدرسه</p>
+    </div>
+
+    <button class="primary-btn">
+      دریافت گزارش
+    </button>
+  </header>
+
+  <section class="report-filter">
+    <div>
+      <label>بازه زمانی</label>
+      <select>
+        <option>این ماه</option>
+        <option>این هفته</option>
+        <option>این سال تحصیلی</option>
+      </select>
+    </div>
+
+    <div>
+      <label>پایه تحصیلی</label>
+      <select>
+        <option>همه پایه‌ها</option>
+        <option>اول</option>
+        <option>دوم</option>
+        <option>سوم</option>
+        <option>چهارم</option>
+        <option>پنجم</option>
+        <option>ششم</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="report-stats">
+    <div class="report-stat-card">
+      <span>👨‍🎓</span>
+      <p>تعداد دانش‌آموزان</p>
+      <h2>۴۵۰</h2>
+    </div>
+
+    <div class="report-stat-card">
+      <span>👩‍🏫</span>
+      <p>تعداد معلمان</p>
+      <h2>۳۲</h2>
+    </div>
+
+    <div class="report-stat-card">
+      <span>🏫</span>
+      <p>تعداد کلاس‌ها</p>
+      <h2>۱۸</h2>
+    </div>
+
+    <div class="report-stat-card">
+      <span>📚</span>
+      <p>میانگین نمرات</p>
+      <h2>۱۸.۲</h2>
+    </div>
+  </section>
+<section class="report-chart-card">
+  <div class="chart-heading">
+    <div>
+      <h2>عملکرد تحصیلی دانش‌آموزان</h2>
+      <p>میانگین نمرات در درس‌های مختلف</p>
+    </div>
+    <span class="chart-period">این ماه</span>
+    <section class="report-chart-card attendance-card">
+
+  <div class="chart-heading">
+    <div>
+      <h2>وضعیت حضور و غیاب</h2>
+      <p>گزارش وضعیت حضور دانش‌آموزان در این ماه</p>
+    </div>
+    <span class="chart-period">این ماه</span>
+  </div>
+
+  <div class="attendance-content">
+
+    <div class="attendance-donut">
+      <div class="donut-center">
+        <strong>۹۲٪</strong>
+        <span>حضور</span>
+      </div>
+    </div>
+
+    <div class="attendance-legend">
+
+      <div class="legend-item">
+        <span class="legend-dot present-dot"></span>
+        <span>حضور</span>
+        <strong>۹۲٪</strong>
+      </div>
+
+      <div class="legend-item">
+        <span class="legend-dot absent-dot"></span>
+        <span>غیبت</span>
+        <strong>۵٪</strong>
+      </div>
+
+      <div class="legend-item">
+        <span class="legend-dot late-dot"></span>
+        <span>تأخیر</span>
+        <strong>۳٪</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+  </div>
+
+  <div class="subject-chart">
+
+    <div class="subject-row">
+      <span>ریاضی</span>
+      <div class="subject-track">
+        <div class="subject-fill math-fill" style="width: 85%"></div>
+      </div>
+      <strong>۱۷</strong>
+    </div>
+
+    <div class="subject-row">
+      <span>علوم</span>
+      <div class="subject-track">
+        <div class="subject-fill science-fill" style="width: 92%"></div>
+      </div>
+      <strong>۱۸.۴</strong>
+    </div>
+
+    <div class="subject-row">
+      <span>فارسی</span>
+      <div class="subject-track">
+        <div class="subject-fill persian-fill" style="width: 95%"></div>
+      </div>
+      <strong>۱۹</strong>
+    </div>
+
+    <div class="subject-row">
+      <span>زبان</span>
+      <div class="subject-track">
+        <div class="subject-fill language-fill" style="width: 80%"></div>
+      </div>
+      <strong>۱۶</strong>
+    </div>
+
+    <div class="subject-row">
+      <span>مطالعات</span>
+      <div class="subject-track">
+        <div class="subject-fill study-fill" style="width: 90%"></div>
+      </div>
+      <strong>۱۸</strong>
+    </div>
+
+  </div>
+</section>
+<section class="report-chart-card class-comparison">
+
+  <div class="chart-heading">
+    <div>
+      <h2>مقایسه عملکرد کلاس‌ها</h2>
+      <p>میانگین نمرات کلاس‌های مختلف</p>
+    </div>
+    <span class="chart-period">این ماه</span>
+  </div>
+
+  <div class="class-performance-list">
+
+    <div class="class-performance-item">
+      <div class="class-info">
+        <strong>کلاس اول الف</strong>
+        <span>۱۸.۷ از ۲۰</span>
+      </div>
+      <div class="class-progress">
+        <div class="class-progress-fill class-purple" style="width: 93.5%"></div>
+      </div>
+    </div>
+
+    <div class="class-performance-item">
+      <div class="class-info">
+        <strong>کلاس دوم ب</strong>
+        <span>۱۷.۹ از ۲۰</span>
+      </div>
+      <div class="class-progress">
+        <div class="class-progress-fill class-green" style="width: 89.5%"></div>
+      </div>
+    </div>
+
+    <div class="class-performance-item">
+      <div class="class-info">
+        <strong>کلاس سوم الف</strong>
+        <span>۱۸.۳ از ۲۰</span>
+      </div>
+      <div class="class-progress">
+        <div class="class-progress-fill class-pink" style="width: 91.5%"></div>
+      </div>
+    </div>
+
+    <div class="class-performance-item">
+      <div class="class-info">
+        <strong>کلاس چهارم ب</strong>
+        <span>۱۶.۸ از ۲۰</span>
+      </div>
+      <div class="class-progress">
+        <div class="class-progress-fill class-blue" style="width: 84%"></div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+</div>
+
+</body>
+</html>
