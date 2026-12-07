@@ -140,6 +140,8 @@
                 </table>
             </div>
 
+            <p id="todayScheduleMessage" aria-live="polite"></p>
+
         </section>
 
         <!-- Schedule Notes -->
@@ -161,6 +163,82 @@
     </main>
 
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // تشخیص روز جاری بر اساس تقویم شمسی
+    const today = new Date();
+
+    const persianDate = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+        weekday: "long"
+    }).format(today);
+
+    const dayNames = [
+        "شنبه",
+        "یکشنبه",
+        "دوشنبه",
+        "سه‌شنبه",
+        "چهارشنبه",
+        "پنجشنبه",
+        "جمعه"
+    ];
+
+    const dayIndex = dayNames.findIndex(function (day) {
+        return persianDate.includes(day);
+    });
+
+    const message = document.getElementById("todayScheduleMessage");
+    const table = document.querySelector(".schedule-table");
+
+    if (dayIndex === 5 || dayIndex === 6) {
+        message.textContent = "امروز " + dayNames[dayIndex] +
+            " است؛ برای امروز برنامه کلاسی ثبت نشده است.";
+    } else if (dayIndex >= 0) {
+
+        const columnIndex = dayIndex + 1;
+
+        // مشخص کردن ستون روز جاری
+        table.querySelectorAll("tr").forEach(function (row) {
+            const cells = row.querySelectorAll("th, td");
+
+            if (cells[columnIndex]) {
+                cells[columnIndex].setAttribute("data-today", "true");
+            }
+        });
+
+        // جمع‌آوری درس‌های روز جاری
+        const lessons = [];
+
+        table.querySelectorAll("tbody tr").forEach(function (row) {
+            const cells = row.querySelectorAll("td");
+
+            if (cells[columnIndex] && !cells[columnIndex].hasAttribute("colspan")) {
+                lessons.push(cells[columnIndex].textContent.trim());
+            }
+        });
+
+        message.textContent = "برنامه امروز (" + dayNames[dayIndex] +
+            "): " + lessons.join("، ");
+    } else {
+        message.textContent = "امکان تشخیص روز جاری وجود ندارد.";
+    }
+
+});
+</script>
 
 </body>
 </html>
