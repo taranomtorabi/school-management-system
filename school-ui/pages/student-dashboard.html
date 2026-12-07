@@ -30,12 +30,12 @@
     }
 
     .sidebar {
-      width: 245px;
-      min-width: 245px;
-      background: #fff;
-      border-left: 1px solid #eeedf2;
-      padding: 25px 16px;
-    }
+  width: 245px;
+  min-width: 245px;
+  background: linear-gradient(180deg, #6541A5, #452477);
+  border-left: 1px solid #452477;
+  padding: 25px 16px;
+}
 
     .logo {
       color: #7963a9;
@@ -91,12 +91,17 @@
       transition: 0.2s;
     }
 
-    .menu a:hover,
-    .menu a.active {
-      background: #f1edfa;
-      color: #7963a9;
-      font-weight: 700;
-    }
+    .menu a:hover {
+  background: #452477;
+  color: #F8FAFC;
+  font-weight: 700;
+}
+
+.menu a.active {
+  background: #5B3FD0;
+  color: #F8FAFC;
+  font-weight: 700;
+}
 
     .main {
       flex: 1;
@@ -105,12 +110,17 @@
     }
 
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 28px;
-    }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  background: #F1EDFA;
+  padding: 20px 24px;
+  border: 1px solid #eeedf2;
+  border-radius: 18px;
+}
 
     .topbar h1 {
       font-size: 23px;
@@ -157,7 +167,7 @@
     }
 
     .card {
-      background: white;
+      background: #f1edfa;
       border: 1px solid #eeedf2;
       border-radius: 17px;
       padding: 18px;

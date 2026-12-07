@@ -22,12 +22,12 @@
     .layout { display: flex; min-height: 100vh; }
 
     .sidebar {
-      width: 245px;
-      background: #fff;
-      border-left: 1px solid #eeedf2;
-      padding: 25px 16px;
-      flex-shrink: 0;
-    }
+  width: 245px;
+  background: linear-gradient(180deg, #6541A5, #452477);
+  border-left: 1px solid #452477;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
 
     .logo {
       color: #7963a9;
@@ -37,20 +37,22 @@
       margin-bottom: 35px;
     }
 
-    .menu a {
-      display: block;
-      padding: 13px 15px;
-      margin-bottom: 8px;
-      border-radius: 12px;
-      color: #625e6d;
-      font-size: 14px;
-    }
+  .menu a {
+  display: block;
+  padding: 13px 15px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  color: #F8FAFC;
+  font-size: 14px;
+  transition: 0.2s;
+}
 
-    .menu a:hover, .menu a.active {
-      background: #f1edfa;
-      color: #7963a9;
-      font-weight: 700;
-    }
+.menu a:hover,
+.menu a.active {
+  background: #5B3FD0;
+  color: #FFFFFF;
+  font-weight: 700;
+}
 
     .main {
       flex: 1;

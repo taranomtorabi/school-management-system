@@ -22,12 +22,12 @@
     .layout { display: flex; min-height: 100vh; }
 
     .sidebar {
-      width: 245px;
-      background: #fff;
-      border-left: 1px solid #eeedf2;
-      padding: 25px 16px;
-      flex-shrink: 0;
-    }
+  width: 245px;
+  background: linear-gradient(180deg, #6541A5, #452477);
+  border-left: 1px solid #452477;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
 
     .logo {
       color: #7963a9;
@@ -57,15 +57,18 @@
       min-width: 0;
       padding: 30px;
     }
-
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  background: #F1EDFA;
+  padding: 20px 24px;
+  border: 1px solid #eeedf2;
+  border-radius: 18px;
+}
 
     h1 { font-size: 25px; margin: 0 0 7px; }
 
@@ -87,23 +90,36 @@
     }
 
     .summary-card {
-      background: #fff;
-      border: 1px solid #eeedf2;
-      border-radius: 18px;
-      padding: 20px;
-    }
+  background: #EEE9F8;
+  border: 1px solid #eeedf2;
+  border-radius: 18px;
+  padding: 20px;
+}
+.summary-card.purple {
+  background: #EEE9F8;
+}
 
-    .summary-card p {
-      margin: 0 0 10px;
-      color: #898493;
-      font-size: 13px;
-    }
+.summary-card.blue {
+  background: #E8F1FB;
+}
 
-    .summary-card strong { font-size: 27px; }
+.summary-card.green {
+  background: #E7F4ED;
+}
 
-    .purple { border-right: 4px solid #7963a9; }
-    .blue { border-right: 4px solid #8bb9e8; }
-    .green { border-right: 4px solid #8bc9a7; }
+.summary-card p {
+  margin: 0 0 10px;
+  color: #898493;
+  font-size: 13px;
+}
+
+.summary-card strong {
+  font-size: 27px;
+}
+
+.purple { background: #EEE9F8; border-right: 4px solid #7963a9; }
+.blue { background: #E8F1FB; border-right: 4px solid #8bb9e8; }
+.green { background: #E7F4ED; border-right: 4px solid #8bc9a7; }
 
     .section-title {
       font-size: 18px;
@@ -111,7 +127,7 @@
     }
 
     .table-card {
-      background: #fff;
+      background: #f1edfa;
       border: 1px solid #eeedf2;
       border-radius: 18px;
       padding: 20px;
@@ -138,7 +154,9 @@
       border-bottom: 1px solid #eeedf2;
       font-size: 13px;
     }
-
+tbody tr:hover {
+  background: #EEE9F8;
+}
     tr:last-child td { border-bottom: none; }
 
     .grade {
@@ -147,7 +165,7 @@
     }
 
     .good {
-      color: #438d62;
+      color: #39845b;
       background: #e7f6ed;
       padding: 6px 11px;
       border-radius: 20px;
@@ -156,7 +174,7 @@
     }
 
     .average {
-      color: #bd7830;
+      color: #b87522;
       background: #fff1df;
       padding: 6px 11px;
       border-radius: 20px;
@@ -190,7 +208,7 @@
       .sidebar {
         width: 100%;
         border-left: none;
-        border-bottom: 1px solid #eeedf2;
+        border-bottom: 1px solid #452477;
         padding: 15px;
       }
 
