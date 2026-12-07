@@ -911,16 +911,9 @@ img {
 /* ---------- Final Color Adjustments - Rana Design ---------- */
 
 /* بنفش تیره فقط برای دکمه اصلی و گزینه فعال منو */
-.sidebar-menu a.active,
-.parent-layout button,
-.parent-content button,
-.parent-main button {
-    background-color: var(--parent-primary);
-    color: var(--parent-white);
-}
 
+/* عنوان‌ها و اطلاعات اصلی با رنگ متن اصلی */
 .sidebar-brand h2,
-.sidebar-menu a:hover,
 .student-card h3,
 .student-profile-card h2,
 .grades-student-card h2,
@@ -933,7 +926,9 @@ img {
 .attendance-percentage strong,
 .feedback-label,
 .notice-item > div > span,
-.student-avatar {
+.student-avatar,
+.student-card > span,
+.grades-year {
     color: var(--parent-text);
 }
 
@@ -946,9 +941,17 @@ img {
     color: var(--parent-text);
 }
 
-/* پس‌زمینه ملایم برای حالت انتخاب‌نشده */
+/* رنگ ملایم برای حالت انتخاب‌نشده منو */
 .sidebar-menu a:hover {
     background: var(--parent-primary-light);
+    color: var(--parent-text);
+}
+
+/* گزینه فعال منو همیشه بنفش تیره با متن سفید بماند */
+.sidebar-menu a.active,
+.sidebar-menu a.active:hover {
+    background: var(--parent-primary);
+    color: var(--parent-white);
 }
 
 /* رنگ ملایم برای نشانگر فعالیت */
