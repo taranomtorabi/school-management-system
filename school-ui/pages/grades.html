@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کارنامه و نمرات | مدرسه هوشمند</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <span>🎓</span>
+      <h2>مدرسه هوشمند</h2>
+      <p>سامانه مدیریت مدرسه</p>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a href="admin-dashboard.html">🏠 داشبورد</a>
+      <a href="student.html">👥 مدیریت دانش‌آموزان</a>
+      <a href="teachers.html">👩🏻‍🏫 مدیریت معلمان</a>
+      <a href="classes.html">📚 مدیریت کلاس‌ها</a>
+      <a href="schedule.html">📅 برنامه کلاسی</a>
+      <a href="grades.html" class="active">📋 کارنامه و نمرات</a>
+      <a href="reports.html">📊 گزارش‌ها</a>
+      <a href="#">⚙️ تنظیمات</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="#">🚪 خروج از حساب</a>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="grades-header">
+  <div>
+    <h1>کارنامه و نمرات</h1>
+    <p>مدیریت نمرات و بررسی وضعیت تحصیلی دانش‌آموزان</p>
+  </div>
+</div>
+
+<div class="grades-summary">
+
+  <div class="grades-info-card">
+    <span>👥</span>
+    <div>
+      <h3>۳۲۰</h3>
+      <p>تعداد دانش‌آموزان</p>
+    </div>
+  </div>
+
+  <div class="grades-info-card">
+    <span>📝</span>
+    <div>
+      <h3>۱۸.۲۵</h3>
+      <p>میانگین نمرات</p>
+    </div>
+  </div>
+  <section class="grades-search-section">
+
+  <div class="grades-section-title">
+    <div>
+      <h2>جست‌وجوی کارنامه دانش‌آموز</h2>
+      <p>برای مشاهده نمرات، دانش‌آموز موردنظر را پیدا کنید</p>
+    </div>
+  </div>
+
+  <div class="grades-search-box">
+    <input
+      type="text"
+      placeholder="نام  دانش‌آموز را وارد کنید..."
+    >
+
+    <select id="gradesClassFilter">
+      <option>همه کلاس‌ها</option>
+      <option>کلاس هفتم</option>
+      <option>کلاس هشتم</option>
+      <option>کلاس نهم</option>
+    </select>
+
+    <button id="gradesSearchBtn">جست‌وجو</button>
+  </div>
+
+</section>
+<section class="grades-table-section">
+
+  <div class="grades-section-title">
+    <div>
+      <h2>جدول نمرات دانش‌آموزان</h2>
+      <p>مشاهده وضعیت تحصیلی و نمرات ثبت‌شده</p>
+    </div>
+
+    <span class="grades-term-badge">نیم‌سال اول</span>
+  </div>
+
+  <div class="grades-table-container">
+    <table class="grades-table">
+
+      <thead>
+        <tr>
+          <th>نام دانش‌آموز</th>
+          <th>کلاس</th>
+          <th>ریاضی</th>
+          <th>علوم</th>
+          <th>فارسی</th>
+          <th>زبان</th>
+          <th>معدل</th>
+          <th>وضعیت</th>
+        </tr>
+      </thead>
+
+      <tbody id="gradesTableBody">
+        <tr>
+          <td>سارا محمدی</td>
+          <td>هفتم الف</td>
+          <td>۱۹</td>
+          <td>۱۸</td>
+          <td>۲۰</td>
+          <td>۱۹</td>
+          <td>۱۹</td>
+          <td><span class="grade-status excellent">عالی</span></td>
+        </tr>
+
+        <tr>
+          <td>آرین رضایی</td>
+          <td>هفتم ب</td>
+          <td>۱۷</td>
+          <td>۱۸</td>
+          <td>۱۶</td>
+          <td>۱۸</td>
+          <td>۱۷.۲۵</td>
+          <td><span class="grade-status good">خوب</span></td>
+        </tr>
+
+        <tr>
+          <td>نیایش کریمی</td>
+          <td>هشتم الف</td>
+          <td>۲۰</td>
+          <td>۱۹</td>
+          <td>۱۹</td>
+          <td>۲۰</td>
+          <td>۱۹.۵</td>
+          <td><span class="grade-status excellent">عالی</span></td>
+        </tr>
+
+        <tr>
+          <td>پارسا احمدی</td>
+          <td>نهم ب</td>
+          <td>۱۳</td>
+          <td>۱۵</td>
+          <td>۱۴</td>
+          <td>۱۶</td>
+          <td>۱۴.۵</td>
+          <td><span class="grade-status average">متوسط</span></td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+</section>
+<section class="student-grade-details">
+
+  <div class="grades-section-title">
+    <div>
+      <h2>خلاصه کارنامه دانش‌آموز</h2>
+      <p>نمای کلی عملکرد تحصیلی دانش‌آموز منتخب</p>
+    </div>
+    <span class="grades-term-badge"id="selectedStudentName">سارا محمدی</span>
+  </div>
+
+  <div class="grade-details-grid">
+
+    <div class="grade-detail-card">
+      <span>🎓</span>
+      <p>معدل کل</p>
+      <h3>۱۹</h3>
+    </div>
+
+    <div class="grade-detail-card">
+      <span>🌟</span>
+      <p>بهترین درس</p>
+      <h3>فارسی</h3>
+    </div>
+
+    <div class="grade-detail-card">
+      <span>📚</span>
+      <p>نیازمند توجه</p>
+      <h3>علوم</h3>
+    </div>
+
+    <div class="grade-detail-card">
+      <span>🏆</span>
+      <p>وضعیت تحصیلی</p>
+      <h3>عالی</h3>
+    </div>
+
+  </div>
+
+</section>
+
+  <div class="grades-info-card">
+    <span>🏆</span>
+    <div>
+      <h3>۸۶</h3>
+      <p>دانش‌آموزان ممتاز</p>
+    </div>
+  </div>
+
+</div>
+
+  </main>
+
+</div>
+<script src="../assets/js/admin.js"></script>
+
+</body>
+</html>

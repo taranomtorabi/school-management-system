@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برنامه هفتگی دانش‌آموز</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', sans-serif;
+      background: #f7f6fa;
+      color: #393647;
+    }
+    .layout { display: flex; min-height: 100vh; }
+    aside {
+      width: 235px;
+      background: linear-gradient(180deg, #6541A5, #452477);
+      border-left: 1px solid #eeedf2;
+      padding: 24px 16px;
+      flex-shrink: 0;
+    }
+    .logo { font-size: 19px; font-weight: 800; color: #7963a9; margin-bottom: 30px; }
+    nav a {
+  display: block;
+  text-decoration: none;
+  color: #F8FAFC;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+  background: #5B3FD0;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+    main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+  background: #F7F6FA;
+}
+    .topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+  background: #F1EDFA;
+  padding: 20px 24px;
+  border: 1px solid #eeedf2;
+  border-radius: 18px;
+}
+    .muted { color: #858091; font-size: 13px; }
+    .card {
+      background: #f1edfa;
+      border: 1px solid #eeedf2;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: center; }
+    th {
+  background: #EEE9F8;
+  color: #7963A9;
+  padding: 15px 10px;
+  font-size: 13px;
+}
+td {
+  padding: 15px 10px;
+  border-bottom: 1px solid #eeedf2;
+  font-size: 13px;
+}
+
+tbody tr:hover {
+  background: #EEE9F8;
+}
+    td { padding: 14px 10px; border-bottom: 1px solid #eeedf2; font-size: 13px; }
+    .subject {
+      display: block;
+      background: #f1edfa;
+      color: #7963a9;
+      padding: 9px 5px;
+      border-radius: 10px;
+      margin: 3px 0;
+      font-weight: 600;
+    }
+    .green { background: #E7F4ED; color: #39845B; }
+.blue { background: #E8F1FB; color: #527DA8; }
+.pink { background: #F9EAF0; color: #B84D70; }
+.orange { background: #FFF1DF; color: #B87522; }
+    .back {
+      text-decoration: none;
+      color: white;
+      background: #7963a9;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+    }
+    @media (max-width: 750px) {
+  .layout {
+    display: block;
+  }
+
+  aside {
+    width: auto;
+    border-left: none;
+    border-bottom: 1px solid #452477;
+    padding: 15px;
+  }
+
+  nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  nav a {
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  main {
+    padding: 20px 14px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside>
+    <div class="logo">مدرسه من ✦</div>
+    <nav>
+      <a href="student-dashboard.html">🏠 داشبورد</a>
+      <a href="student-schedule.html" class="active">📅 برنامه هفتگی</a>
+      <a href="student-homework.html">📝 تکالیف</a>
+      <a href="student-grades.html">📊 نمرات و کارنامه</a>
+      <a href="student-attendance.html">✅ حضور و غیاب</a>
+      <a href="student-profile.html">👤 پروفایل</a>
+      <a href="student-announcements.html">📢 اطلاعیه‌ها و پیام‌ها</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div>
+        <h1>برنامه هفتگی من 📅</h1>
+        <p class="muted">برنامه کلاس‌ها و ساعت برگزاری درس‌ها</p>
+      </div>
+      <a class="back" href="student-dashboard.html">بازگشت به داشبورد</a>
+    </header>
+
+    <section class="card">
+      <h2>برنامه کلاس‌ها</h2>
+      <p class="muted">برنامه نمونه آموزشی</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ساعت</th>
+              <th>شنبه</th>
+              <th>یکشنبه</th>
+              <th>دوشنبه</th>
+              <th>سه‌شنبه</th>
+              <th>چهارشنبه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>۸ تا ۹:۳۰</td>
+              <td><span class="subject">ریاضی</span></td>
+              <td><span class="subject green">فیزیک</span></td>
+              <td><span class="subject blue">شیمی</span></td>
+              <td><span class="subject pink">زبان</span></td>
+              <td><span class="subject orange">ادبیات</span></td>
+            </tr>
+            <tr>
+              <td>۱۰ تا ۱۱:۳۰</td>
+              <td><span class="subject blue">فیزیک</span></td>
+              <td><span class="subject pink">زیست</span></td>
+              <td><span class="subject">ریاضی</span></td>
+              <td><span class="subject green">ورزش</span></td>
+              <td><span class="subject">شیمی</span></td>
+            </tr>
+            <tr>
+              <td>۱۲ تا ۱۳:۳۰</td>
+              <td><span class="subject orange">ادبیات</span></td>
+              <td><span class="subject">ریاضی</span></td>
+              <td><span class="subject pink">زیست</span></td>
+              <td><span class="subject blue">فیزیک</span></td>
+              <td><span class="subject green">هنر</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>یادآوری برنامه</h2>
+      <p class="muted">برای حضور به‌موقع، ساعت شروع هر کلاس را بررسی کن.</p>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>

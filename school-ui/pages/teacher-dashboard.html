@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد معلم | مدرسه هوشمند</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * { font-family: 'Vazirmatn', sans-serif; }
+
+    body {
+      margin: 0;
+      background: #F7F8FC;
+      color: #303044;
+    }
+
+    .teacher-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .teacher-sidebar {
+      width: 250px;
+      background: #fff;
+      border-left: 1px solid #EAEBF2;
+      padding: 25px 16px;
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 10;
+    }
+
+    .teacher-logo {
+      font-size: 19px;
+      font-weight: 800;
+      color: #5947C8;
+      text-align: center;
+      padding: 8px 0 30px;
+    }
+
+    .teacher-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      margin-bottom: 7px;
+      border-radius: 12px;
+      color: #77788D;
+      font-size: 13px;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .teacher-menu a:hover,
+    .teacher-menu a.active {
+      background: #F0EDFF;
+      color: #5947C8;
+      font-weight: 700;
+    }
+
+    .teacher-main {
+      width: calc(100% - 250px);
+      margin-right: 250px;
+      padding: 28px;
+    }
+
+    .teacher-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      gap: 15px;
+    }
+
+    .teacher-card {
+      background: white;
+      border: 1px solid #EAEBF2;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(40,40,80,.035);
+    }
+
+    .teacher-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      margin-bottom: 15px;
+    }
+
+    .teacher-content-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid #F0F0F5;
+      font-size: 13px;
+    }
+
+    .schedule-item:last-child { border-bottom: 0; }
+
+    .subject-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 7px;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #F0F0F5;
+      font-size: 12px;
+    }
+
+    .activity-item:last-child { border: 0; }
+
+    .teacher-welcome {
+      background: linear-gradient(110deg, #F0EDFF, #E8F7F5);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .teacher-btn {
+      background: #5947C8;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    @media(max-width: 1000px) {
+      .teacher-stats { grid-template-columns: repeat(2, 1fr); }
+      .teacher-content-grid { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 700px) {
+      .teacher-sidebar {
+        width: 210px;
+        transform: translateX(100%);
+      }
+      .teacher-main {
+        width: 100%;
+        margin-right: 0;
+        padding: 16px;
+      }
+      .teacher-welcome { align-items: flex-start; }
+    }
+
+    @media(max-width: 420px) {
+      .teacher-stats { grid-template-columns: 1fr 1fr; }
+      .teacher-card { padding: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="teacher-layout">
+
+  <aside class="teacher-sidebar">
+  <div class="teacher-logo">🎓 مدرسه هوشمند</div>
+
+    <nav class="teacher-menu">
+      <a href="teacher-dashboard.html" class="active">🏠 داشبورد</a>
+      <a href="teacher-classes.html">📚 کلاس‌های من</a>
+      <a href="teacher-attendance.html">📋 حضور و غیاب</a>
+      <a href="teacher-grades.html">📝 ثبت نمرات</a>
+      <a href="teacher-schedule.html">📅 برنامه هفتگی</a>
+      <a href="teacher-messages.html">💬 پیام‌ها</a>
+      <a href="teacher-profile.html">👤 پروفایل من</a>
+    </nav>
+  </aside>
+
+  <main class="teacher-main">
+
+    <header class="teacher-topbar">
+      <div>
+        <h1 class="text-xl font-bold">داشبورد معلم</h1>
+        <p class="text-xs text-gray-500 mt-2">مدیریت فعالیت‌های آموزشی</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="teacher-card" style="padding:10px">🔔</button>
+        <div class="text-left">
+          <p class="text-sm font-bold">مریم احمدی</p>
+          <p class="text-xs text-gray-500">دبیر ریاضی</p>
+        </div>
+        <div class="rounded-full bg-purple-100 p-3">👩🏻‍🏫</div>
+      </div>
+    </header>
+
+    <section class="teacher-welcome">
+      <div>
+        <h2 class="text-lg font-bold mb-2">سلام، خانم احمدی! 🌷</h2>
+        <p class="text-sm text-gray-600">
+          به پنل آموزشی خودتون خوش اومدید.
+        </p>
+        <p class="text-xs text-gray-500 mt-3">
+          امروز رو با یک روز آموزشی عالی شروع کنید.
+        </p>
+      </div>
+      <div class="text-5xl">📖</div>
+    </section>
+
+    <section class="teacher-stats">
+
+      <div class="teacher-card">
+        <div class="stat-icon" style="background:#F0EDFF">📚</div>
+        <p class="text-xs text-gray-500">کلاس‌های من</p>
+        <h2 class="text-2xl font-bold mt-2">۴</h2>
+        <p class="text-xs text-gray-400 mt-2">کلاس فعال</p>
+      </div>
+
+      <div class="teacher-card">
+        <div class="stat-icon" style="background:#E4F7F1">👥</div>
+        <p class="text-xs text-gray-500">دانش‌آموزان</p>
+        <h2 class="text-2xl font-bold mt-2">۱۲۸</h2>
+        <p class="text-xs text-gray-400 mt-2">در تمام کلاس‌ها</p>
+      </div>
+
+      <div class="teacher-card">
+        <div class="stat-icon" style="background:#FFF1E7">📝</div>
+        <p class="text-xs text-gray-500">تکالیف بررسی‌نشده</p>
+        <h2 class="text-2xl font-bold mt-2">۱۲</h2>
+        <p class="text-xs text-gray-400 mt-2">نیازمند بررسی</p>
+      </div>
+
+      <div class="teacher-card">
+        <div class="stat-icon" style="background:#E9F5FC">⭐</div>
+        <p class="text-xs text-gray-500">میانگین نمرات</p>
+        <h2 class="text-2xl font-bold mt-2">۱۷.۸</h2>
+        <p class="text-xs text-gray-400 mt-2">عملکرد کلاس‌ها</p>
+      </div>
+
+    </section>
+
+    <section class="teacher-content-grid">
+
+      <div class="teacher-card">
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="font-bold text-sm">برنامه کلاس‌های امروز</h3>
+          <a href="teacher-schedule.html" class="text-xs text-purple-600">مشاهده برنامه</a>
+        </div>
+
+        <div class="schedule-item">
+          <span><span class="subject-dot" style="background:#A99AEF"></span>ریاضی - هفتم الف</span>
+          <span class="text-gray-500">۸:۰۰ تا ۸:۴۵</span>
+        </div>
+
+        <div class="schedule-item">
+          <span><span class="subject-dot" style="background:#8DD8C2"></span>ریاضی - هشتم الف</span>
+          <span class="text-gray-500">۹:۰۰ تا ۹:۴۵</span>
+        </div>
+
+        <div class="schedule-item">
+          <span><span class="subject-dot" style="background:#F2BFA8"></span>ریاضی - نهم ب</span>
+          <span class="text-gray-500">۱۰:۰۰ تا ۱۰:۴۵</span>
+        </div>
+
+        <div class="schedule-item">
+          <span><span class="subject-dot" style="background:#A9D9ED"></span>ریاضی - هفتم ب</span>
+          <span class="text-gray-500">۱۱:۰۰ تا ۱۱:۴۵</span>
+        </div>
+      </div>
+
+      <div class="teacher-card">
+        <h3 class="font-bold text-sm mb-3">فعالیت‌های اخیر</h3>
+
+        <div class="activity-item">
+          <span class="text-xl">📝</span>
+          <div>
+            <p class="font-semibold">ثبت نمرات ریاضی</p>
+            <p class="text-gray-400 mt-1">کلاس هفتم الف</p>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <span class="text-xl">📋</span>
+          <div>
+            <p class="font-semibold">ثبت حضور و غیاب</p>
+            <p class="text-gray-400 mt-1">کلاس هشتم الف</p>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <span class="text-xl">📚</span>
+          <div>
+            <p class="font-semibold">تکلیف جدید</p>
+            <p class="text-gray-400 mt-1">تمرین فصل سوم ریاضی</p>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <span class="text-xl">💬</span>
+          <div>
+            <p class="font-semibold">پیام جدید</p>
+            <p class="text-gray-400 mt-1">یک پیام دریافت کردید</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="teacher-card mt-5">
+      <div class="flex justify-between items-center flex-wrap gap-3">
+        <div>
+          <h3 class="font-bold text-sm">دسترسی سریع</h3>
+          <p class="text-xs text-gray-500 mt-2">امکانات پرکاربرد پنل معلم</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="teacher-attendance.html" class="teacher-btn">ثبت حضور و غیاب</a>
+          <a href="teacher-grades.html" class="teacher-btn">ثبت نمرات</a>
+          <a href="teacher-classes.html" class="teacher-btn">کلاس‌های من</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../assets/js/teacher.js"></script>
+</body>
+</html>

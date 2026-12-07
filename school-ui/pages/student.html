@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت دانش‌آموزان</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-[#f5f6fb] text-gray-800">
+
+  <div class="dashboard-wrapper">
+
+    <aside class="admin-sidebar">
+
+      <div class="sidebar-logo">
+        <span>🎓</span>
+        <h2>مدرسه هوشمند</h2>
+        <p>سامانه مدیریت مدرسه</p>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="admin-dashboard.html">🏠 داشبورد</a>
+        <a href="student.html" class="active">👥 مدیریت دانش‌آموزان</a>
+        <a href="teachers.html">👩🏻‍🏫 مدیریت معلمان</a>
+        <a href="classes.html">📚 مدیریت کلاس‌ها</a>
+        <a href="#">📅 برنامه کلاسی</a>
+        <a href="#">📋 کارنامه و نمرات</a>
+        <a href="reports.html">📊 گزارش‌ها</a>
+        <a href="#">⚙️ تنظیمات</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="#">🚪 خروج از حساب</a>
+      </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+    <!-- عنوان صفحه -->
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl font-bold mb-2">مدیریت دانش‌آموزان</h1>
+        <p class="text-gray-500 text-sm">
+          اطلاعات و وضعیت تحصیلی دانش‌آموزان مدرسه
+        </p>
+      </div>
+
+      <button class="bg-[#6256b5] text-white px-5 py-3 rounded-xl">
+        + افزودن دانش‌آموز
+      </button>
+    </div>
+
+    <!-- کارت‌های آماری -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <p class="text-gray-500 text-sm mb-3">کل دانش‌آموزان</p>
+        <h2 class="text-3xl font-bold">۴۸۰</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <p class="text-gray-500 text-sm mb-3">دانش‌آموزان فعال</p>
+        <h2 class="text-3xl font-bold text-emerald-600">۴۵۲</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <p class="text-gray-500 text-sm mb-3">در انتظار ثبت‌نام</p>
+        <h2 class="text-3xl font-bold text-orange-500">۲۸</h2>
+      </div>
+
+    </section>
+
+    <!-- جستجو و فیلتر -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm mb-6">
+
+      <div class="flex flex-wrap gap-4">
+
+        <input
+          type="text"
+          placeholder="جستجوی نام دانش‌آموز..."
+          class="flex-1 min-w-[200px] border border-gray-200 rounded-xl px-4 py-3 outline-none"
+        >
+
+        <select class="border border-gray-200 rounded-xl px-4 py-3">
+          <option>همه پایه‌ها</option>
+          <option>دهم</option>
+          <option>یازدهم</option>
+          <option>دوازدهم</option>
+        </select>
+
+        <select class="border border-gray-200 rounded-xl px-4 py-3">
+          <option>همه وضعیت‌ها</option>
+          <option>فعال</option>
+          <option>در انتظار</option>
+        </select>
+
+      </div>
+
+    </section>
+
+    <!-- جدول دانش‌آموزان -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm">
+
+      <h2 class="font-bold text-lg mb-5">فهرست دانش‌آموزان</h2>
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full text-sm text-right">
+
+          <thead class="bg-[#f5f3fc] text-gray-600">
+            <tr>
+              <th class="p-4 rounded-r-xl">نام دانش‌آموز</th>
+              <th class="p-4">کد دانش‌آموزی</th>
+              <th class="p-4">پایه تحصیلی</th>
+              <th class="p-4">کلاس</th>
+              <th class="p-4">وضعیت</th>
+              <th class="p-4 rounded-l-xl">عملیات</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-100">
+
+            <tr>
+              <td class="p-4 font-medium">سارا محمدی</td>
+              <td class="p-4">۱۴۰۲۱</td>
+              <td class="p-4">دهم</td>
+              <td class="p-4">تجربی</td>
+              <td class="p-4">
+                <span class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full">
+                  فعال
+                </span>
+              </td>
+              <td class="p-4 text-purple-600">مشاهده</td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-medium">علی رضایی</td>
+              <td class="p-4">۱۴۰۲۲</td>
+              <td class="p-4">یازدهم</td>
+              <td class="p-4">ریاضی</td>
+              <td class="p-4">
+                <span class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full">
+                  فعال
+                </span>
+              </td>
+              <td class="p-4 text-purple-600">مشاهده</td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-medium">نیلوفر احمدی</td>
+              <td class="p-4">۱۴۰۲۳</td>
+              <td class="p-4">دوازدهم</td>
+              <td class="p-4">تجربی</td>
+              <td class="p-4">
+                <span class="bg-orange-50 text-orange-600 px-3 py-1 rounded-full">
+                  در انتظار
+                </span>
+              </td>
+              <td class="p-4 text-purple-600">مشاهده</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+    </section>
+
+  </main>
+  </div>
+
+</body>
+<script src="..//assets/js/admin.js"></script>
+</html>

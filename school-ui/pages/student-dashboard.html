@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد دانش‌آموز</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', sans-serif;
+      background: #f7f6fa;
+      color: #393647;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+  width: 245px;
+  min-width: 245px;
+  background: linear-gradient(180deg, #6541A5, #452477);
+  border-left: 1px solid #452477;
+  padding: 25px 16px;
+}
+
+    .logo {
+      color: #7963a9;
+      font-size: 21px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .student-info {
+      background: #f1edfa;
+      padding: 15px 10px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .avatar {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: #7963a9;
+      color: white;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .student-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .student-info small {
+      color: #777184;
+      font-size: 12px;
+    }
+
+    .menu-title {
+      color: #9993a5;
+      font-size: 12px;
+      margin: 20px 10px 10px;
+    }
+
+    .menu a {
+      display: block;
+      padding: 12px 14px;
+      margin: 5px 0;
+      border-radius: 11px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .menu a:hover {
+  background: #452477;
+  color: #F8FAFC;
+  font-weight: 700;
+}
+
+.menu a.active {
+  background: #5B3FD0;
+  color: #F8FAFC;
+  font-weight: 700;
+}
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px;
+    }
+
+    .topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  background: #F1EDFA;
+  padding: 20px 24px;
+  border: 1px solid #eeedf2;
+  border-radius: 18px;
+}
+
+    .topbar h1 {
+      font-size: 23px;
+      margin: 0 0 6px;
+    }
+
+    .muted {
+      color: #898494;
+      font-size: 13px;
+    }
+
+    .date {
+      background: white;
+      border: 1px solid #eeedf2;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 13px;
+    }
+
+    .welcome {
+      background: linear-gradient(120deg, #7963a9, #a18bc9);
+      color: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 22px;
+    }
+
+    .welcome h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .welcome p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: #f1edfa;
+      border: 1px solid #eeedf2;
+      border-radius: 17px;
+      padding: 18px;
+    }
+
+    .stat-label {
+      color: #858091;
+      font-size: 13px;
+    }
+
+    .stat-number {
+      font-size: 25px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .purple { border-top: 4px solid #7963a9; }
+    .green { border-top: 4px solid #8bc9a6; }
+    .blue { border-top: 4px solid #8bb9e8; }
+    .orange { border-top: 4px solid #f0b77e; }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin: 0 0 17px;
+    }
+
+    .lesson,
+    .homework-item,
+    .announcement {
+      padding: 13px 0;
+      border-bottom: 1px solid #f0eef3;
+    }
+
+    .lesson:last-child,
+    .homework-item:last-child,
+    .announcement:last-child {
+      border-bottom: none;
+    }
+
+    .lesson strong,
+    .homework-item strong,
+    .announcement strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .lesson span,
+    .homework-item span,
+    .announcement span {
+      color: #898494;
+      font-size: 12px;
+    }
+
+    .status{
+      display: inline-block;
+      background: #e9f6ee;
+      color: #42865c;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .status.pending {
+      background: #fff1df;
+      color: #b77832;
+    }
+
+    .notice {
+      background: #f1edfa;
+      border-radius: 13px;
+      padding: 13px;
+      color: #65558a;
+      font-size: 12px;
+      line-height: 2;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 950px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+        border-left: none;
+        border-bottom: 1px solid #eeedf2;
+      }
+
+      .logo {
+        margin-bottom: 15px;
+      }
+
+      .student-info {
+        display: none;
+      }
+
+      .menu-title {
+        display: none;
+      }
+
+      .menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+        padding-bottom: 5px;
+      }
+
+      .menu a {
+        white-space: nowrap;
+        margin: 0;
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+
+      .main {
+        padding: 18px 14px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topbar h1 {
+        font-size: 20px;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      .stat-number {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="logo">مدرسه من</div>
+
+      <div class="student-info">
+        <div class="avatar">س</div>
+        <strong>سارا محمدی</strong>
+        <small>دانش‌آموز پایه دهم</small>
+      </div>
+
+      <div class="menu-title">منوی دانش‌آموز</div>
+
+      <nav class="menu">
+        <a href="student-dashboard.html" class="active">🏠 داشبورد</a>
+        <a href="student-schedule.html">📅 برنامه هفتگی</a>
+        <a href="student-homework.html">📝 تکالیف</a>
+        <a href="student-grades.html">📊 نمرات</a>
+        <a href="student-attendance.html">✅ حضور و غیاب</a>
+        <a href="student-profile.html">👤 پروفایل</a>
+        <a href="student-announcements.html">📢 اطلاعیه‌ها</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1>داشبورد دانش‌آموز</h1>
+          <div class="muted">خلاصه‌ای از وضعیت تحصیلی شما</div>
+        </div>
+        <div class="date">پنل دانش‌آموز</div>
+      </header>
+
+      <section class="welcome">
+        <h2>سلام، سارا محمدی 🌸</h2>
+        <p>به پنل دانش‌آموزی خوش آمدی. امیدواریم روز خوبی داشته باشی.</p>
+      </section>
+
+      <section class="stats">
+        <div class="card purple">
+          <div class="stat-label">معدل کل</div>
+          <div class="stat-number">۱۸٫۷۵</div>
+        </div>
+
+        <div class="card green">
+          <div class="stat-label">درصد حضور</div>
+          <div class="stat-number">۹۶٪</div>
+        </div>
+
+        <div class="card orange">
+          <div class="stat-label">تکالیف باقی‌مانده</div>
+          <div class="stat-number">۳</div>
+        </div>
+
+        <div class="card blue">
+          <div class="stat-label">امتیاز انضباطی</div>
+          <div class="stat-number">۹۵</div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+
+        <div class="card">
+          <h3>📚 برنامه کلاسی امروز</h3>
+
+          <div class="lesson">
+            <strong>ریاضی</strong>
+            <span>ساعت ۸:۰۰ تا ۹:۳۰ | کلاس ۱۰۱</span>
+          </div>
+
+          <div class="lesson">
+            <strong>علوم تجربی</strong>
+            <span>ساعت ۹:۴۵ تا ۱۱:۱۵ | کلاس ۱۰۱</span>
+          </div>
+
+          <div class="lesson">
+            <strong>زبان انگلیسی</strong>
+            <span>ساعت ۱۱:۳۰ تا ۱۲:۱۵ | کلاس ۱۰۱</span>
+          </div>
+
+          <div class="notice">
+          برای مشاهده برنامه کامل هفته،وارد بخش برنامه هفتگی شو. 
+            <br>
+            <a href="student-schedule.html"><strong>مشاهده برنامه هفتگی ←</strong></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📝 تکالیف اخیر</h3>
+
+          <div class="homework-item">
+            <strong>تمرین فصل سوم ریاضی</strong>
+            <span>مهلت تحویل: ۲۰ آذر</span>
+            <br>
+            <span class="status pending">در انتظار انجام</span>
+          </div>
+
+          <div class="homework-item">
+            <strong>تحقیق علوم</strong>
+            <span>مهلت تحویل: ۲۲ آذر</span>
+            <br>
+            <span class="status">انجام شده</span>
+          </div>
+
+          <div class="homework-item">
+            <strong>تمرین زبان انگلیسی</strong>
+            <span>مهلت تحویل: ۲۴ آذر</span>
+            <br>
+            <span class="status pending">در انتظار انجام</span>
+          </div>
+
+          <div class="notice">
+            <a href="student-homework.html"><strong>مشاهده همه تکالیف ←</strong></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📢 اطلاعیه‌های مدرسه</h3>
+
+          <div class="announcement">
+            <strong>برگزاری آزمون ریاضی</strong>
+            <span>آزمون فصل سوم هفته آینده برگزار می‌شود.</span>
+          </div>
+
+          <div class="announcement">
+            <strong>جلسه اولیا و مربیان</strong>
+            <span>زمان جلسه از طریق مدرسه اعلام خواهد شد.</span>
+          </div>
+
+          <div class="notice">
+            <a href="student-announcements.html"><strong>مشاهده همه اطلاعیه‌ها ←</strong></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⭐ وضعیت تحصیلی</h3>
+
+          <div class="lesson">
+            <strong>وضعیت نمرات</strong>
+            <span>برای مشاهده جزئیات نمرات وارد بخش مربوطه شو.</span>
+            <br>
+            <a href="student-grades.html"><span class="status">مشاهده نمرات</span></a>
+          </div>
+
+          <div class="lesson">
+            <strong>وضعیت حضور و غیاب</strong>
+            <span>گزارش حضور و غیاب خود را بررسی کن.</span>
+            <br>
+            <a href="student-attendance.html"><span class="status">مشاهده گزارش</span></a>
+          </div>
+
+          <div class="lesson">
+            <strong>اطلاعات شخصی</strong>
+            <span>مشاهده اطلاعات پروفایل دانش‌آموزی.</span>
+            <br>
+            <a href="student-profile.html"><span class="status">مشاهده پروفایل</span></a>
+          </div>
+        </div>
+
+      </section>
+
+      <p class="muted" style="text-align:center; margin-top:25px;">
+        اطلاعات نمایش‌داده‌شده نمونه هستند.
+      </p>
+
+    </main>
+  </div>
+</body>
+</html>
