@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تکالیف و فعالیت‌ها | پنل والدین</title>
+    <link rel="stylesheet" href="../assets/css/parent.css">
+</head>
+<body>
+
+<div class="parent-layout">
+
+    <aside class="parent-sidebar">
+        <div class="sidebar-brand">
+            <h2>پنل والدین</h2>
+            <p>سامانه مدیریت مدرسه</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="parent-dashboard.html">داشبورد</a>
+            <a href="parent-student.html">وضعیت تحصیلی فرزند</a>
+            <a href="parent-grades.html">کارنامه و نمرات</a>
+            <a href="parent-attendance.html">حضور و غیاب</a>
+            <a href="parent-schedule.html">برنامه هفتگی</a>
+            <a href="parent-homework.html" class="active">تکالیف و فعالیت‌ها</a>
+            <a href="#">اطلاعیه‌های مدرسه</a>
+            <a href="#">ارتباط با معلمان</a>
+            <a href="#">پروفایل و تنظیمات</a>
+        </nav>
+    </aside>
+
+    <main class="parent-main">
+
+        <header class="parent-topbar">
+            <div>
+                <h1>تکالیف و فعالیت‌ها</h1>
+                <p>پیگیری تکالیف و فعالیت‌های آموزشی فرزند</p>
+            </div>
+            <div class="parent-user">
+                <span>خوش آمدید، والد گرامی</span>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>وضعیت تکالیف دانش‌آموز</h2>
+            <p>در این بخش می‌توانید تکالیف ثبت‌شده و مهلت انجام آن‌ها را مشاهده کنید.</p>
+        </section>
+
+        <section class="student-card">
+            <div>
+                <h3>اطلاعات دانش‌آموز</h3>
+                <p>نام: آرش محمدی</p>
+                <p>پایه: هشتم | کلاس: ۸/۲</p>
+            </div>
+            <span>سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+        </section>
+
+        <section class="statistics-grid">
+
+            <article class="stat-card">
+                <h3>کل تکالیف</h3>
+                <p>۱۲</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>انجام شده</h3>
+                <p>۸</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>در حال انجام</h3>
+                <p>۲</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>انجام نشده</h3>
+                <p>۲</p>
+            </article>
+
+        </section>
+
+        <section class="activity-card">
+            <div class="section-heading">
+                <h2>فهرست تکالیف</h2>
+                <p>آخرین تکالیف ثبت‌شده توسط معلمان</p>
+            </div>
+
+            <div class="schedule-table-wrapper">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>عنوان تکلیف</th>
+                            <th>درس</th>
+                            <th>معلم</th>
+                            <th>مهلت تحویل</th>
+                            <th>وضعیت</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>حل تمرین صفحه ۴۵</td>
+                            <td>ریاضی</td>
+                            <td>آقای احمدی</td>
+                            <td>۱۴۰۵/۰۹/۱۲</td>
+                            <td><span class="status-completed">انجام شده</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>تحقیق درباره سلول‌ها</td>
+                            <td>علوم</td>
+                            <td>خانم رضایی</td>
+                            <td>۱۴۰۵/۰۹/۱۴</td>
+                            <td><span class="status-pending">در حال انجام</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>نوشتن درس پنجم</td>
+                            <td>فارسی</td>
+                            <td>خانم کریمی</td>
+                            <td>۱۴۰۵/۰۹/۱۵</td>
+                            <td><span class="status-completed">انجام شده</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>تمرین لغات درس سوم</td>
+                            <td>زبان انگلیسی</td>
+                            <td>آقای محمدی</td>
+                            <td>۱۴۰۵/۰۹/۱۷</td>
+                            <td><span class="status-pending">در حال انجام</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>حل سوالات فصل دوم</td>
+                            <td>ریاضی</td>
+                            <td>آقای احمدی</td>
+                            <td>۱۴۰۵/۰۹/۱۸</td>
+                            <td><span class="status-not-done">انجام نشده</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="activity-card">
+            <h2>فعالیت‌های آموزشی اخیر</h2>
+
+            <ul>
+                <li>ثبت تکلیف جدید درس علوم توسط معلم</li>
+                <li>تکمیل تمرین‌های درس ریاضی</li>
+                <li>ثبت فعالیت کلاسی درس فارسی</li>
+            </ul>
+        </section>
+
+        <footer class="parent-footer">
+            <p>سامانه مدیریت مدرسه | پنل والدین</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
