@@ -61,16 +61,18 @@
             <span>حساب کاربری فعال</span>
         </section>
 
+        <!-- اطلاعات شخصی -->
         <section class="student-info-section">
             <div class="section-heading">
                 <h2>اطلاعات شخصی</h2>
                 <p>مشخصات والد یا سرپرست دانش‌آموز</p>
             </div>
 
-            <div class="profile-info">
+            <div class="profile-info" id="profileInfo">
+
                 <div>
                     <label>نام و نام خانوادگی</label>
-                    <p>علی محمدی</p>
+                    <p id="parentName">علی محمدی</p>
                 </div>
 
                 <div>
@@ -80,12 +82,12 @@
 
                 <div>
                     <label>شماره تماس</label>
-                    <p>۰۹۱۲۱۲۳۴۵۶۷</p>
+                    <p id="parentPhone">۰۹۱۲۱۲۳۴۵۶۷</p>
                 </div>
 
                 <div>
                     <label>ایمیل</label>
-                    <p>example@email.com</p>
+                    <p id="parentEmail">example@email.com</p>
                 </div>
 
                 <div>
@@ -97,9 +99,36 @@
                     <label>وضعیت حساب</label>
                     <p>فعال</p>
                 </div>
+
+            </div>
+
+            <button type="button" id="editProfileBtn">ویرایش اطلاعات</button>
+
+            <div id="editProfileForm" hidden>
+
+                <div>
+                    <label for="editName">نام و نام خانوادگی</label>
+                    <input type="text" id="editName" value="علی محمدی">
+                </div>
+
+                <div>
+                    <label for="editPhone">شماره تماس</label>
+                    <input type="tel" id="editPhone" value="09121234567">
+                </div>
+
+                <div>
+                    <label for="editEmail">ایمیل</label>
+                    <input type="email" id="editEmail" value="example@email.com">
+                </div>
+
+                <button type="button" id="saveProfileBtn">ذخیره تغییرات</button>
+                <button type="button" id="cancelEditBtn">انصراف</button>
+
+                <p id="profileMessage" aria-live="polite"></p>
             </div>
         </section>
 
+        <!-- اطلاعات فرزند -->
         <section class="student-info-section">
             <div class="section-heading">
                 <h2>اطلاعات فرزند</h2>
@@ -119,6 +148,7 @@
             </div>
         </section>
 
+        <!-- تنظیمات اعلان‌ها -->
         <section class="student-info-section">
             <div class="section-heading">
                 <h2>تنظیمات اعلان‌ها</h2>
@@ -132,7 +162,10 @@
                         <h3>اطلاع‌رسانی نمرات</h3>
                         <p>اعلان مربوط به ثبت نمرات جدید</p>
                     </div>
-                    <span>فعال</span>
+                    <label>
+                        <input type="checkbox" class="notification-toggle" data-key="grades" checked>
+                        فعال
+                    </label>
                 </div>
 
                 <div class="profile-setting">
@@ -140,7 +173,10 @@
                         <h3>اطلاع‌رسانی حضور و غیاب</h3>
                         <p>اعلان مربوط به وضعیت حضور دانش‌آموز</p>
                     </div>
-                    <span>فعال</span>
+                    <label>
+                        <input type="checkbox" class="notification-toggle" data-key="attendance" checked>
+                        فعال
+                    </label>
                 </div>
 
                 <div class="profile-setting">
@@ -148,12 +184,16 @@
                         <h3>اطلاعیه‌های مدرسه</h3>
                         <p>نمایش اطلاعیه‌های جدید مدرسه</p>
                     </div>
-                    <span>فعال</span>
+                    <label>
+                        <input type="checkbox" class="notification-toggle" data-key="notices" checked>
+                        فعال
+                    </label>
                 </div>
 
             </div>
         </section>
 
+        <!-- تنظیمات امنیت -->
         <section class="student-info-section">
             <div class="section-heading">
                 <h2>تنظیمات امنیت حساب</h2>
@@ -168,7 +208,18 @@
 
                 <div>
                     <label>رمز عبور</label>
-                    <p>********</p>
+                    <p>
+                        <input
+                            type="password"
+                            id="passwordField"
+                            value="12345678"
+                            readonly
+                            aria-label="رمز عبور نمایشی"
+                        >
+                        <button type="button" id="togglePasswordBtn">
+                            نمایش رمز
+                        </button>
+                    </p>
                 </div>
 
                 <div>
@@ -184,6 +235,160 @@
 
     </main>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href").split("/").pop() === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // دریافت عناصر اطلاعات شخصی
+    const parentName = document.getElementById("parentName");
+    const parentPhone = document.getElementById("parentPhone");
+    const parentEmail = document.getElementById("parentEmail");
+
+    const editForm = document.getElementById("editProfileForm");
+    const editName = document.getElementById("editName");
+    const editPhone = document.getElementById("editPhone");
+    const editEmail = document.getElementById("editEmail");
+    const profileMessage = document.getElementById("profileMessage");
+
+    // بارگذاری اطلاعات ذخیره شده
+    function loadProfile() {
+        const savedProfile = localStorage.getItem("parentProfile");
+
+        if (savedProfile) {
+            try {
+                const profile = JSON.parse(savedProfile);
+
+                parentName.textContent = profile.name;
+                parentPhone.textContent = profile.phone;
+                parentEmail.textContent = profile.email;
+
+                editName.value = profile.name;
+                editPhone.value = profile.phone;
+                editEmail.value = profile.email;
+            } catch (error) {
+                localStorage.removeItem("parentProfile");
+            }
+        }
+    }
+
+    loadProfile();
+
+    // نمایش فرم ویرایش
+    document.getElementById("editProfileBtn").addEventListener("click", function () {
+        editName.value = parentName.textContent;
+        editPhone.value = parentPhone.textContent;
+        editEmail.value = parentEmail.textContent;
+
+        editForm.hidden = false;
+        profileMessage.textContent = "";
+    });
+
+    // ذخیره اطلاعات
+    document.getElementById("saveProfileBtn").addEventListener("click", function () {
+
+        const name = editName.value.trim();
+        const phone = editPhone.value.trim();
+        const email = editEmail.value.trim();
+
+        if (name.length < 3) {
+            profileMessage.textContent = "لطفاً نام و نام خانوادگی معتبر وارد کنید.";
+            return;
+        }
+
+        const normalizedPhone = phone.replace(/[۰-۹]/g, function (digit) {
+            return "۰۱۲۳۴۵۶۷۸۹".indexOf(digit);
+        });
+
+        if (!/^09\d{9}$/.test(normalizedPhone)) {
+            profileMessage.textContent = "شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود.";
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            profileMessage.textContent = "لطفاً یک ایمیل معتبر وارد کنید.";
+            return;
+        }
+
+        const profile = {
+            name: name,
+            phone: normalizedPhone,
+            email: email
+        };
+
+        try {
+            localStorage.setItem("parentProfile", JSON.stringify(profile));
+        } catch (error) {
+            profileMessage.textContent = "ذخیره اطلاعات در مرورگر امکان‌پذیر نیست.";
+            return;
+        }
+
+        parentName.textContent = name;
+        parentPhone.textContent = normalizedPhone;
+        parentEmail.textContent = email;
+
+        editForm.hidden = true;
+        alert("اطلاعات پروفایل با موفقیت ذخیره شد.");
+    });
+
+    // لغو ویرایش
+    document.getElementById("cancelEditBtn").addEventListener("click", function () {
+        editForm.hidden = true;
+        profileMessage.textContent = "";
+    });
+
+    // تنظیمات اعلان‌ها
+    const notificationToggles = document.querySelectorAll(".notification-toggle");
+
+    notificationToggles.forEach(function (toggle) {
+
+        const key = "notification_" + toggle.dataset.key;
+        const savedValue = localStorage.getItem(key);
+
+        if (savedValue !== null) {
+            toggle.checked = savedValue === "true";
+        }
+
+        toggle.addEventListener("change", function () {
+            localStorage.setItem(key, toggle.checked);
+
+            const label = toggle.parentElement;
+            label.lastChild.textContent = toggle.checked ? " فعال" : " غیرفعال";
+        });
+
+        // هماهنگ‌سازی متن اولیه
+        toggle.parentElement.lastChild.textContent =
+            toggle.checked ? " فعال" : " غیرفعال";
+    });
+
+    // نمایش و مخفی کردن رمز عبور
+    const passwordField = document.getElementById("passwordField");
+    const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+
+    togglePasswordBtn.addEventListener("click", function () {
+
+        if (passwordField.type === "password") {
+            passwordField.type = "text";
+            togglePasswordBtn.textContent = "مخفی کردن رمز";
+        } else {
+            passwordField.type = "password";
+            togglePasswordBtn.textContent = "نمایش رمز";
+        }
+
+    });
+
+});
+</script>
 
 </body>
 </html>
