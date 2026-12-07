@@ -70,25 +70,25 @@
 
             <div class="grades-stat-card">
                 <span>میانگین کل</span>
-                <strong>۱۸.۵۰</strong>
+                <strong id="averageGrade">۱۸.۵۰</strong>
                 <small>از ۲۰</small>
             </div>
 
             <div class="grades-stat-card">
                 <span>بالاترین نمره</span>
-                <strong>۲۰</strong>
-                <small>درس علوم</small>
+                <strong id="highestGrade">۲۰</strong>
+                <small id="highestSubject">درس علوم</small>
             </div>
 
             <div class="grades-stat-card">
                 <span>پایین‌ترین نمره</span>
-                <strong>۱۶.۵</strong>
-                <small>درس ریاضی</small>
+                <strong id="lowestGrade">۱۶.۵</strong>
+                <small id="lowestSubject">درس ریاضی</small>
             </div>
 
             <div class="grades-stat-card">
                 <span>تعداد دروس</span>
-                <strong>۸</strong>
+                <strong id="subjectCount">۸</strong>
                 <small>درس آموزشی</small>
             </div>
 
@@ -119,14 +119,14 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="gradesTableBody">
 
                         <tr>
                             <td>۱</td>
                             <td>ریاضی</td>
                             <td>۱۷</td>
                             <td>۱۶</td>
-                            <td>۱۶.۵</td>
+                            <td class="final-grade">۱۶.۵</td>
                             <td><span class="grade-status-pass">قبول</span></td>
                         </tr>
 
@@ -135,7 +135,7 @@
                             <td>علوم</td>
                             <td>۲۰</td>
                             <td>۲۰</td>
-                            <td>۲۰</td>
+                            <td class="final-grade">۲۰</td>
                             <td><span class="grade-status-pass">قبول</span></td>
                         </tr>
 
@@ -144,7 +144,7 @@
                             <td>فارسی</td>
                             <td>۱۹</td>
                             <td>۱۸</td>
-                            <td>۱۸.۵</td>
+                            <td class="final-grade">۱۸.۵</td>
                             <td><span class="grade-status-pass">قبول</span></td>
                         </tr>
 
@@ -153,7 +153,7 @@
                             <td>زبان انگلیسی</td>
                             <td>۱۸</td>
                             <td>۱۷</td>
-                            <td>۱۷.۵</td>
+                            <td class="final-grade">۱۷.۵</td>
                             <td><span class="grade-status-pass">قبول</span></td>
                         </tr>
 
@@ -162,7 +162,7 @@
                             <td>مطالعات اجتماعی</td>
                             <td>۱۹</td>
                             <td>۱۹</td>
-                            <td>۱۹</td>
+                            <td class="final-grade">۱۹</td>
                             <td><span class="grade-status-pass">قبول</span></td>
                         </tr>
 
@@ -171,7 +171,7 @@
                             <td>عربی</td>
                             <td>۱۸</td>
                             <td>۱۸</td>
-                            <td>۱۸</td>
+                            <td class="final-grade">۱۸</td>
                             <td><span class="grade-status-pass">قبول</span></td>
                         </tr>
 
@@ -180,7 +180,7 @@
                             <td>پیام‌های آسمانی</td>
                             <td>۱۹</td>
                             <td>۱۹</td>
-                            <td>۱۹</td>
+                            <td class="final-grade">۱۹</td>
                             <td><span class="grade-status-pass">قبول</span></td>
                         </tr>
 
@@ -189,7 +189,7 @@
                             <td>فرهنگ و هنر</td>
                             <td>۲۰</td>
                             <td>۱۹</td>
-                            <td>۱۹.۵</td>
+                            <td class="final-grade">۱۹.۵</td>
                             <td><span class="grade-status-pass">قبول</span></td>
                         </tr>
 
@@ -224,6 +224,100 @@
     </main>
 
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // تبدیل اعداد فارسی و عربی به انگلیسی برای محاسبات
+    function toEnglishNumber(value) {
+        const persian = "۰۱۲۳۴۵۶۷۸۹";
+        const arabic = "٠١٢٣٤٥٦٧٨٩";
+
+        return String(value)
+            .replace(/[۰-۹]/g, digit => persian.indexOf(digit))
+            .replace(/[٠-٩]/g, digit => arabic.indexOf(digit))
+            .replace("٫", ".");
+    }
+
+    // تبدیل اعداد انگلیسی به فارسی برای نمایش
+    function toPersianNumber(value) {
+        return String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+    }
+
+    // محاسبه آمار از جدول نمرات
+    const rows = document.querySelectorAll("#gradesTableBody tr");
+    const grades = [];
+
+    rows.forEach(function (row) {
+        const subject = row.cells[1].textContent.trim();
+        const gradeCell = row.querySelector(".final-grade");
+        const statusCell = row.cells[5].querySelector("span");
+
+        const grade = parseFloat(toEnglishNumber(gradeCell.textContent));
+
+        if (!Number.isNaN(grade)) {
+            grades.push({
+                subject: subject,
+                grade: grade
+            });
+
+            if (grade >= 10) {
+                statusCell.textContent = "قبول";
+                statusCell.className = "grade-status-pass";
+            } else {
+                statusCell.textContent = "مردود";
+                statusCell.className = "grade-status-fail";
+            }
+        }
+    });
+
+    if (grades.length > 0) {
+
+        const total = grades.reduce((sum, item) => sum + item.grade, 0);
+        const average = total / grades.length;
+
+        const highest = grades.reduce((a, b) =>
+            a.grade >= b.grade ? a : b
+        );
+
+        const lowest = grades.reduce((a, b) =>
+            a.grade <= b.grade ? a : b
+        );
+
+        document.getElementById("averageGrade").textContent =
+            toPersianNumber(average.toFixed(2));
+
+        document.getElementById("highestGrade").textContent =
+            toPersianNumber(highest.grade);
+
+        document.getElementById("lowestGrade").textContent =
+            toPersianNumber(lowest.grade);
+
+        document.getElementById("highestSubject").textContent =
+            "درس " + highest.subject;
+
+        document.getElementById("lowestSubject").textContent =
+            "درس " + lowest.subject;
+
+        document.getElementById("subjectCount").textContent =
+            toPersianNumber(grades.length);
+    }
+
+});
+</script>
 
 </body>
 </html>
