@@ -71,7 +71,7 @@
         <!-- Information Cards -->
         <section class="student-stats">
 
-            <div class="student-stat-card stat-purple">
+            <div class="student-stat-card stat-purple" data-page="parent-grades.html" tabindex="0" role="link">
                 <span>میانگین نمرات</span>
                 <strong>۱۸.۵۰</strong>
                 <small>از ۲۰</small>
@@ -83,13 +83,13 @@
                 <small>درس آموزشی</small>
             </div>
 
-            <div class="student-stat-card stat-green">
+            <div class="student-stat-card stat-green" data-page="parent-attendance.html" tabindex="0" role="link">
                 <span>حضور در کلاس</span>
                 <strong>۹۵٪</strong>
                 <small>درصد حضور</small>
             </div>
 
-            <div class="student-stat-card stat-orange">
+            <div class="student-stat-card stat-orange" data-page="parent-homework.html" tabindex="0" role="link">
                 <span>تکالیف انجام‌نشده</span>
                 <strong>۳</strong>
                 <small>تکلیف باقی‌مانده</small>
@@ -218,6 +218,51 @@
     </main>
 
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+    const menuLinks = document.querySelectorAll(".sidebar-menu a");
+
+    menuLinks.forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // هدایت کارت‌های آماری به صفحات مرتبط
+    const clickableCards = document.querySelectorAll("[data-page]");
+
+    clickableCards.forEach(function (card) {
+
+        function openPage() {
+            const page = card.getAttribute("data-page");
+
+            if (page) {
+                window.location.href = page;
+            }
+        }
+
+        card.addEventListener("click", openPage);
+
+        // پشتیبانی از صفحه‌کلید
+        card.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openPage();
+            }
+        });
+
+    });
+
+});
+</script>
 
 </body>
 </html>
