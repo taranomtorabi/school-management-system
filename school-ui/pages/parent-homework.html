@@ -68,22 +68,22 @@
 
             <article class="stat-card">
                 <h3>کل تکالیف</h3>
-                <p>۱۲</p>
+                <p id="totalHomework">۱۲</p>
             </article>
 
             <article class="stat-card">
                 <h3>انجام شده</h3>
-                <p>۷</p>
+                <p id="completedHomework">۷</p>
             </article>
 
             <article class="stat-card">
                 <h3>در حال انجام</h3>
-                <p>۲</p>
+                <p id="pendingHomework">۲</p>
             </article>
 
             <article class="stat-card">
                 <h3>انجام نشده</h3>
-                <p>۳</p>
+                <p id="notDoneHomework">۳</p>
             </article>
 
         </section>
@@ -94,6 +94,16 @@
             <div class="section-heading">
                 <h2>فهرست تکالیف</h2>
                 <p>آخرین تکالیف ثبت‌شده توسط معلمان</p>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="homeworkFilter">فیلتر وضعیت تکالیف:</label>
+                <select id="homeworkFilter">
+                    <option value="all">همه تکالیف</option>
+                    <option value="completed">انجام شده</option>
+                    <option value="pending">در حال انجام</option>
+                    <option value="not-done">انجام نشده</option>
+                </select>
             </div>
 
             <div class="schedule-table-wrapper">
@@ -109,7 +119,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="homeworkTableBody">
                         <tr>
                             <td>حل تمرین صفحه ۴۵</td>
                             <td>ریاضی</td>
@@ -153,6 +163,9 @@
                     </tbody>
                 </table>
             </div>
+
+            <p id="homeworkResult" aria-live="polite"></p>
+
         </section>
 
         <!-- Recent Activities -->
@@ -173,6 +186,94 @@
 
     </main>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // دریافت ردیف‌های جدول
+    const tableBody = document.getElementById("homeworkTableBody");
+    const rows = Array.from(tableBody.querySelectorAll("tr"));
+
+    // شمارش وضعیت تکالیف
+    function updateStatistics() {
+
+        let completed = 0;
+        let pending = 0;
+        let notDone = 0;
+
+        rows.forEach(function (row) {
+            const status = row.cells[4].textContent.trim();
+
+            if (status === "انجام شده") {
+                completed++;
+            } else if (status === "در حال انجام") {
+                pending++;
+            } else if (status === "انجام نشده") {
+                notDone++;
+            }
+        });
+
+        const total = completed + pending + notDone;
+
+        document.getElementById("totalHomework").textContent = total;
+        document.getElementById("completedHomework").textContent = completed;
+        document.getElementById("pendingHomework").textContent = pending;
+        document.getElementById("notDoneHomework").textContent = notDone;
+    }
+
+    // فیلتر تکالیف
+    const filter = document.getElementById("homeworkFilter");
+    const result = document.getElementById("homeworkResult");
+
+    filter.addEventListener("change", function () {
+
+        const selectedStatus = filter.value;
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+
+            const status = row.cells[4].textContent.trim();
+
+            let shouldShow = false;
+
+            if (selectedStatus === "all") {
+                shouldShow = true;
+            } else if (selectedStatus === "completed" && status === "انجام شده") {
+                shouldShow = true;
+            } else if (selectedStatus === "pending" && status === "در حال انجام") {
+                shouldShow = true;
+            } else if (selectedStatus === "not-done" && status === "انجام نشده") {
+                shouldShow = true;
+            }
+
+            row.style.display = shouldShow ? "" : "none";
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+        });
+
+        result.textContent = visibleCount + " تکلیف نمایش داده می‌شود.";
+    });
+
+    // اجرای محاسبات اولیه
+    updateStatistics();
+
+});
+</script>
 
 </body>
 </html>
