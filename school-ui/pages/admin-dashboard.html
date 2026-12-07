@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>داشبورد مدیریت مدرسه</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="dashboard-page bg-[#F7F8FC] text-[#29263D]">
+
+  <div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+      <div class="sidebar-logo">
+        <span>🎓</span>
+        <h2>مدرسه هوشمند</h2>
+        <p>سامانه مدیریت مدرسه</p>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="admin-dashboard.html" class="active">🏠 داشبورد</a>
+        <a href="student.html">👥 مدیریت دانش‌آموزان</a>
+        <a href="teachers.html">👩🏻‍🏫 مدیریت معلمان</a>
+        <a href="classes.html">📚 مدیریت کلاس‌ها</a>
+        <a href="#">📅 برنامه کلاسی</a>
+        <a href="#">📋 کارنامه و نمرات</a>
+        <a href="reports.html">📊 گزارش‌ها</a>
+        <a href="#">⚙️ تنظیمات</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="#">🚪 خروج از حساب</a>
+      </div>
+
+    </aside>
+
+    <!-- Main Area -->
+    <main class="dashboard-main">
+
+      <!-- Topbar -->
+      <header class="dashboard-topbar">
+
+        <div class="topbar-profile">
+          <span class="profile-avatar">👩🏻</span>
+          <span>سلام، مدیر عزیز</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" aria-label="اعلان‌ها">🔔</button>
+          <button type="button" aria-label="تنظیمات">⚙️</button>
+          <button type="button" aria-label="تغییر حالت نمایش">☀️</button>
+        </div>
+
+      </header>
+
+      <!-- Welcome -->
+      <section class="welcome-section">
+
+        <section class="welcome-section">
+  <img
+    class="school-banner-image"
+    src="../assets/images/school-banner.png"
+    alt="به داشبورد مدیریت مدرسه خوش آمدید"
+  >
+</section>
+
+      <!-- Statistics -->
+      <section class="stats-grid">
+
+        <article class="stat-card stat-peach">
+          <span class="stat-icon">👥</span>
+          <div>
+            <h3>۱,۲۵۰</h3>
+            <p>دانش‌آموزان</p>
+          </div>
+          <span class="stat-growth">↑ ۵٪</span>
+        </article>
+
+        <article class="stat-card stat-mint">
+          <span class="stat-icon">👩🏻‍🏫</span>
+          <div>
+            <h3>۸۵</h3>
+            <p>معلمان</p>
+          </div>
+          <span class="stat-growth">↑ ۳٪</span>
+        </article>
+
+        <article class="stat-card stat-blue">
+          <span class="stat-icon">🎓</span>
+          <div>
+            <h3>۴۰</h3>
+            <p>کلاس‌ها</p>
+          </div>
+          <span class="stat-growth">↑ ۰٪</span>
+        </article>
+
+        <article class="stat-card stat-pink">
+          <span class="stat-icon">📅</span>
+          <div>
+            <h3>۱۲</h3>
+            <p>رویداد امروز</p>
+          </div>
+          <span class="stat-growth">↑ ۱٪</span>
+        </article>
+
+      </section>
+
+      <!-- Charts -->
+      <section class="charts-grid">
+
+        <article class="dashboard-card">
+          <h2>آمار ثبت‌نام‌ها در ۶ ماه اخیر</h2>
+
+          <div class="chart-placeholder">
+
+  <svg class="registration-chart"
+       viewBox="0 0 600 230"
+       role="img"
+       aria-label="نمودار خطی ثبت‌نام دانش‌آموزان در شش ماه اخیر">
+
+    <defs>
+      <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#B9A5F5" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#B9A5F5" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <g stroke="#EEEAF6" stroke-width="1">
+      <path d="M45 30 H575"/>
+      <path d="M45 75 H575"/>
+      <path d="M45 120 H575"/>
+      <path d="M45 165 H575"/>
+    </g>
+
+    <path
+      d="M45 150
+         L145 115
+         L245 130
+         L345 75
+         L445 90
+         L555 35
+         L555 175
+         L45 175 Z"
+      fill="url(#chartFill)"
+    />
+
+    <path
+      d="M45 150
+         L145 115
+         L245 130
+         L345 75
+         L445 90
+         L555 35"
+      fill="none"
+      stroke="#9478D8"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <g fill="#FFFFFF" stroke="#9478D8" stroke-width="3">
+      <circle cx="45" cy="150" r="6"/>
+      <circle cx="145" cy="115" r="6"/>
+      <circle cx="245" cy="130" r="6"/>
+      <circle cx="345" cy="75" r="6"/>
+      <circle cx="445" cy="90" r="6"/>
+      <circle cx="555" cy="35" r="6"/>
+    </g>
+
+    <g fill="#817B98" font-size="13" text-anchor="middle">
+      <text x="45" y="205">خرداد</text>
+      <text x="145" y="205">تیر</text>
+      <text x="245" y="205">مرداد</text>
+      <text x="345" y="205">شهریور</text>
+      <text x="445" y="205">مهر</text>
+      <text x="555" y="205">آبان</text>
+    </g>
+
+  </svg>
+
+</div>
+        </article>
+
+        <article class="dashboard-card">
+          <h2>وضعیت کلی مدرسه</h2>
+
+          <div class="donut-placeholder">
+            <div class="donut-circle">
+              <strong>۸۵٪</strong>
+              <span>فعال</span>
+            </div>
+
+            <div class="chart-legend">
+              <p>🟣 فعال</p>
+              <p>🔵 غیرفعال</p>
+              <p>🟠 مرخصی</p>
+            </div>
+          </div>
+        </article>
+        </section>
+
+      <!-- Bottom Sections -->
+      <section class="bottom-grid">
+
+        <article class="dashboard-card">
+          <h2>فعالیت‌های اخیر</h2>
+
+          <div class="activity-item">
+            <span>👤</span>
+            <p>ثبت‌نام دانش‌آموز جدید: سارا محمدی</p>
+            <small>۲ ساعت پیش</small>
+          </div>
+
+          <div class="activity-item">
+            <span>📄</span>
+            <p>ثبت نمرات کلاس دهم تجربی</p>
+            <small>۳ ساعت پیش</small>
+          </div>
+
+          <div class="activity-item">
+            <span>✏️</span>
+            <p>ویرایش اطلاعات معلم: علی رضایی</p>
+            <small>۵ ساعت پیش</small>
+          </div>
+
+        </article>
+
+        <article class="dashboard-card">
+          <h2>رویدادهای پیش‌رو</h2>
+
+          <div class="event-item">
+            <span class="event-date">۵ آذر</span>
+            <div>
+              <h3>جلسه شورای مدرسه</h3>
+              <p>امروز - ساعت ۱۰:۰۰</p>
+            </div>
+          </div>
+
+          <div class="event-item">
+            <span class="event-date">۶ آذر</span>
+            <div>
+              <h3>آزمون میان‌ترم</h3>
+              <p>فردا - ساعت ۹:۰۰</p>
+            </div>
+          </div>
+
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

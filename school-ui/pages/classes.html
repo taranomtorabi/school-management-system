@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت کلاس‌ها و دروس</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #f7f6fa;
+      color: #393647;
+    }
+
+    .class-card {
+      background: white;
+      border: 1px solid #eeedf2;
+      border-radius: 20px;
+      transition: .2s ease;
+    }
+
+    .class-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(70, 55, 100, .07);
+    }
+
+    .class-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+    }
+
+    .class-input {
+      width: 100%;
+      background: white;
+      border: 1px solid #ebe9f0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      outline: none;
+    }
+
+    .class-input:focus {
+      border-color: #b6a6d8;
+    }
+
+    .class-button {
+      background: #7963a9;
+      color: white;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 600;
+    }
+
+    .class-button:hover {
+      background: #69538f;
+    }
+
+    .class-secondary {
+      background: #f1edfa;
+      color: #7561a5;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .class-secondary:hover {
+      background: #e8e0f6;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="min-h-screen flex">
+
+  <!-- سایدبار -->
+  <aside class="hidden lg:flex flex-col w-64 bg-white border-l border-gray-100 p-5">
+
+    <div class="flex items-center gap-3 mb-10">
+      <div class="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-xl">🏫</div>
+      <div>
+        <h1 class="font-bold text-lg">مدرسه من</h1>
+        <p class="text-xs text-gray-400">پنل مدیریت</p>
+      </div>
+    </div>
+
+    <nav class="space-y-2">
+
+      <a href="../index.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
+        <span>🏠</span>
+        <span class="text-sm">داشبورد</span>
+      </a>
+
+      <a href="students.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
+        <span>👨‍🎓</span>
+        <span class="text-sm">دانش‌آموزان</span>
+      </a>
+
+      <a href="teachers.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
+        <span>👩‍🏫</span>
+        <span class="text-sm">معلمان</span>
+      </a>
+
+      <a href="classes.html" class="flex items-center gap-3 p-3 rounded-xl bg-purple-50 text-purple-700 font-semibold">
+        <span>📚</span>
+        <span class="text-sm">کلاس‌ها و دروس</span>
+      </a>
+
+      <a href="#" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
+        <span>📊</span>
+        <span class="text-sm">گزارش‌ها</span>
+      </a>
+
+      <a href="#" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
+        <span>⚙️</span>
+        <span class="text-sm">تنظیمات</span>
+      </a>
+
+    </nav>
+
+    <div class="mt-auto bg-purple-50 rounded-2xl p-4">
+      <p class="text-sm font-semibold text-purple-800">مدیریت مدرسه</p>
+      <p class="text-xs text-purple-500 mt-2">سامانه هوشمند مدرسه</p>
+    </div>
+
+  </aside>
+
+
+  <!-- محتوای اصلی -->
+  <main class="flex-1 min-w-0 p-4 md:p-7 lg:p-8">
+
+    <!-- سربرگ -->
+    <header class="flex flex-wrap justify-between items-center gap-4 mb-8">
+
+      <div>
+        <p class="text-sm text-gray-400 mb-2">مدیریت / کلاس‌ها و دروس</p>
+        <h2 class="text-2xl font-bold">مدیریت کلاس‌ها و دروس</h2>
+        <p class="text-sm text-gray-400 mt-2">بررسی و مدیریت کلاس‌های آموزشی مدرسه</p>
+        </div>
+
+      <button id="addClassBtn" class="class-button">
+        + افزودن کلاس
+      </button>
+
+    </header>
+
+
+    <!-- کارت‌های آماری -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-7">
+
+      <div class="bg-white rounded-2xl p-5 border border-gray-100">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-400">تعداد کل کلاس‌ها</p>
+            <h3 id="totalClasses" class="text-2xl font-bold mt-3">۱۸</h3>
+          </div>
+          <div class="class-icon bg-purple-50">🏫</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-gray-100">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-400">تعداد دروس</p>
+            <h3 id="totalSubjects" class="text-2xl font-bold mt-3">۱۲</h3>
+          </div>
+          <div class="class-icon bg-blue-50">📚</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-gray-100">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-400">دانش‌آموزان مشغول به تحصیل</p>
+            <h3 id="enrolledStudents" class="text-2xl font-bold mt-3">۴۵۰</h3>
+          </div>
+          <div class="class-icon bg-green-50">🎓</div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- جستجو و فیلتر -->
+    <section class="bg-white rounded-2xl p-5 border border-gray-100 mb-7">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+        <input
+          type="search"
+          id="classSearch"
+          class="class-input"
+          placeholder="جستجوی نام کلاس..."
+        >
+
+        <select id="gradeFilter" class="class-input">
+          <option value="">همه پایه‌ها</option>
+          <option value="هفتم">هفتم</option>
+          <option value="هشتم">هشتم</option>
+          <option value="نهم">نهم</option>
+          <option value="دهم">دهم</option>
+          <option value="یازدهم">یازدهم</option>
+          <option value="دوازدهم">دوازدهم</option>
+        </select>
+
+        <select id="classStatusFilter" class="class-input">
+          <option value="">همه وضعیت‌ها</option>
+          <option value="active">فعال</option>
+          <option value="inactive">غیرفعال</option>
+        </select>
+
+      </div>
+
+    </section>
+
+
+    <!-- عنوان لیست -->
+    <div class="flex justify-between items-center mb-5">
+      <div>
+        <h3 class="font-bold text-lg">کلاس‌های آموزشی</h3>
+        <p class="text-xs text-gray-400 mt-1">فهرست کلاس‌های مدرسه</p>
+      </div>
+
+      <span class="text-sm text-gray-400">۱۸ کلاس</span>
+    </div>
+
+
+    <!-- کارت‌های کلاس -->
+    <section id="classList" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+
+
+      <!-- کلاس اول -->
+      <article class="class-card p-5" data-grade="هفتم" data-status="active">
+
+        <div class="flex justify-between items-start">
+          <div class="class-icon bg-purple-50">📘</div>
+          <span class="text-xs bg-green-50 text-green-600 px-3 py-1.5 rounded-lg">فعال</span>
+        </div>
+
+        <h4 class="font-bold mt-5">کلاس هفتم الف</h4>
+        <p class="text-xs text-gray-400 mt-2">پایه هفتم · دوره اول متوسطه</p>
+
+        <div class="border-t border-gray-100 mt-5 pt-4 space-y-3 text-sm">
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">تعداد دانش‌آموزان</span>
+            <span class="font-semibold">۲۸ نفر</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">معلم راهنما</span>
+            <span class="font-semibold">مریم احمدی</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">تعداد دروس</span>
+            <span class="font-semibold">۸ درس</span>
+          </div>
+
+        </div>
+
+        <button class="class-secondary w-full mt-5" data-action="view" data-class-id="1">
+          مشاهده جزئیات کلاس
+        </button>
+
+      </article>
+
+
+      <!-- کلاس دوم -->
+      <article class="class-card p-5" data-grade="هفتم" data-status="active">
+
+        <div class="flex justify-between items-start">
+          <div class="class-icon bg-blue-50">📗</div>
+          <span class="text-xs bg-green-50 text-green-600 px-3 py-1.5 rounded-lg">فعال</span>
+        </div>
+
+        <h4 class="font-bold mt-5">کلاس هفتم ب</h4>
+        <p class="text-xs text-gray-400 mt-2">پایه هفتم · دوره اول متوسطه</p>
+
+        <div class="border-t border-gray-100 mt-5 pt-4 space-y-3 text-sm">
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">تعداد دانش‌آموزان</span>
+            <span class="font-semibold">۲۶ نفر</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">معلم راهنما</span>
+            <span class="font-semibold">زهرا رضایی</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">تعداد دروس</span>
+            <span class="font-semibold">۸ درس</span>
+          </div>
+
+        </div>
+
+        <button class="class-secondary w-full mt-5" data-action="view" data-class-id="2">
+          مشاهده جزئیات کلاس
+        </button>
+
+      </article>
+
+
+      <!-- کلاس سوم -->
+      <article class="class-card p-5" data-grade="هشتم" data-status="active">
+
+        <div class="flex justify-between items-start">
+          <div class="class-icon bg-orange-50">📙</div>
+          <span class="text-xs bg-green-50 text-green-600 px-3 py-1.5 rounded-lg">فعال</span>
+        </div>
+
+        <h4 class="font-bold mt-5">کلاس هشتم الف</h4>
+        <p class="text-xs text-gray-400 mt-2">پایه هشتم · دوره اول متوسطه</p>
+
+        <div class="border-t border-gray-100 mt-5 pt-4 space-y-3 text-sm">
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">تعداد دانش‌آموزان</span>
+            <span class="font-semibold">۳۰ نفر</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">معلم راهنما</span>
+            <span class="font-semibold">نرگس محمدی</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">تعداد دروس</span>
+            <span class="font-semibold">۹ درس</span>
+          </div>
+
+        </div>
+
+        <button class="class-secondary w-full mt-5" data-action="view" data-class-id="3">
+          مشاهده جزئیات کلاس
+        </button>
+
+      </article>
+
+
+      <!-- کلاس چهارم -->
+      <article class="class-card p-5" data-grade="نهم" data-status="inactive">
+
+        <div class="flex justify-between items-start">
+          <div class="class-icon bg-pink-50">📕</div>
+          <span class="text-xs bg-orange-50 text-orange-600 px-3 py-1.5 rounded-lg">غیرفعال</span>
+        </div>
+
+        <h4 class="font-bold mt-5">کلاس نهم الف</h4>
+        <p class="text-xs text-gray-400 mt-2">پایه نهم · دوره اول متوسطه</p>
+
+        <div class="border-t border-gray-100 mt-5 pt-4 space-y-3 text-sm">
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">تعداد دانش‌آموزان</span>
+            <span class="font-semibold">۲۵ نفر</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">معلم راهنما</span>
+            <span class="font-semibold">الهام کریمی</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span class="text-gray-400">تعداد دروس</span>
+            <span class="font-semibold">۱۰ درس</span>
+          </div>
+
+        </div>
+
+        <button class="class-secondary w-full mt-5" data-action="view" data-class-id="4">
+          مشاهده جزئیات کلاس
+        </button>
+
+      </article>
+
+    </section>
+
+
+    <!-- صفحه‌بندی -->
+    <div class="flex justify-center items-center gap-2 mt-8">
+
+      <button class="class-secondary" id="previousPage">قبلی</button>
+
+      <button class="w-9 h-9 rounded-xl bg-purple-600 text-white text-sm" data-page="1">۱</button>
+
+      <button class="class-secondary" data-page="2">۲</button>
+      <button class="class-secondary" data-page="3">۳</button>
+
+      <button class="class-secondary" id="nextPage">بعدی</button>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
