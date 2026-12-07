@@ -1,1 +1,345 @@
 
+/* ==============================
+   Parent Dashboard - Yasin
+   ============================== */
+
+:root {
+    --parent-bg: #f7f6fa;
+    --parent-white: #ffffff;
+    --parent-text: #393647;
+    --parent-muted: #898596;
+    --parent-border: #eeedf2;
+    --parent-purple: #7963a9;
+    --parent-purple-light: #f1edfa;
+    --parent-blue: #e9f3fc;
+    --parent-green: #e8f5ed;
+    --parent-pink: #fbeef3;
+    --parent-orange: #fff2e5;
+    --parent-radius: 18px;
+    --parent-shadow: 0 4px 18px rgba(57, 54, 71, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    direction: rtl;
+    scroll-behavior: smooth;
+}
+
+body.parent-page {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    background: var(--parent-bg);
+    color: var(--parent-text);
+    line-height: 1.8;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Main Layout */
+
+.parent-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Sidebar */
+
+.parent-sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    background: var(--parent-white);
+    border-left: 1px solid var(--parent-border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 10px 5px 25px;
+    border-bottom: 1px solid var(--parent-border);
+}
+
+.sidebar-brand h2 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--parent-purple);
+}
+
+.sidebar-brand span {
+    display: block;
+    color: var(--parent-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: var(--parent-muted);
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+    background: var(--parent-purple-light);
+    color: var(--parent-purple);
+}
+
+.sidebar-menu a.active {
+    background: var(--parent-purple);
+    color: white;
+    font-weight: 700;
+}
+
+/* Main Content */
+
+.parent-layout > main,
+.parent-layout > .parent-content,
+.parent-layout > .parent-main,
+.parent-layout > .main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.parent-layout main {
+    min-width: 0;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3 {
+    line-height: 1.7;
+}
+
+.parent-layout h1 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.parent-layout h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.parent-layout p {
+    color: var(--parent-muted);
+}
+
+/* Sections */
+
+.parent-layout section {
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+/* Cards */
+
+.parent-layout article,
+.parent-layout .card,
+.parent-layout .stat-card,
+.parent-layout .info-card {
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: var(--parent-radius);
+    padding: 22px;
+    box-shadow: var(--parent-shadow);
+}
+
+/* Statistics */
+
+.statistics-section {
+    margin-top: 25px;
+}
+
+.statistics-section > div:not(.section-heading) {
+    border-radius: var(--parent-radius);
+}
+
+/* Tables */
+
+.parent-layout table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--parent-white);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.parent-layout th,
+.parent-layout td {
+    padding: 14px 16px;
+    text-align: right;
+    border-bottom: 1px solid var(--parent-border);
+    font-size: 13px;
+}
+
+.parent-layout th {
+    background: #f8f6fb;
+    color: var(--parent-purple);
+    font-weight: 700;
+}
+
+/* Buttons */
+
+.parent-layout button,
+.parent-layout .btn {
+    border: none;
+    border-radius: 11px;
+    padding: 10px 18px;
+    background: var(--parent-purple);
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.parent-layout button:hover,
+.parent-layout .btn:hover {
+    background: #66518f;
+}
+
+/* Forms */
+
+.parent-layout input,
+.parent-layout select,
+.parent-layout textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--parent-border);
+    border-radius: 11px;
+    background: white;
+    color: var(--parent-text);
+    outline: none;
+}
+
+.parent-layout input:focus,
+.parent-layout select:focus,
+.parent-layout textarea:focus {
+    border-color: var(--parent-purple);
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .parent-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .parent-layout > main,
+    .parent-layout > .parent-content,
+    .parent-layout > .parent-main,
+    .parent-layout > .main-content {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .parent-layout {
+        flex-direction: column;
+    }
+
+    .parent-sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+        padding: 15px;
+        border-left: none;
+        border-bottom: 1px solid var(--parent-border);
+    }
+
+    .sidebar-brand {
+        padding: 5px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .sidebar-menu a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .parent-layout > main,
+    .parent-layout > .parent-content,
+    .parent-layout > .parent-main,
+    .parent-layout > .main-content {
+        padding: 16px;
+    }
+
+    .parent-layout h1 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .parent-sidebar {
+        padding: 10px;
+    }
+
+    .sidebar-menu a {
+        padding: 9px 12px;
+    }
+
+    .parent-layout > main,
+    .parent-layout > .parent-content,
+    .parent-layout > .parent-main,
+    .parent-layout > .main-content {
+        padding: 12px;
+    }
+
+    .parent-layout article,
+    .parent-layout .card,
+    .parent-layout .stat-card,
+    .parent-layout .info-card {
+        padding: 15px;
+    }
+
+    .parent-layout table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
