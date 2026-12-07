@@ -907,3 +907,56 @@ img {
         flex-direction: column;
     }
 }
+
+/* ---------- Final Color Adjustments - Rana Design ---------- */
+
+/* بنفش تیره فقط برای دکمه اصلی و گزینه فعال منو */
+.sidebar-menu a.active,
+.parent-layout button,
+.parent-content button,
+.parent-main button {
+    background-color: var(--parent-primary);
+    color: var(--parent-white);
+}
+
+.sidebar-brand h2,
+.sidebar-menu a:hover,
+.student-card h3,
+.student-profile-card h2,
+.grades-student-card h2,
+.attendance-student-card h2,
+.stat-card p,
+.student-stat-card strong,
+.grades-stat-card strong,
+.attendance-stat-card strong,
+.schedule-table td:first-child,
+.attendance-percentage strong,
+.feedback-label,
+.notice-item > div > span,
+.student-avatar {
+    color: var(--parent-text);
+}
+
+/* رنگ ملایم برای عنوان جدول‌ها */
+.schedule-table th,
+.grades-table th,
+.attendance-table th,
+.parent-layout table th {
+    background: var(--parent-primary-light);
+    color: var(--parent-text);
+}
+
+/* پس‌زمینه ملایم برای حالت انتخاب‌نشده */
+.sidebar-menu a:hover {
+    background: var(--parent-primary-light);
+}
+
+/* رنگ ملایم برای نشانگر فعالیت */
+.activity-dot {
+    background: #b9a9d8;
+}
+
+/* رنگ ملایم برای بخش بنفش آمار */
+.stat-purple {
+    border-top-color: #c9bce3;
+}
