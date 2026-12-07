@@ -19,7 +19,34 @@
 
 <body class="bg-[#f5f6fb] text-gray-800">
 
-  <main class="p-6 md:p-8">
+  <div class="dashboard-wrapper">
+
+    <aside class="admin-sidebar">
+
+      <div class="sidebar-logo">
+        <span>🎓</span>
+        <h2>مدرسه هوشمند</h2>
+        <p>سامانه مدیریت مدرسه</p>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="admin-dashboard.html">🏠 داشبورد</a>
+        <a href="student.html" class="active">👥 مدیریت دانش‌آموزان</a>
+        <a href="teachers.html">👩🏻‍🏫 مدیریت معلمان</a>
+        <a href="classes.html">📚 مدیریت کلاس‌ها</a>
+        <a href="#">📅 برنامه کلاسی</a>
+        <a href="#">📋 کارنامه و نمرات</a>
+        <a href="reports.html">📊 گزارش‌ها</a>
+        <a href="#">⚙️ تنظیمات</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="#">🚪 خروج از حساب</a>
+      </div>
+
+    </aside>
+
+    <main class="dashboard-main">
 
     <!-- عنوان صفحه -->
     <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
@@ -152,6 +179,8 @@
     </section>
 
   </main>
+  </div>
 
 </body>
+<script src="..//assets/js/admin.js"></script>
 </html>

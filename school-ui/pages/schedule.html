@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برنامه کلاسی | مدرسه هوشمند</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <span>🎓</span>
+      <h2>مدرسه هوشمند</h2>
+      <p>سامانه مدیریت مدرسه</p>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a href="admin-dashboard.html">🏠 داشبورد</a>
+      <a href="student.html">👥 مدیریت دانش‌آموزان</a>
+      <a href="teachers.html">👩🏻‍🏫 مدیریت معلمان</a>
+      <a href="classes.html">📚 مدیریت کلاس‌ها</a>
+      <a href="schedule.html" class="active">📅 برنامه کلاسی</a>
+      <a href="grades.html">📋 کارنامه و نمرات</a>
+      <a href="reports.html">📊 گزارش‌ها</a>
+      <a href="#">⚙️ تنظیمات</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="#">🚪 خروج از حساب</a>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <div class="schedule-header">
+      <div>
+        <h1>برنامه کلاسی</h1>
+        <p>مدیریت و مشاهده برنامه هفتگی کلاس‌ها</p>
+      </div>
+      <button class="schedule-add-btn"id="scheduleAddBellBtn"> افزودن زنگ  جدید+</button>
+    </div>
+
+    <!-- سه کارت آماری -->
+    <div class="schedule-summary">
+
+      <div class="schedule-info-card">
+        <span>📚</span>
+        <div>
+          <h3>۵</h3>
+          <p>روز آموزشی</p>
+        </div>
+      </div>
+
+      <div class="schedule-info-card">
+        <span>⏰</span>
+        <div>
+          <h3>۴</h3>
+          <p>زنگ در روز</p>
+        </div>
+      </div>
+
+      <div class="schedule-info-card">
+        <span>👩🏻‍🏫</span>
+        <div>
+          <h3>۱۲</h3>
+          <p>معلم فعال</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- جدول برنامه هفتگی -->
+    <section class="schedule-table-section">
+
+      <div class="schedule-table-header">
+        <div>
+          <h2>برنامه هفتگی کلاس‌ها</h2>
+          <p>برنامه درسی و زمان‌بندی زنگ‌ها</p>
+        </div>
+        <span class="schedule-week-badge">شنبه تا چهارشنبه</span>
+      </div>
+
+      <div class="schedule-table-container">
+        <table class="schedule-table">
+
+          <thead>
+            <tr>
+              <th>زنگ و ساعت</th>
+              <th>شنبه</th>
+              <th>یکشنبه</th>
+              <th>دوشنبه</th>
+              <th>سه‌شنبه</th>
+              <th>چهارشنبه</th>
+            </tr>
+          </thead>
+
+          <tbody id="scheduleTableBody">
+            <tr>
+              <td>زنگ اول<br>8:00_8:45</td>
+              <td>ریاضی</td>
+              <td>علوم</td>
+              <td>فارسی</td>
+              <td>ریاضی</td>
+              <td>زبان</td>
+            </tr>
+
+            <tr>
+              <td>زنگ دوم<br>9:00_9:45</td>
+              <td>علوم</td>
+              <td>ورزش</td>
+              <td>ریاضی</td>
+              <td>هنر</td>
+              <td>علوم</td>
+            </tr>
+
+            <tr>
+              <td>زنگ سوم<br>10:00_10:45</td>
+              <td>فارسی</td>
+              <td>ریاضی</td>
+              <td>زبان</td>
+              <td>علوم</td>
+              <td>ورزش</td>
+            </tr>
+
+            <tr>
+              <td>زنگ چهارم<br>11:00_11:45</td>
+              <td>هنر</td>
+              <td>فارسی</td>
+              <td>ورزش</td>
+              <td>فارسی</td>
+              <td>ریاضی</td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
