@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کلاس‌های من | مدرسه هوشمند</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *{font-family:'Vazirmatn',sans-serif}
+    body{margin:0;background:#F7F8FC;color:#303044}
+    .sidebar{width:240px;background:#fff;border-left:1px solid #EAEBF2;position:fixed;right:0;top:0;bottom:0;padding:25px 16px}
+    .logo{text-align:center;color:#5947C8;font-size:19px;font-weight:800;margin-bottom:30px}
+    .menu a{display:block;padding:13px;border-radius:12px;margin-bottom:7px;color:#77788D;text-decoration:none;font-size:13px}
+    .menu a:hover,.menu a.active{background:#F0EDFF;color:#5947C8;font-weight:700}
+    main{margin-right:240px;padding:28px}
+    .card{background:white;border:1px solid #EAEBF2;border-radius:17px;padding:20px;box-shadow:0 4px 18px #28285008}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+    .class-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
+    .class-card{background:white;border:1px solid #EAEBF2;border-radius:17px;overflow:hidden}
+    .class-cover{height:9px}
+    .class-body{padding:20px}
+    .tag{font-size:11px;padding:6px 10px;border-radius:20px;background:#F0EDFF;color:#5947C8}
+    .search-input,.filter-select{border:1px solid #EAEBF2;border-radius:11px;padding:12px;background:#fff;outline:none;font-size:12px}
+    .search-input:focus,.filter-select:focus{border-color:#9B8DE8}
+    .action-btn{background:#5947C8;color:white;border:0;border-radius:10px;padding:9px 15px;font-size:12px;cursor:pointer}
+    @media(max-width:850px){.sidebar{width:200px}main{margin-right:200px}.class-grid{grid-template-columns:1fr}}
+    @media(max-width:650px){.sidebar{display:none}main{margin-right:0;padding:16px}.stats{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">🎓 مدرسه هوشمند</div>
+  <nav class="menu">
+    <a href="teacher-dashboard.html">🏠 داشبورد</a>
+    <a href="teacher-classes.html" class="active">📚 کلاس‌های من</a>
+    <a href="teacher-attendance.html">📋 حضور و غیاب</a>
+    <a href="teacher-grades.html">📝 ثبت نمرات</a>
+    <a href="teacher-schedule.html">📅 برنامه هفتگی</a>
+    <a href="teacher-messages.html">💬 پیام‌ها</a>
+    <a href="teacher-profile.html">👤 پروفایل من</a>
+  </nav>
+</aside>
+
+<main>
+  <header class="flex justify-between items-center flex-wrap gap-3 mb-7">
+    <div>
+      <h1 class="text-xl font-bold">کلاس‌های من</h1>
+      <p class="text-xs text-gray-500 mt-2">مدیریت کلاس‌ها و مشاهده دانش‌آموزان</p>
+    </div>
+    <div class="text-sm font-semibold">👩🏻‍🏫 مریم احمدی</div>
+  </header>
+
+  <section class="stats">
+    <div class="card">
+      <p class="text-xs text-gray-500">تعداد کلاس‌ها</p>
+      <h2 class="text-2xl font-bold mt-3">۴</h2>
+      <span class="text-xs text-purple-500">کلاس فعال</span>
+    </div>
+    <div class="card">
+      <p class="text-xs text-gray-500">مجموع دانش‌آموزان</p>
+      <h2 class="text-2xl font-bold mt-3">۱۲۸</h2>
+      <span class="text-xs text-green-500">در تمام کلاس‌ها</span>
+    </div>
+    <div class="card">
+      <p class="text-xs text-gray-500">درس تدریس‌شده</p>
+      <h2 class="text-2xl font-bold mt-3">ریاضی</h2>
+      <span class="text-xs text-gray-400">درس تخصصی</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="font-bold text-sm mb-4">جست‌وجو و فیلتر کلاس‌ها</h2>
+    <div class="flex flex-wrap gap-3">
+      <input id="teacherClassSearch" class="search-input flex-1" type="text" placeholder="نام کلاس را جست‌وجو کنید...">
+      <select id="teacherGradeFilter" class="filter-select">
+        <option value="همه">همه پایه‌ها</option>
+        <option value="هفتم">هفتم</option>
+        <option value="هشتم">هشتم</option>
+        <option value="نهم">نهم</option>
+      </select>
+      </div>
+  </section>
+
+  <section class="class-grid" id="teacherClassList">
+
+    <article class="class-card" data-grade="هفتم">
+      <div class="class-cover" style="background:#BDB2F1"></div>
+      <div class="class-body">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold">هفتم الف</h3>
+          <span class="tag">فعال</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-3">درس: ریاضی</p>
+        <p class="text-xs text-gray-500">👥 ۳۲ دانش‌آموز</p>
+        <div class="flex justify-between items-center mt-6">
+          <span class="text-xs text-gray-400">سال تحصیلی ۱۴۰۵-۱۴۰۶</span>
+          <button class="action-btn" data-class="هفتم الف">مشاهده کلاس</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="class-card" data-grade="هفتم">
+      <div class="class-cover" style="background:#A9DDCF"></div>
+      <div class="class-body">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold">هفتم ب</h3>
+          <span class="tag">فعال</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-3">درس: ریاضی</p>
+        <p class="text-xs text-gray-500">👥 ۳۰ دانش‌آموز</p>
+        <div class="flex justify-between items-center mt-6">
+          <span class="text-xs text-gray-400">سال تحصیلی ۱۴۰۵-۱۴۰۶</span>
+          <button class="action-btn" data-class="هفتم ب">مشاهده کلاس</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="class-card" data-grade="هشتم">
+      <div class="class-cover" style="background:#F1C6AE"></div>
+      <div class="class-body">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold">هشتم الف</h3>
+          <span class="tag">فعال</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-3">درس: ریاضی</p>
+        <p class="text-xs text-gray-500">👥 ۳۴ دانش‌آموز</p>
+        <div class="flex justify-between items-center mt-6">
+          <span class="text-xs text-gray-400">سال تحصیلی ۱۴۰۵-۱۴۰۶</span>
+          <button class="action-btn" data-class="هشتم الف">مشاهده کلاس</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="class-card" data-grade="نهم">
+      <div class="class-cover" style="background:#A9D9ED"></div>
+      <div class="class-body">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold">نهم ب</h3>
+          <span class="tag">فعال</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-3">درس: ریاضی</p>
+        <p class="text-xs text-gray-500">👥 ۳۲ دانش‌آموز</p>
+        <div class="flex justify-between items-center mt-6">
+          <span class="text-xs text-gray-400">سال تحصیلی ۱۴۰۵-۱۴۰۶</span>
+          <button class="action-btn" data-class="نهم ب">مشاهده کلاس</button>
+        </div>
+      </div>
+    </article>
+
+  </section>
+  <p id="teacherClassEmpty" class="text-center text-gray-500 text-sm mt-6" hidden>کلاسی با این مشخصات پیدا نشد.</p>
+</main>
+
+<script src="../assets/js/teacher.js"></script>
+</body>
+</html>

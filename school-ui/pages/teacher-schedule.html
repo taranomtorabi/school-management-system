@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برنامه هفتگی | پنل معلم</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f7f6fb;
+      color: #39354b;
+    }
+
+    .teacher-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: #fff;
+      padding: 25px 16px;
+      border-left: 1px solid #eeeaf5;
+      flex-shrink: 0;
+    }
+
+    .sidebar h2 {
+      font-size: 19px;
+      color: #6250a4;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      color: #777286;
+      text-decoration: none;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #eeeafb;
+      color: #6250a4;
+      font-weight: 700;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      min-width: 0;
+    }
+
+    .page-header {
+      margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+      font-size: 24px;
+      margin: 0 0 8px;
+    }
+
+    .page-header p {
+      color: #9691a4;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 18px rgba(50, 40, 90, .04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .info-card strong {
+      color: #6250a4;
+    }
+
+    .info-card span {
+      color: #858094;
+      font-size: 13px;
+    }
+
+    .schedule-card {
+      background: #fff;
+      padding: 22px;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(50, 40, 90, .04);
+      overflow-x: auto;
+    }
+
+    .schedule-card h3 {
+      font-size: 17px;
+      margin: 0 0 20px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 750px;
+      border-collapse: separate;
+      border-spacing: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #f2effb;
+      color: #6250a4;
+      padding: 14px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    td {
+      padding: 13px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      background: #faf9fc;
+      color: #686377;
+    }
+
+    td:first-child {
+      background: #f1eff7;
+      font-weight: 700;
+      color: #6250a4;
+    }
+
+    .math {
+      background: #eeeafb;
+      color: #6250a4;
+    }
+
+    .break {
+      background: #f9f0e9;
+      color: #bd8967;
+    }
+
+    .empty {
+      color: #c1bdca;
+    }
+
+    .schedule-note {
+      margin-top: 20px;
+      padding: 14px;
+      background: #f0f8f5;
+      color: #638c7d;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .teacher-layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-left: none;
+        border-bottom: 1px solid #eeeaf5;
+      }
+
+      .sidebar a {
+        display: inline-block;
+        margin: 3px;
+      }
+
+      .main-content {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="teacher-layout">
+
+  <aside class="sidebar">
+    <h2>پنل معلم</h2>
+
+    <a href="teacher-dashboard.html">داشبورد</a>
+    <a href="teacher-classes.html">کلاس‌های من</a>
+    <a href="teacher-attendance.html">ثبت حضور و غیاب</a>
+    <a href="teacher-grades.html">ثبت نمرات</a>
+    <a href="teacher-schedule.html" class="active">برنامه هفتگی</a>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="page-header">
+      <h1>برنامه هفتگی من</h1>
+      <p>برنامه کلاس‌ها و ساعات تدریس در طول هفته</p>
+    </div>
+
+    <div class="info-card">
+      <div>
+        <strong>خانم احمدی</strong>
+        <span> | دبیر ریاضی</span>
+      </div>
+      <span>سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+    </div>
+
+    <section class="schedule-card">
+      <h3>جدول برنامه هفتگی</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ساعت</th>
+            <th>شنبه</th>
+            <th>یکشنبه</th>
+            <th>دوشنبه</th>
+            <th>سه‌شنبه</th>
+            <th>چهارشنبه</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>۸:۰۰ - ۸:۴۵</td>
+            <td class="math">ریاضی<br>هفتم الف</td>
+            <td class="math">ریاضی<br>هفتم ب</td>
+            <td class="math">ریاضی<br>هشتم الف</td>
+            <td class="math">ریاضی<br>نهم ب</td>
+            <td class="math">ریاضی<br>هفتم الف</td>
+          </tr>
+
+          <tr>
+            <td>۹:۰۰ - ۹:۴۵</td>
+            <td class="math">ریاضی<br>هشتم الف</td>
+            <td class="math">ریاضی<br>هفتم الف</td>
+            <td class="math">ریاضی<br>نهم ب</td>
+            <td class="math">ریاضی<br>هشتم الف</td>
+            <td class="math">ریاضی<br>هفتم ب</td>
+          </tr>
+
+          <tr>
+            <td>۱۰:۰۰ - ۱۰:۴۵</td>
+            <td class="break">زنگ تفریح</td>
+            <td class="break">زنگ تفریح</td>
+            <td class="break">زنگ تفریح</td>
+            <td class="break">زنگ تفریح</td>
+            <td class="break">زنگ تفریح</td>
+          </tr>
+
+          <tr>
+            <td>۱۱:۰۰ - ۱۱:۴۵</td>
+            <td class="math">ریاضی<br>نهم ب</td>
+            <td class="math">ریاضی<br>نهم ب</td>
+            <td class="math">ریاضی<br>هفتم ب</td>
+            <td class="math">ریاضی<br>هفتم الف</td>
+            <td class="math">ریاضی<br>هشتم الف</td>
+          </tr>
+
+          <tr>
+            <td>۱۲:۰۰ - ۱۲:۴۵</td>
+            <td class="math">ریاضی<br>هفتم ب</td>
+            <td class="empty">—</td>
+            <td class="math">ریاضی<br>هفتم الف</td>
+            <td class="math">ریاضی<br>هفتم ب</td>
+            <td class="empty">—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="schedule-note">
+        توجه: این برنامه نمونه است و برای نمایش در پنل معلم طراحی شده است.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../assets/js/teacher.js"></script>
+
+</body>
+</html> 
