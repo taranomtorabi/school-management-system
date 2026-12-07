@@ -1,59 +1,65 @@
 
-/* =====================================
-   Parent Panel - Yasin
-   Shared styles for all parent pages
-   ===================================== */
+/* =========================================
+   SCHOOL MANAGEMENT SYSTEM
+   PARENT PANEL - COMPLETE STYLESHEET
+========================================= */
+
+/* ---------- Variables ---------- */
 
 :root {
-    --parent-bg: #f7f6fa;
+    --parent-primary: #7963a9;
+    --parent-primary-light: #f1edfa;
+    --parent-background: #f7f6fa;
     --parent-white: #ffffff;
     --parent-text: #393647;
-    --parent-muted: #898596;
+    --parent-muted: #858192;
     --parent-border: #eeedf2;
-    --parent-purple: #7963a9;
-    --parent-purple-light: #f1edfa;
-    --parent-blue: #e9f3fc;
-    --parent-green: #e8f5ed;
-    --parent-pink: #fbeef3;
-    --parent-orange: #fff2e5;
-    --parent-radius: 18px;
-    --parent-shadow: 0 4px 18px rgba(57, 54, 71, 0.04);
+    --parent-shadow: 0 4px 18px rgba(57, 54, 71, 0.05);
+    --parent-radius: 16px;
 }
 
-/* Base */
+/* ---------- Reset ---------- */
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-    direction: rtl;
     scroll-behavior: smooth;
 }
 
 body {
+    direction: rtl;
     font-family: "Vazirmatn", Tahoma, sans-serif;
-    background: var(--parent-bg);
+    background: var(--parent-background);
     color: var(--parent-text);
     line-height: 1.8;
-    min-height: 100vh;
+    font-size: 14px;
 }
 
 a {
-    color: inherit;
     text-decoration: none;
+    color: inherit;
 }
 
 button,
 input,
-select,
-textarea {
-    font: inherit;
+textarea,
+select {
+    font-family: inherit;
 }
 
-/* Main Layout */
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- Main Layout ---------- */
 
 .parent-layout {
     display: flex;
@@ -66,38 +72,38 @@ textarea {
 .main-content {
     flex: 1;
     min-width: 0;
-    padding: 30px;
+    padding: 28px;
 }
 
-/* Sidebar */
+/* ---------- Sidebar ---------- */
 
 .parent-sidebar {
-    width: 260px;
-    min-width: 260px;
+    width: 255px;
+    min-width: 255px;
     min-height: 100vh;
     background: var(--parent-white);
     border-left: 1px solid var(--parent-border);
-    padding: 28px 18px;
+    padding: 25px 16px;
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    flex-shrink: 0;
 }
 
 .sidebar-brand {
     text-align: center;
-    padding: 10px 5px 25px;
+    padding: 12px 8px 25px;
     border-bottom: 1px solid var(--parent-border);
+    margin-bottom: 22px;
 }
 
 .sidebar-brand h2 {
-    font-size: 21px;
+    color: var(--parent-primary);
+    font-size: 20px;
     font-weight: 800;
-    color: var(--parent-purple);
 }
 
 .sidebar-brand p,
 .sidebar-brand span {
+    display: block;
     color: var(--parent-muted);
     font-size: 12px;
     margin-top: 5px;
@@ -106,313 +112,516 @@ textarea {
 .sidebar-menu {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
 }
 
 .sidebar-menu a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display: block;
     padding: 12px 14px;
-    border-radius: 12px;
-    color: var(--parent-muted);
-    font-size: 14px;
+    border-radius: 10px;
+    color: var(--parent-text);
+    font-size: 13px;
     transition: 0.2s ease;
 }
 
 .sidebar-menu a:hover {
-    background: var(--parent-purple-light);
-    color: var(--parent-purple);
+    background: var(--parent-primary-light);
+    color: var(--parent-primary);
 }
 
 .sidebar-menu a.active {
-    background: var(--parent-purple);
-    color: white;
+    background: var(--parent-primary);
+    color: var(--parent-white);
     font-weight: 700;
 }
 
-/* Topbar */
+/* ---------- Header ---------- */
 
-.parent-topbar {
+.parent-topbar,
+.page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 18px;
     flex-wrap: wrap;
-    gap: 15px;
-    background: var(--parent-white);
-    border: 1px solid var(--parent-border);
-    border-radius: var(--parent-radius);
-    padding: 20px 24px;
     margin-bottom: 25px;
-    box-shadow: var(--parent-shadow);
 }
 
-.parent-topbar h1 {
-    font-size: 25px;
-    font-weight: 800;
+.parent-topbar h1,
+.page-header h1 {
+    font-size: 23px;
+    color: var(--parent-text);
+    margin-bottom: 5px;
 }
 
-.parent-topbar p {
+.parent-topbar p,
+.page-header p {
     color: var(--parent-muted);
     font-size: 13px;
 }
 
 .parent-user {
-    color: var(--parent-purple);
-    font-size: 14px;
-    font-weight: 600;
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: 12px;
+    padding: 10px 16px;
+    color: var(--parent-text);
+    font-size: 13px;
 }
 
-/* Headings */
+/* ---------- Common Sections ---------- */
 
-.parent-layout h1,
-.parent-layout h2,
-.parent-layout h3 {
-    line-height: 1.7;
+.welcome-section,
+.student-card,
+.student-profile-card,
+.grades-student-card,
+.attendance-student-card,
+.activity-card,
+.student-info-section,
+.grades-section,
+.attendance-records,
+.attendance-summary,
+.absence-information {
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: var(--parent-radius);
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--parent-shadow);
 }
 
-.parent-layout h2 {
-    font-size: 19px;
-    font-weight: 700;
+.welcome-section h2,
+.activity-card h2,
+.section-heading h2,
+.student-info-section h2 {
+    color: var(--parent-text);
+    font-size: 17px;
+    margin-bottom: 8px;
 }
 
-.parent-layout p {
+.welcome-section p,
+.section-heading p {
     color: var(--parent-muted);
+    font-size: 13px;
 }
 
 .section-heading {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .section-heading h2 {
     margin-bottom: 5px;
 }
 
-.section-heading p {
-    font-size: 13px;
-}
+/* ---------- Student Cards ---------- */
 
-/* Sections */
-
-.parent-layout section {
-    margin-bottom: 25px;
-}
-
-/* Welcome Section */
-
-.welcome-section {
-    background: var(--parent-purple-light);
-    border: 1px solid #e8e0f4;
-    border-radius: var(--parent-radius);
-    padding: 24px;
-    margin-bottom: 25px;
-}
-
-.welcome-section h2 {
-    color: var(--parent-purple);
-    margin-bottom: 7px;
-}
-
-.welcome-section p {
-    font-size: 14px;
-}
-
-/* Student Information Card */
-
-.student-card {
+.student-card,
+.student-profile-card,
+.grades-student-card,
+.attendance-student-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-    background: var(--parent-white);
-    border: 1px solid var(--parent-border);
-    border-radius: var(--parent-radius);
-    padding: 22px;
-    margin-bottom: 25px;
-    box-shadow: var(--parent-shadow);
+    gap: 18px;
 }
 
-.student-card h3 {
+.student-card h3,
+.student-profile-card h2,
+.grades-student-card h2,
+.attendance-student-card h2 {
+    color: var(--parent-primary);
     font-size: 17px;
     margin-bottom: 8px;
 }
 
-.student-card p {
+.student-card p,
+.student-profile-card p,
+.grades-student-card p,
+.attendance-student-card p {
+    color: var(--parent-muted);
     font-size: 13px;
 }
 
-.student-card > span {
-    color: var(--parent-purple);
-    background: var(--parent-purple-light);
+.student-card > span,
+.grades-year {
+    background: var(--parent-primary-light);
+    color: var(--parent-primary);
+    padding: 9px 14px;
     border-radius: 10px;
-    padding: 8px 12px;
     font-size: 12px;
 }
 
-/* Cards */
+/* ---------- Student Profile ---------- */
 
-.parent-layout article,
-.parent-layout .card,
-.parent-layout .info-card {
-    background: var(--parent-white);
-    border: 1px solid var(--parent-border);
-    border-radius: var(--parent-radius);
-    padding: 22px;
-    box-shadow: var(--parent-shadow);
+.student-profile-card {
+    justify-content: flex-start;
 }
 
-/* Activity Cards */
-
-.activity-card {
-    background: var(--parent-white);
-    border: 1px solid var(--parent-border);
-    border-radius: var(--parent-radius);
-    padding: 22px;
-    margin-bottom: 25px;
-    box-shadow: var(--parent-shadow);
+.student-avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    border-radius: 50%;
+    background: var(--parent-primary-light);
+    color: var(--parent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
 }
 
-.activity-card h2 {
-    margin-bottom: 15px;
+.student-details {
+    flex: 1;
+    min-width: 150px;
 }
 
-.activity-card ul {
-    padding-right: 22px;
+.student-status,
+.status-active {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e8f6ed;
+    color: #27834b;
+    font-size: 12px;
 }
 
-.activity-card li {
-    color: var(--parent-muted);
-    margin-bottom: 9px;
-    font-size: 14px;
-}
+/* ---------- Statistics ---------- */
 
-/* Statistics */
-
-.statistics-grid {
+.statistics-grid,
+.student-stats,
+.grades-statistics,
+.attendance-statistics {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 25px;
+    gap: 16px;
+    margin-bottom: 22px;
 }
 
-.statistics-grid .stat-card {
+.stat-card,
+.student-stat-card,
+.grades-stat-card,
+.attendance-stat-card {
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: 14px;
+    padding: 20px;
     text-align: center;
+    box-shadow: var(--parent-shadow);
+}
+
+.stat-card h3,
+.student-stat-card span,
+.grades-stat-card span,
+.attendance-stat-card span {
+    color: var(--parent-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stat-card p,
+.student-stat-card strong,
+.grades-stat-card strong,
+.attendance-stat-card strong {
+    display: block;
+    color: var(--parent-primary);
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.stat-purple {
+    border-top: 3px solid #7963a9;
+}
+
+.stat-blue {
+    border-top: 3px solid #42a5f5;
+}
+
+.stat-green {
+    border-top: 3px solid #48ad7a;
+}
+
+.stat-orange {
+    border-top: 3px solid #e6a34a;
+}
+
+/* ---------- Student Information ---------- */
+
+.student-info-grid,
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.info-item,
+.profile-info > div {
+    background: var(--parent-background);
+    border: 1px solid var(--parent-border);
+    border-radius: 11px;
+    padding: 15px;
     min-width: 0;
 }
 
-.stat-card h3 {
-    font-size: 14px;
+.info-item span,
+.info-item label,
+.profile-info label {
+    display: block;
     color: var(--parent-muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.info-item strong,
+.info-item p,
+.profile-info p {
+    color: var(--parent-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.status-active {
+    margin-top: 5px;
+}
+
+/* ---------- Evaluation ---------- */
+
+.evaluation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.evaluation-card {
+    background: var(--parent-background);
+    border: 1px solid var(--parent-border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.evaluation-card h3 {
+    color: var(--parent-text);
+    font-size: 14px;
     margin-bottom: 8px;
 }
 
-.stat-card p {
-    font-size: 25px;
-    font-weight: 800;
-    color: var(--parent-purple);
-}
+/* ---------- Tables ---------- */
 
-.statistics-section {
-    margin-top: 25px;
-}
-
-/* Tables */
-
-.schedule-table-wrapper {
+.schedule-table-wrapper,
+.grades-table-wrapper,
+.attendance-table-wrapper {
     width: 100%;
     overflow-x: auto;
-    border-radius: 14px;
-    border: 1px solid var(--parent-border);
-    background: var(--parent-white);
+    border-radius: 12px;
 }
 
+.schedule-table,
+.grades-table,
+.attendance-table,
 .parent-layout table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 620px;
     background: var(--parent-white);
-    min-width: 650px;
 }
 
-.parent-layout th,
-.parent-layout td {
-    padding: 14px 16px;
-    text-align: right;
+.schedule-table th,
+.schedule-table td,
+.grades-table th,
+.grades-table td,
+.attendance-table th,
+.attendance-table td,
+.parent-layout table th,
+.parent-layout table td {
+    padding: 14px 12px;
+    text-align: center;
     border-bottom: 1px solid var(--parent-border);
     font-size: 13px;
-    white-space: nowrap;
 }
 
-.parent-layout th {
-    background: #f8f6fb;
-    color: var(--parent-purple);
+.schedule-table th,
+.grades-table th,
+.attendance-table th,
+.parent-layout table th {
+    background: var(--parent-primary-light);
+    color: var(--parent-primary);
     font-weight: 700;
 }
 
-.parent-layout tbody tr:hover {
+.schedule-table tbody tr:hover,
+.grades-table tbody tr:hover,
+.attendance-table tbody tr:hover,
+.parent-layout table tbody tr:hover {
     background: #faf9fc;
 }
 
-.parent-layout tbody tr:last-child td {
-    border-bottom: none;
+.schedule-table td:first-child {
+    font-weight: 700;
+    color: var(--parent-primary);
 }
 
-/* Status Labels */
+/* ---------- Status Labels ---------- */
 
 .status-completed,
-.status-pending,
-.status-not-done {
+.grade-status-pass,
+.attendance-present,
+.absence-approved {
     display: inline-block;
-    padding: 5px 10px;
+    background: #e8f6ed;
+    color: #27834b;
+    padding: 5px 11px;
     border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 12px;
 }
 
-.status-completed {
-    background: var(--parent-green);
-    color: #38865a;
+.status-pending,
+.attendance-late,
+.absence-pending {
+    display: inline-block;
+    background: #fff4df;
+    color: #a36a13;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
 }
 
-.status-pending {
-    background: var(--parent-orange);
-    color: #b77935;
+.status-not-done,
+.attendance-absent {
+    display: inline-block;
+    background: #fdeaea;
+    color: #c34444;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
 }
 
-.status-not-done {
-    background: var(--parent-pink);
-    color: #bd5874;
+.attendance-excused {
+    display: inline-block;
+    background: #eaf2ff;
+    color: #3974bd;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
 }
 
-/* Notices */
+/* ---------- Grades Feedback ---------- */
 
-.notice-item {
-    background: #fff;
-    border: 1px solid var(--parent-border);
-    border-radius: 14px;
+.grades-feedback {
+    background: var(--parent-primary-light);
+    border-radius: 12px;
     padding: 18px;
-    margin-bottom: 15px;
+    margin-top: 18px;
 }
 
-.notice-item h3 {
-    font-size: 16px;
+.feedback-label {
+    color: var(--parent-primary);
+    font-weight: 700;
+    display: block;
     margin-bottom: 8px;
-    color: var(--parent-text);
 }
 
-.notice-item p {
+/* ---------- Attendance ---------- */
+
+.attendance-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.attendance-summary h2 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.attendance-summary p {
+    color: var(--parent-muted);
     font-size: 13px;
+}
+
+.attendance-percentage {
+    min-width: 125px;
+    text-align: center;
+    background: var(--parent-primary-light);
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.attendance-percentage strong {
+    display: block;
+    color: var(--parent-primary);
+    font-size: 30px;
+}
+
+.attendance-percentage span {
+    color: var(--parent-muted);
+    font-size: 12px;
+}
+
+.attendance-section-heading {
+    margin-bottom: 18px;
+}
+
+.attendance-section-heading h2 {
+    font-size: 17px;
     margin-bottom: 5px;
 }
 
-.notice-item span {
-    display: inline-block;
-    background: var(--parent-purple-light);
-    color: var(--parent-purple);
-    border-radius: 20px;
-    padding: 4px 10px;
-    font-size: 11px;
-    margin-bottom: 10px;
+.attendance-section-heading p {
+    color: var(--parent-muted);
+    font-size: 13px;
+}
+
+.absence-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--parent-border);
+}
+
+.absence-item:last-child {
+    border-bottom: none;
+}
+
+.absence-item strong {
+    font-size: 14px;
+}
+
+.absence-item p {
+    color: var(--parent-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* ---------- Notices ---------- */
+
+.notice-item {
+    background: var(--parent-background);
+    border: 1px solid var(--parent-border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.notice-item:last-child {
+    margin-bottom: 0;
+}
+
+.notice-item h3 {
+    font-size: 15px;
+    color: var(--parent-text);
+    margin: 8px 0;
+}
+
+.notice-item p {
+    color: var(--parent-muted);
+    font-size: 13px;
+    margin-bottom: 6px;
 }
 
 .notice-item small {
@@ -422,44 +631,48 @@ textarea {
     margin-top: 10px;
 }
 
-/* Profile Information */
-
-.profile-info {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+.notice-item > div > span {
+    display: inline-block;
+    color: var(--parent-primary);
+    background: var(--parent-primary-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
 }
 
-.profile-info > div {
-    background: #faf9fc;
-    border: 1px solid var(--parent-border);
-    border-radius: 12px;
-    padding: 15px;
-    min-width: 0;
+/* ---------- Activity List ---------- */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.profile-info label {
-    display: block;
-    color: var(--parent-muted);
-    font-size: 12px;
-    margin-bottom: 5px;
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--parent-background);
+    border-radius: 10px;
+    padding: 14px;
 }
 
-.profile-info p {
-    color: var(--parent-text);
-    font-size: 14px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
+.activity-dot {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    background: var(--parent-primary);
+    border-radius: 50%;
 }
 
-/* Profile Settings */
+/* ---------- Profile Settings ---------- */
 
 .profile-setting {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    padding: 15px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--parent-border);
 }
 
@@ -469,72 +682,86 @@ textarea {
 
 .profile-setting h3 {
     font-size: 14px;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 }
 
 .profile-setting p {
+    color: var(--parent-muted);
     font-size: 12px;
 }
 
-.profile-setting span {
-    background: var(--parent-green);
-    color: #38865a;
-    border-radius: 20px;
+.profile-setting > span {
+    color: #27834b;
+    background: #e8f6ed;
     padding: 5px 12px;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-/* Footer */
-
-.parent-footer {
-    text-align: center;
-    padding: 20px 10px;
-    border-top: 1px solid var(--parent-border);
-    margin-top: 30px;
-}
-
-.parent-footer p {
+    border-radius: 20px;
     font-size: 12px;
 }
 
-/* Buttons and Forms */
+/* ---------- Buttons and Forms ---------- */
 
 .parent-layout button,
-.parent-layout .btn {
+.parent-content button,
+.parent-main button {
     border: none;
-    border-radius: 11px;
+    background: var(--parent-primary);
+    color: var(--parent-white);
     padding: 10px 18px;
-    background: var(--parent-purple);
-    color: white;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.parent-layout button:hover,
-.parent-layout .btn:hover {
-    background: #66518f;
+    border-radius: 9px;
+    font-size: 13px;
 }
 
 .parent-layout input,
-.parent-layout select,
-.parent-layout textarea {
+.parent-layout textarea,
+.parent-layout select {
     width: 100%;
-    padding: 11px 14px;
     border: 1px solid var(--parent-border);
-    border-radius: 11px;
-    background: white;
+    border-radius: 9px;
+    padding: 11px 13px;
+    background: var(--parent-white);
     color: var(--parent-text);
     outline: none;
 }
 
 .parent-layout input:focus,
-.parent-layout select:focus,
-.parent-layout textarea:focus {
-    border-color: var(--parent-purple);
+.parent-layout textarea:focus,
+.parent-layout select:focus {
+    border-color: var(--parent-primary);
 }
 
-/* Responsive - Tablet */
+/* ---------- Footer ---------- */
+
+.parent-footer {
+    text-align: center;
+    color: var(--parent-muted);
+    font-size: 12px;
+    padding: 22px 10px;
+    margin-top: 25px;
+    border-top: 1px solid var(--parent-border);
+}
+
+/* ---------- Dashboard Sections ---------- */
+
+.student-section,
+.activities-section {
+    margin-bottom: 22px;
+}
+
+.student-section .student-card {
+    margin-bottom: 0;
+}
+
+.activity-card ul {
+    padding-right: 22px;
+}
+
+.activity-card li {
+    color: var(--parent-muted);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+/* ---------- Responsive: Tablet ---------- */
 
 @media (max-width: 1000px) {
     .parent-sidebar {
@@ -545,15 +772,18 @@ textarea {
     .parent-main,
     .parent-content,
     .main-content {
-        padding: 22px;
+        padding: 20px;
     }
 
-    .statistics-grid {
+    .statistics-grid,
+    .student-stats,
+    .grades-statistics,
+    .attendance-statistics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* Responsive - Mobile */
+/* ---------- Responsive: Mobile ---------- */
 
 @media (max-width: 768px) {
     .parent-layout {
@@ -562,26 +792,27 @@ textarea {
 
     .parent-sidebar {
         width: 100%;
-        min-width: 100%;
+        min-width: 0;
         min-height: auto;
-        padding: 15px;
         border-left: none;
         border-bottom: 1px solid var(--parent-border);
-        gap: 15px;
+        padding: 15px;
     }
 
     .sidebar-brand {
-        padding: 5px;
+        padding: 5px 5px 14px;
+        margin-bottom: 12px;
     }
 
     .sidebar-menu {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 8px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
     }
 
     .sidebar-menu a {
-        white-space: nowrap;
+        text-align: center;
+        padding: 10px 7px;
         font-size: 12px;
     }
 
@@ -591,24 +822,40 @@ textarea {
         padding: 16px;
     }
 
-    .parent-topbar h1 {
-        font-size: 21px;
+    .parent-topbar h1,
+    .page-header h1 {
+        font-size: 20px;
     }
 
-    .profile-info {
+    .parent-user {
+        width: 100%;
+    }
+
+    .student-info-grid,
+    .profile-info,
+    .evaluation-grid {
         grid-template-columns: 1fr;
+    }
+
+    .student-card,
+    .student-profile-card,
+    .grades-student-card,
+    .attendance-student-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .attendance-summary {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
-/* Responsive - Small Mobile */
+/* ---------- Responsive: Small Mobile ---------- */
 
 @media (max-width: 480px) {
-    .parent-sidebar {
-        padding: 10px;
-    }
-
-    .sidebar-menu a {
-        padding: 9px 12px;
+    body {
+        font-size: 13px;
     }
 
     .parent-main,
@@ -617,39 +864,46 @@ textarea {
         padding: 12px;
     }
 
-    .parent-topbar {
-        padding: 15px;
+    .sidebar-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-grid,
+    .student-stats,
+    .grades-statistics,
+    .attendance-statistics {
+        grid-template-columns: 1fr;
     }
 
     .welcome-section,
     .student-card,
-    .activity-card {
+    .student-profile-card,
+    .grades-student-card,
+    .attendance-student-card,
+    .activity-card,
+    .student-info-section,
+    .grades-section,
+    .attendance-records,
+    .attendance-summary,
+    .absence-information {
         padding: 16px;
     }
 
-    .statistics-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+    .stat-card,
+    .student-stat-card,
+    .grades-stat-card,
+    .attendance-stat-card {
+        padding: 16px;
     }
 
-    .statistics-grid .stat-card {
-        padding: 14px;
+    .parent-topbar h1,
+    .page-header h1 {
+        font-size: 18px;
     }
 
-    .stat-card p {
-        font-size: 21px;
-    }
-
-    .student-card {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .parent-layout table {
-        min-width: 600px;
-    }
-
+    .absence-item,
     .profile-setting {
         align-items: flex-start;
+        flex-direction: column;
     }
 }
