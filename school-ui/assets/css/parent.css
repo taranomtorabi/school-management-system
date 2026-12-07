@@ -1,7 +1,8 @@
 
-/* ==============================
-   Parent Dashboard - Yasin
-   ============================== */
+/* =====================================
+   Parent Panel - Yasin
+   Shared styles for all parent pages
+   ===================================== */
 
 :root {
     --parent-bg: #f7f6fa;
@@ -19,6 +20,8 @@
     --parent-shadow: 0 4px 18px rgba(57, 54, 71, 0.04);
 }
 
+/* Base */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -30,7 +33,7 @@ html {
     scroll-behavior: smooth;
 }
 
-body.parent-page {
+body {
     font-family: "Vazirmatn", Tahoma, sans-serif;
     background: var(--parent-bg);
     color: var(--parent-text);
@@ -58,6 +61,14 @@ textarea {
     width: 100%;
 }
 
+.parent-main,
+.parent-content,
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
 /* Sidebar */
 
 .parent-sidebar {
@@ -70,6 +81,7 @@ textarea {
     display: flex;
     flex-direction: column;
     gap: 30px;
+    flex-shrink: 0;
 }
 
 .sidebar-brand {
@@ -84,8 +96,8 @@ textarea {
     color: var(--parent-purple);
 }
 
+.sidebar-brand p,
 .sidebar-brand span {
-    display: block;
     color: var(--parent-muted);
     font-size: 12px;
     margin-top: 5px;
@@ -119,32 +131,44 @@ textarea {
     font-weight: 700;
 }
 
-/* Main Content */
+/* Topbar */
 
-.parent-layout > main,
-.parent-layout > .parent-content,
-.parent-layout > .parent-main,
-.parent-layout > .main-content {
-    flex: 1;
-    min-width: 0;
-    padding: 30px;
+.parent-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: var(--parent-radius);
+    padding: 20px 24px;
+    margin-bottom: 25px;
+    box-shadow: var(--parent-shadow);
 }
 
-.parent-layout main {
-    min-width: 0;
+.parent-topbar h1 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.parent-topbar p {
+    color: var(--parent-muted);
+    font-size: 13px;
+}
+
+.parent-user {
+    color: var(--parent-purple);
+    font-size: 14px;
+    font-weight: 600;
 }
 
 /* Headings */
 
-h1,
-h2,
-h3 {
+.parent-layout h1,
+.parent-layout h2,
+.parent-layout h3 {
     line-height: 1.7;
-}
-
-.parent-layout h1 {
-    font-size: 25px;
-    font-weight: 800;
 }
 
 .parent-layout h2 {
@@ -156,26 +180,80 @@ h3 {
     color: var(--parent-muted);
 }
 
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    font-size: 13px;
+}
+
 /* Sections */
 
 .parent-layout section {
     margin-bottom: 25px;
 }
 
-.section-heading {
-    margin-bottom: 18px;
+/* Welcome Section */
+
+.welcome-section {
+    background: var(--parent-purple-light);
+    border: 1px solid #e8e0f4;
+    border-radius: var(--parent-radius);
+    padding: 24px;
+    margin-bottom: 25px;
 }
 
-.section-heading h2 {
-    font-size: 19px;
-    margin-bottom: 5px;
+.welcome-section h2 {
+    color: var(--parent-purple);
+    margin-bottom: 7px;
+}
+
+.welcome-section p {
+    font-size: 14px;
+}
+
+/* Student Information Card */
+
+.student-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: var(--parent-radius);
+    padding: 22px;
+    margin-bottom: 25px;
+    box-shadow: var(--parent-shadow);
+}
+
+.student-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.student-card p {
+    font-size: 13px;
+}
+
+.student-card > span {
+    color: var(--parent-purple);
+    background: var(--parent-purple-light);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
 }
 
 /* Cards */
 
 .parent-layout article,
 .parent-layout .card,
-.parent-layout .stat-card,
 .parent-layout .info-card {
     background: var(--parent-white);
     border: 1px solid var(--parent-border);
@@ -184,24 +262,76 @@ h3 {
     box-shadow: var(--parent-shadow);
 }
 
+/* Activity Cards */
+
+.activity-card {
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: var(--parent-radius);
+    padding: 22px;
+    margin-bottom: 25px;
+    box-shadow: var(--parent-shadow);
+}
+
+.activity-card h2 {
+    margin-bottom: 15px;
+}
+
+.activity-card ul {
+    padding-right: 22px;
+}
+
+.activity-card li {
+    color: var(--parent-muted);
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
 /* Statistics */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.statistics-grid .stat-card {
+    text-align: center;
+    min-width: 0;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: var(--parent-muted);
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--parent-purple);
+}
 
 .statistics-section {
     margin-top: 25px;
 }
 
-.statistics-section > div:not(.section-heading) {
-    border-radius: var(--parent-radius);
-}
-
 /* Tables */
+
+.schedule-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid var(--parent-border);
+    background: var(--parent-white);
+}
 
 .parent-layout table {
     width: 100%;
     border-collapse: collapse;
     background: var(--parent-white);
-    border-radius: 14px;
-    overflow: hidden;
+    min-width: 650px;
 }
 
 .parent-layout th,
@@ -210,6 +340,7 @@ h3 {
     text-align: right;
     border-bottom: 1px solid var(--parent-border);
     font-size: 13px;
+    white-space: nowrap;
 }
 
 .parent-layout th {
@@ -218,7 +349,156 @@ h3 {
     font-weight: 700;
 }
 
-/* Buttons */
+.parent-layout tbody tr:hover {
+    background: #faf9fc;
+}
+
+.parent-layout tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status Labels */
+
+.status-completed,
+.status-pending,
+.status-not-done {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-completed {
+    background: var(--parent-green);
+    color: #38865a;
+}
+
+.status-pending {
+    background: var(--parent-orange);
+    color: #b77935;
+}
+
+.status-not-done {
+    background: var(--parent-pink);
+    color: #bd5874;
+}
+
+/* Notices */
+
+.notice-item {
+    background: #fff;
+    border: 1px solid var(--parent-border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.notice-item h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--parent-text);
+}
+
+.notice-item p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.notice-item span {
+    display: inline-block;
+    background: var(--parent-purple-light);
+    color: var(--parent-purple);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.notice-item small {
+    display: block;
+    color: var(--parent-muted);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* Profile Information */
+
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.profile-info > div {
+    background: #faf9fc;
+    border: 1px solid var(--parent-border);
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.profile-info label {
+    display: block;
+    color: var(--parent-muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.profile-info p {
+    color: var(--parent-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Profile Settings */
+
+.profile-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--parent-border);
+}
+
+.profile-setting:last-child {
+    border-bottom: none;
+}
+
+.profile-setting h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.profile-setting p {
+    font-size: 12px;
+}
+
+.profile-setting span {
+    background: var(--parent-green);
+    color: #38865a;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Footer */
+
+.parent-footer {
+    text-align: center;
+    padding: 20px 10px;
+    border-top: 1px solid var(--parent-border);
+    margin-top: 30px;
+}
+
+.parent-footer p {
+    font-size: 12px;
+}
+
+/* Buttons and Forms */
 
 .parent-layout button,
 .parent-layout .btn {
@@ -235,8 +515,6 @@ h3 {
 .parent-layout .btn:hover {
     background: #66518f;
 }
-
-/* Forms */
 
 .parent-layout input,
 .parent-layout select,
@@ -256,7 +534,7 @@ h3 {
     border-color: var(--parent-purple);
 }
 
-/* Responsive */
+/* Responsive - Tablet */
 
 @media (max-width: 1000px) {
     .parent-sidebar {
@@ -264,13 +542,18 @@ h3 {
         min-width: 220px;
     }
 
-    .parent-layout > main,
-    .parent-layout > .parent-content,
-    .parent-layout > .parent-main,
-    .parent-layout > .main-content {
+    .parent-main,
+    .parent-content,
+    .main-content {
         padding: 22px;
     }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
+
+/* Responsive - Mobile */
 
 @media (max-width: 768px) {
     .parent-layout {
@@ -284,6 +567,7 @@ h3 {
         padding: 15px;
         border-left: none;
         border-bottom: 1px solid var(--parent-border);
+        gap: 15px;
     }
 
     .sidebar-brand {
@@ -301,17 +585,22 @@ h3 {
         font-size: 12px;
     }
 
-    .parent-layout > main,
-    .parent-layout > .parent-content,
-    .parent-layout > .parent-main,
-    .parent-layout > .main-content {
+    .parent-main,
+    .parent-content,
+    .main-content {
         padding: 16px;
     }
 
-    .parent-layout h1 {
+    .parent-topbar h1 {
         font-size: 21px;
     }
+
+    .profile-info {
+        grid-template-columns: 1fr;
+    }
 }
+
+/* Responsive - Small Mobile */
 
 @media (max-width: 480px) {
     .parent-sidebar {
@@ -322,24 +611,45 @@ h3 {
         padding: 9px 12px;
     }
 
-    .parent-layout > main,
-    .parent-layout > .parent-content,
-    .parent-layout > .parent-main,
-    .parent-layout > .main-content {
+    .parent-main,
+    .parent-content,
+    .main-content {
         padding: 12px;
     }
 
-    .parent-layout article,
-    .parent-layout .card,
-    .parent-layout .stat-card,
-    .parent-layout .info-card {
+    .parent-topbar {
         padding: 15px;
     }
 
+    .welcome-section,
+    .student-card,
+    .activity-card {
+        padding: 16px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .statistics-grid .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card p {
+        font-size: 21px;
+    }
+
+    .student-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
     .parent-layout table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
+        min-width: 600px;
+    }
+
+    .profile-setting {
+        align-items: flex-start;
     }
 }
-
