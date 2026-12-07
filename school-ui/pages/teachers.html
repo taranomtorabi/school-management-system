@@ -125,61 +125,33 @@
 
 <body>
 
-<div class="min-h-screen flex">
+<div class="dashboard-wrapper">
 
   <!-- سایدبار -->
-  <aside class="hidden lg:flex flex-col w-64 bg-white border-l border-gray-100 p-5">
+  <aside class="admin-sidebar">
 
-    <div class="flex items-center gap-3 mb-10">
-      <div class="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-xl">
-        🏫
-      </div>
-      <div>
-        <h1 class="font-bold text-lg">مدرسه من</h1>
-        <p class="text-xs text-gray-400">پنل مدیریت</p>
-      </div>
-    </div>
+  <div class="sidebar-logo">
+    <span>🎓</span>
+    <h2>مدرسه هوشمند</h2>
+    <p>سامانه مدیریت مدرسه</p>
+  </div>
 
-    <nav class="space-y-2">
+  <nav class="sidebar-menu">
+    <a href="admin-dashboard.html">🏠 داشبورد</a>
+    <a href="student.html">👥 مدیریت دانش‌آموزان</a>
+    <a href="teachers.html" class="active">👩🏻‍🏫 مدیریت معلمان</a>
+    <a href="classes.html">📚 مدیریت کلاس‌ها</a>
+    <a href="#">📅 برنامه کلاسی</a>
+    <a href="#">📋 کارنامه و نمرات</a>
+    <a href="reports.html">📊 گزارش‌ها</a>
+    <a href="#">⚙️ تنظیمات</a>
+  </nav>
 
-      <a href="admin-dashboard.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
-        <span>🏠</span>
-        <span class="text-sm">داشبورد</span>
-      </a>
+  <div class="sidebar-bottom">
+    <a href="#">🚪 خروج از حساب</a>
+  </div>
 
-      <a href="students.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
-        <span>👨‍🎓</span>
-        <span class="text-sm">دانش‌آموزان</span>
-      </a>
-
-      <a href="teachers.html" class="flex items-center gap-3 p-3 rounded-xl bg-purple-50 text-purple-700 font-semibold">
-        <span>👩‍🏫</span>
-        <span class="text-sm">معلمان</span>
-      </a>
-
-      <a href="classes.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
-        <span>📚</span>
-        <span class="text-sm">کلاس‌ها و دروس</span>
-      </a>
-
-      <a href="reports.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
-        <span>📊</span>
-        <span class="text-sm">گزارش‌ها</span>
-      </a>
-
-      <a href="#" class="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:bg-gray-50">
-        <span>⚙️</span>
-        <span class="text-sm">تنظیمات</span>
-      </a>
-
-    </nav>
-
-    <div class="mt-auto bg-purple-50 rounded-2xl p-4">
-      <p class="text-sm font-semibold text-purple-800">مدیریت مدرسه</p>
-      <p class="text-xs text-purple-500 mt-2">سامانه هوشمند مدرسه</p>
-    </div>
-
-  </aside>
+</aside> 
 
 
   <!-- محتوای اصلی -->
@@ -400,4 +372,5 @@
 </div>
 
 </body>
+<script src="../assets/js/admin.js"></script>
 </html>

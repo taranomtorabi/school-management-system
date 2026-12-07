@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حضور و غیاب | پنل معلم</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *{font-family:'Vazirmatn',sans-serif}
+    body{margin:0;background:#F7F8FC;color:#303044}
+    .sidebar{width:240px;background:white;border-left:1px solid #EAEBF2;position:fixed;right:0;top:0;bottom:0;padding:25px 16px}
+    .logo{text-align:center;color:#5947C8;font-size:19px;font-weight:800;margin-bottom:30px}
+    .menu a{display:block;padding:13px;border-radius:12px;margin-bottom:7px;color:#77788D;text-decoration:none;font-size:13px}
+    .menu a:hover,.menu a.active{background:#F0EDFF;color:#5947C8;font-weight:700}
+    main{margin-right:240px;padding:28px}
+    .card{background:white;border:1px solid #EAEBF2;border-radius:17px;padding:20px;box-shadow:0 4px 18px #28285008}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+    .field{border:1px solid #EAEBF2;border-radius:10px;padding:11px;background:white;font-size:12px;outline:none}
+    .field:focus{border-color:#9B8DE8}
+    .attendance-table{width:100%;border-collapse:collapse;min-width:650px}
+    .attendance-table th,.attendance-table td{padding:14px 12px;text-align:right;border-bottom:1px solid #F0F0F5;font-size:12px}
+    .attendance-table th{color:#77788D;background:#FAFAFD;font-weight:600}
+    .status{border:0;border-radius:9px;padding:7px 10px;font-size:11px;cursor:pointer}
+    .present{background:#E4F7F1;color:#26866B}
+    .absent{background:#FCE9E8;color:#C35C57}
+    .late{background:#FFF2DF;color:#B47A29}
+    .primary-btn{background:#5947C8;color:white;border:0;border-radius:10px;padding:11px 18px;font-size:12px;cursor:pointer}
+    @media(max-width:850px){.sidebar{width:200px}main{margin-right:200px}}
+    @media(max-width:650px){.sidebar{display:none}main{margin:0;padding:16px}.stats{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">🎓 مدرسه هوشمند</div>
+  <nav class="menu">
+    <a href="teacher-dashboard.html">🏠 داشبورد</a>
+    <a href="teacher-classes.html">📚 کلاس‌های من</a>
+    <a href="teacher-attendance.html" class="active">📋 حضور و غیاب</a>
+    <a href="teacher-grades.html">📝 ثبت نمرات</a>
+    <a href="teacher-schedule.html">📅 برنامه هفتگی</a>
+    <a href="teacher-messages.html">💬 پیام‌ها</a>
+    <a href="teacher-profile.html">👤 پروفایل من</a>
+  </nav>
+</aside>
+
+<main>
+  <header class="flex justify-between items-center flex-wrap gap-3">
+    <div>
+      <h1 class="text-xl font-bold">حضور و غیاب دانش‌آموزان</h1>
+      <p class="text-xs text-gray-500 mt-2">ثبت و مدیریت وضعیت حضور دانش‌آموزان</p>
+    </div>
+    <span class="text-sm font-semibold">👩🏻‍🏫 مریم احمدی</span>
+  </header>
+
+  <section class="stats">
+    <div class="card">
+      <p class="text-xs text-gray-500">حاضرین</p>
+      <h2 id="presentCount" class="text-2xl font-bold mt-3 text-green-600">۳</h2>
+    </div>
+    <div class="card">
+      <p class="text-xs text-gray-500">غایبین</p>
+      <h2 id="absentCount" class="text-2xl font-bold mt-3 text-red-500">۱</h2>
+    </div>
+    <div class="card">
+      <p class="text-xs text-gray-500">با تأخیر</p>
+      <h2 id="lateCount" class="text-2xl font-bold mt-3 text-amber-500">۱</h2>
+    </div>
+  </section>
+
+  <section class="card mb-5">
+    <h2 class="font-bold text-sm mb-4">انتخاب کلاس و تاریخ</h2>
+    <div class="flex flex-wrap gap-3">
+      <select id="attendanceClass" class="field flex-1">
+        <option value="هفتم الف">هفتم الف</option>
+        <option value="هفتم ب">هفتم ب</option>
+        <option value="هشتم الف">هشتم الف</option>
+        <option value="نهم ب">نهم ب</option>
+      </select>
+      <input id="attendanceDate" class="field flex-1" type="text" value="۱۴۰۵/۰۹/۱۶" aria-label="تاریخ">
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="flex justify-between items-center flex-wrap gap-3 mb-5">
+      <div>
+        <h2 class="font-bold text-sm">فهرست دانش‌آموزان</h2>
+        <p class="text-xs text-gray-400 mt-2">برای هر دانش‌آموز وضعیت حضور را انتخاب کنید.</p>
+      </div>
+      <button id="saveAttendanceBtn" class="primary-btn">ثبت وضعیت‌ها</button>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="attendance-table">
+        <thead>
+          <tr>
+            <th>ردیف</th>
+            <th>نام دانش‌آموز</th>
+            <th>کد دانش‌آموزی</th>
+            <th>وضعیت حضور</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceTableBody">
+          <tr>
+            <td>۱</td><td>سارا محمدی</td><td>۱۰۰۱</td>
+            <td><select class="field attendance-status"><option value="حاضر">حاضر</option><option value="غایب">غایب</option><option value="تأخیر">تأخیر</option></select></td>
+          </tr>
+          <tr>
+            <td>۲</td><td>آرین رضایی</td><td>۱۰۰۲</td>
+            <td><select class="field attendance-status"><option value="حاضر">حاضر</option><option value="غایب" selected>غایب</option><option value="تأخیر">تأخیر</option></select></td>
+          </tr>
+          <tr>
+            <td>۳</td><td>نیایش کریمی</td><td>۱۰۰۳</td>
+            <td><select class="field attendance-status"><option value="حاضر">حاضر</option><option value="غایب">غایب</option><option value="تأخیر" selected>تأخیر</option></select></td>
+          </tr>
+          <tr>
+            <td>۴</td><td>پارسا احمدی</td><td>۱۰۰۴</td>
+            <td><select class="field attendance-status"><option value="حاضر">حاضر</option><option value="غایب">غایب</option><option value="تأخیر">تأخیر</option></select></td>
+          </tr>
+          <tr>
+            <td>۵</td><td>الناز مرادی</td><td>۱۰۰۵</td>
+            <td><select class="field attendance-status"><option value="حاضر">حاضر</option><option value="غایب">غایب</option><option value="تأخیر">تأخیر</option></select></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="attendanceMessage" class="text-xs text-green-600 mt-4" aria-live="polite"></p>
+  </section>
+</main>
+
+<script src="../assets/js/teacher.js"></script>
+</body>
+</html>
