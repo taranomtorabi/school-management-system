@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تکالیف دانش‌آموز</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', sans-serif;
+      background: #f7f6fa;
+      color: #393647;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: #fff;
+      border-left: 1px solid #eeedf2;
+      padding: 25px 16px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      color: #7963a9;
+      font-size: 21px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .menu a {
+      display: block;
+      padding: 13px 15px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      color: #625e6d;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: #f1edfa;
+      color: #7963a9;
+      font-weight: 700;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin: 0 0 7px;
+    }
+
+    .subtitle {
+      color: #898493;
+      font-size: 13px;
+    }
+
+    .profile {
+      background: #fff;
+      padding: 10px 16px;
+      border: 1px solid #eeedf2;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #eeedf2;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .stat-card p {
+      margin: 0 0 10px;
+      color: #898493;
+      font-size: 13px;
+    }
+
+    .stat-card strong {
+      font-size: 25px;
+    }
+
+    .purple { border-right: 4px solid #7963a9; }
+    .green { border-right: 4px solid #8bc9a7; }
+    .orange { border-right: 4px solid #f2b77e; }
+
+    .section-title {
+      font-size: 18px;
+      margin: 28px 0 15px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .task {
+      background: #fff;
+      border: 1px solid #eeedf2;
+      border-radius: 17px;
+      padding: 19px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .task-info h3 {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+
+    .task-info p {
+      color: #898493;
+      font-size: 12px;
+      margin: 0;
+      line-height: 2;
+    }
+
+    .status {
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pending {
+      background: #fff1df;
+      color: #bd7830;
+    }
+
+    .done {
+      background: #e7f6ed;
+      color: #438d62;
+    }
+
+    .late {
+      background: #fdebed;
+      color: #c65e6b;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 11px 18px;
+      background: #7963a9;
+      color: #fff;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .note {
+      margin-top: 22px;
+      padding: 15px;
+      background: #f1edfa;
+      border-radius: 13px;
+      color: #6d5b91;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-left: none;
+        border-bottom: 1px solid #eeedf2;
+        padding: 15px;
+      }
+
+      .logo {
+        margin-bottom: 15px;
+      }
+
+      .menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .menu a {
+        white-space: nowrap;
+        margin: 0;
+        padding: 10px;
+      }
+
+      .main {
+        padding: 20px 14px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="logo">مدرسه من</div>
+
+      <nav class="menu">
+        <a href="student-dashboard.html">داشبورد</a>
+        <a href="student-schedule.html">برنامه هفتگی</a>
+        <a href="student-homework.html" class="active">تکالیف</a>
+        <a href="student-grades.html">نمرات</a>
+        <a href="student-attendance.html">حضور و غیاب</a>
+        <a href="student-profile.html">پروفایل</a>
+        <a href="student-announcements.html">اطلاعیه‌ها</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1>تکالیف من</h1>
+          <div class="subtitle">اینجا می‌توانی تکالیف و مهلت تحویل آن‌ها را ببینی.</div>
+        </div>
+
+        <div class="profile">👩‍🎓 سارا محمدی</div>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card purple">
+          <p>کل تکالیف</p>
+          <strong>۸</strong>
+        </div>
+
+        <div class="stat-card green">
+          <p>انجام‌شده</p>
+          <strong>۵</strong>
+        </div>
+
+        <div class="stat-card orange">
+          <p>باقی‌مانده</p>
+          <strong>۳</strong>
+        </div>
+      </section>
+
+      <h2 class="section-title">فهرست تکالیف</h2>
+
+      <section class="task-list">
+
+        <article class="task">
+          <div class="task-info">
+            <h3>تمرین فصل سوم ریاضی</h3>
+            <p>درس: ریاضی</p>
+            <p>مهلت تحویل: ۱۴۰۵/۰۹/۱۸</p>
+          </div>
+          <span class="status pending">در انتظار انجام</span>
+        </article>
+
+        <article class="task">
+          <div class="task-info">
+            <h3>خلاصه درس پنجم علوم</h3>
+            <p>درس: علوم</p>
+            <p>مهلت تحویل: ۱۴۰۵/۰۹/۱۹</p>
+          </div>
+          <span class="status done">انجام‌شده</span>
+        </article>
+
+        <article class="task">
+          <div class="task-info">
+            <h3>پاسخ به پرسش‌های درس فارسی</h3>
+            <p>درس: فارسی</p>
+            <p>مهلت تحویل: ۱۴۰۵/۰۹/۲۰</p>
+          </div>
+          <span class="status pending">در انتظار انجام</span>
+        </article>
+
+        <article class="task">
+          <div class="task-info">
+            <h3>تمرین درس زبان انگلیسی</h3>
+            <p>درس: زبان انگلیسی</p>
+            <p>مهلت تحویل: ۱۴۰۵/۰۹/۱۵</p>
+          </div>
+          <span class="status late">مهلت گذشته</span>
+        </article>
+
+        <article class="task">
+          <div class="task-info">
+            <h3>فعالیت درس مطالعات اجتماعی</h3>
+            <p>درس: مطالعات اجتماعی</p>
+            <p>مهلت تحویل: ۱۴۰۵/۰۹/۱۷</p>
+          </div>
+          <span class="status done">انجام‌شده</span>
+        </article>
+
+      </section>
+
+      <div class="note">
+        توجه: اطلاعات و تاریخ‌های این صفحه نمونه هستند و برای نمایش ظاهر پنل قرار داده شده‌اند.
+      </div>
+
+      <a class="back" href="student-dashboard.html">بازگشت به داشبورد</a>
+
+    </main>
+  </div>
+</body>
+</html>
+    
