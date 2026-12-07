@@ -5,19 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>برنامه هفتگی | پنل والدین</title>
+
     <link rel="stylesheet" href="../assets/css/parent.css">
 </head>
-<body>
+
+<body class="parent-page">
 
 <div class="parent-layout">
 
+    <!-- Sidebar -->
     <aside class="parent-sidebar">
+
         <div class="sidebar-brand">
-            <h2>پنل والدین</h2>
-            <p>سامانه مدیریت مدرسه</p>
+            <h2>سامانه مدرسه</h2>
+            <span>پنل والدین</span>
         </div>
 
-        
         <nav class="sidebar-menu">
             <a href="parent-dashboard.html">داشبورد</a>
             <a href="parent-student.html">وضعیت تحصیلی فرزند</a>
@@ -29,36 +32,44 @@
             <a href="parent-messages.html">ارتباط با مدرسه</a>
             <a href="parent-profile.html">پروفایل والدین</a>
         </nav>
+
     </aside>
 
-    <main class="parent-main">
+    <!-- Main Content -->
+    <main class="parent-content">
 
-        <header class="parent-topbar">
+        <!-- Header -->
+        <header class="page-header">
             <div>
                 <h1>برنامه هفتگی</h1>
                 <p>برنامه کلاس‌ها و ساعات آموزشی فرزند شما</p>
             </div>
 
             <div class="parent-user">
-                <span>خوش آمدید، والد گرامی</span>
+                <span>والد دانش‌آموز</span>
             </div>
         </header>
 
+        <!-- Welcome Section -->
         <section class="welcome-section">
             <h2>برنامه هفتگی فرزند</h2>
             <p>در این بخش می‌توانید برنامه درسی و زمان‌بندی کلاس‌ها را مشاهده کنید.</p>
         </section>
 
+        <!-- Student Information -->
         <section class="student-card">
             <div>
                 <h3>اطلاعات دانش‌آموز</h3>
-                <p>نام: آرش محمدی</p>
-                <p>پایه: هشتم | کلاس: ۸/۲</p>
+                <p>نام: محمد رضایی</p>
+                <p>پایه: هشتم | کلاس: هشتم الف</p>
             </div>
+
             <span>سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
         </section>
 
+        <!-- Weekly Schedule -->
         <section class="schedule-section">
+
             <div class="section-heading">
                 <h2>جدول برنامه هفتگی</h2>
                 <p>برنامه نمونه کلاس‌ها</p>
@@ -66,6 +77,7 @@
 
             <div class="schedule-table-wrapper">
                 <table class="schedule-table">
+
                     <thead>
                         <tr>
                             <th>ساعت</th>
@@ -124,12 +136,16 @@
                             <td>قرآن</td>
                         </tr>
                     </tbody>
+
                 </table>
             </div>
+
         </section>
 
+        <!-- Schedule Notes -->
         <section class="activity-card">
             <h2>نکات برنامه هفتگی</h2>
+
             <ul>
                 <li>دانش‌آموز باید پیش از شروع کلاس‌ها در مدرسه حضور داشته باشد.</li>
                 <li>وسایل مورد نیاز هر درس طبق برنامه آماده شود.</li>
@@ -137,11 +153,13 @@
             </ul>
         </section>
 
+        <!-- Footer -->
         <footer class="parent-footer">
             <p>سامانه مدیریت مدرسه | پنل والدین</p>
         </footer>
 
     </main>
+
 </div>
 
 </body>
