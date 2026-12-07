@@ -4,17 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پروفایل و تنظیمات | پنل والدین</title>
+    <title>پروفایل والدین | پنل والدین</title>
     <link rel="stylesheet" href="../assets/css/parent.css">
 </head>
-<body>
+
+<body class="parent-page">
 
 <div class="parent-layout">
 
     <aside class="parent-sidebar">
         <div class="sidebar-brand">
-            <h2>پنل والدین</h2>
-            <p>سامانه مدیریت مدرسه</p>
+            <h2>سامانه مدرسه</h2>
+            <p>پنل والدین</p>
         </div>
 
         <nav class="sidebar-menu">
@@ -23,23 +24,23 @@
             <a href="parent-grades.html">کارنامه و نمرات</a>
             <a href="parent-attendance.html">حضور و غیاب</a>
             <a href="parent-schedule.html">برنامه هفتگی</a>
-            <a href="parent-homework.html">تکالیف و فعالیت‌ها</a>
-            <a href="parent-notices.html">اطلاعیه‌های مدرسه</a>
-            <a href="parent-messages.html">ارتباط با معلمان</a>
-            <a href="parent-profile.html" class="active">پروفایل و تنظیمات</a>
+            <a href="parent-homework.html">تکالیف</a>
+            <a href="parent-notices.html">اطلاعیه‌ها</a>
+            <a href="parent-messages.html">ارتباط با مدرسه</a>
+            <a href="parent-profile.html" class="active">پروفایل والدین</a>
         </nav>
     </aside>
 
-    <main class="parent-main">
+    <main class="parent-content">
 
-        <header class="parent-topbar">
+        <header class="page-header">
             <div>
                 <h1>پروفایل و تنظیمات</h1>
                 <p>مشاهده اطلاعات حساب کاربری و تنظیمات والدین</p>
             </div>
 
             <div class="parent-user">
-                <span>خوش آمدید، والد گرامی</span>
+                <span>والد دانش‌آموز</span>
             </div>
         </header>
 
@@ -51,8 +52,8 @@
             </p>
         </section>
 
-        <section class="student-card">
-            <div>
+        <section class="student-profile-card">
+            <div class="student-details">
                 <h3>اطلاعات حساب</h3>
                 <p>نام: علی محمدی</p>
                 <p>نوع حساب: والد دانش‌آموز</p>
@@ -60,7 +61,7 @@
             <span>حساب کاربری فعال</span>
         </section>
 
-        <section class="activity-card">
+        <section class="student-info-section">
             <div class="section-heading">
                 <h2>اطلاعات شخصی</h2>
                 <p>مشخصات والد یا سرپرست دانش‌آموز</p>
@@ -99,52 +100,61 @@
             </div>
         </section>
 
-        <section class="activity-card">
+        <section class="student-info-section">
             <div class="section-heading">
                 <h2>اطلاعات فرزند</h2>
-                <p>دانش‌آموزان متصل به حساب والدین</p>
+                <p>دانش‌آموز متصل به حساب والدین</p>
             </div>
 
-            <div class="notice-item">
-                <h3>آرش محمدی</h3>
-                <p>پایه تحصیلی: هشتم</p>
-                <p>کلاس: ۸/۲</p>
-                <p>وضعیت: دانش‌آموز فعال</p>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div>
+                        <h3>محمد رضایی</h3>
+                        <p>پایه تحصیلی: هشتم</p>
+                        <p>کلاس: هشتم الف</p>
+                        <p>وضعیت: دانش‌آموز فعال</p>
+                        <p>سال تحصیلی: ۱۴۰۵ - ۱۴۰۶</p>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="activity-card">
+        <section class="student-info-section">
             <div class="section-heading">
                 <h2>تنظیمات اعلان‌ها</h2>
                 <p>تنظیمات نمایشی مربوط به دریافت اطلاع‌رسانی‌ها</p>
             </div>
 
-            <div class="profile-setting">
-                <div>
-                    <h3>اطلاع‌رسانی نمرات</h3>
-                    <p>اعلان مربوط به ثبت نمرات جدید</p>
-                </div>
-                <span>فعال</span>
-            </div>
+            <div class="activity-list">
 
-            <div class="profile-setting">
-                <div>
-                    <h3>اطلاع‌رسانی حضور و غیاب</h3>
-                    <p>اعلان مربوط به وضعیت حضور دانش‌آموز</p>
+                <div class="profile-setting">
+                    <div>
+                        <h3>اطلاع‌رسانی نمرات</h3>
+                        <p>اعلان مربوط به ثبت نمرات جدید</p>
+                    </div>
+                    <span>فعال</span>
                 </div>
-                <span>فعال</span>
-            </div>
 
-            <div class="profile-setting">
-                <div>
-                    <h3>اطلاعیه‌های مدرسه</h3>
-                    <p>نمایش اطلاعیه‌های جدید مدرسه</p>
+                <div class="profile-setting">
+                    <div>
+                        <h3>اطلاع‌رسانی حضور و غیاب</h3>
+                        <p>اعلان مربوط به وضعیت حضور دانش‌آموز</p>
+                    </div>
+                    <span>فعال</span>
                 </div>
-                <span>فعال</span>
+
+                <div class="profile-setting">
+                    <div>
+                        <h3>اطلاعیه‌های مدرسه</h3>
+                        <p>نمایش اطلاعیه‌های جدید مدرسه</p>
+                    </div>
+                    <span>فعال</span>
+                </div>
+
             </div>
         </section>
 
-        <section class="activity-card">
+        <section class="student-info-section">
             <div class="section-heading">
                 <h2>تنظیمات امنیت حساب</h2>
                 <p>اطلاعات امنیتی حساب کاربری</p>
