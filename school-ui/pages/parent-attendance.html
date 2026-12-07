@@ -70,25 +70,25 @@
 
             <div class="attendance-stat-card">
                 <span>روزهای حضور</span>
-                <strong>۸۷</strong>
+                <strong id="presentCount">۸۷</strong>
                 <small>روز</small>
             </div>
 
             <div class="attendance-stat-card">
                 <span>غیبت موجه</span>
-                <strong>۳</strong>
+                <strong id="excusedCount">۳</strong>
                 <small>روز</small>
             </div>
 
             <div class="attendance-stat-card">
                 <span>غیبت غیرموجه</span>
-                <strong>۱</strong>
+                <strong id="absentCount">۱</strong>
                 <small>روز</small>
             </div>
 
             <div class="attendance-stat-card">
                 <span>تأخیر</span>
-                <strong>۲</strong>
+                <strong id="lateCount">۲</strong>
                 <small>مرتبه</small>
             </div>
 
@@ -103,7 +103,7 @@
             </div>
 
             <div class="attendance-percentage">
-                <strong>۹۵٪</strong>
+                <strong id="attendancePercentage">۹۵٪</strong>
                 <span>درصد حضور</span>
             </div>
 
@@ -131,7 +131,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="attendanceTableBody">
 
                         <tr>
                             <td>۱</td>
@@ -225,6 +225,85 @@
     </main>
 
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // تبدیل اعداد فارسی و عربی به انگلیسی
+    function toEnglishNumber(value) {
+        const persian = "۰۱۲۳۴۵۶۷۸۹";
+        const arabic = "٠١٢٣٤٥٦٧٨٩";
+
+        return String(value)
+            .replace(/[۰-۹]/g, digit => persian.indexOf(digit))
+            .replace(/[٠-٩]/g, digit => arabic.indexOf(digit));
+    }
+
+    // تبدیل اعداد انگلیسی به فارسی
+    function toPersianNumber(value) {
+        return String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+    }
+
+    // محاسبه آمار از روی سوابق جدول
+    const rows = document.querySelectorAll("#attendanceTableBody tr");
+
+    let present = 0;
+    let late = 0;
+    let absent = 0;
+    let excused = 0;
+
+    rows.forEach(function (row) {
+        const status = row.cells[3].textContent.trim();
+
+        if (status.includes("حاضر")) {
+            present++;
+        } else if (status.includes("تأخیر") || status.includes("تاخیر")) {
+            late++;
+        } else if (status.includes("موجه")) {
+            excused++;
+        } else if (status.includes("غایب")) {
+            absent++;
+        }
+    });
+
+    // به‌روزرسانی آمار جدول در کارت‌ها
+    document.getElementById("presentCount").textContent =
+        toPersianNumber(present);
+
+    document.getElementById("lateCount").textContent =
+        toPersianNumber(late);
+
+    document.getElementById("absentCount").textContent =
+        toPersianNumber(absent);
+
+    document.getElementById("excusedCount").textContent =
+        toPersianNumber(excused);
+
+    // محاسبه درصد حضور بر اساس سوابق ثبت‌شده
+    const total = present + late + absent + excused;
+
+    if (total > 0) {
+        const percentage = Math.round(((present + late) / total) * 100);
+
+        document.getElementById("attendancePercentage").textContent =
+            toPersianNumber(percentage) + "٪";
+    }
+
+});
+</script>
 
 </body>
 </html>
