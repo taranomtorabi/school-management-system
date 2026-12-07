@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کارنامه و نمرات | پنل والدین</title>
+
+    <link rel="stylesheet" href="../assets/css/parent.css">
+</head>
+
+<body class="parent-page">
+
+<div class="parent-layout">
+
+    <!-- Sidebar -->
+    <aside class="parent-sidebar">
+
+        <div class="sidebar-brand">
+            <h2>سامانه مدرسه</h2>
+            <span>پنل والدین</span>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="parent-dashboard.html">داشبورد</a>
+            <a href="parent-student.html">وضعیت تحصیلی فرزند</a>
+            <a href="parent-grades.html" class="active">کارنامه و نمرات</a>
+            <a href="parent-attendance.html">حضور و غیاب</a>
+            <a href="parent-schedule.html">برنامه هفتگی</a>
+            <a href="parent-homework.html">تکالیف</a>
+            <a href="parent-notices.html">اطلاعیه‌ها</a>
+            <a href="parent-messages.html">ارتباط با مدرسه</a>
+            <a href="parent-profile.html">پروفایل والدین</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="parent-content">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div>
+                <h1>کارنامه و نمرات</h1>
+                <p>مشاهده عملکرد درسی و نتایج ارزیابی فرزند</p>
+            </div>
+
+            <div class="parent-user">
+                <span>والد دانش‌آموز</span>
+            </div>
+        </header>
+
+        <!-- Student Information -->
+        <section class="grades-student-card">
+
+            <div>
+                <h2>محمد رضایی</h2>
+                <p>پایه هشتم | کلاس هشتم الف</p>
+            </div>
+
+            <div class="grades-year">
+                <span>سال تحصیلی</span>
+                <strong>۱۴۰۵ - ۱۴۰۶</strong>
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="grades-statistics">
+
+            <div class="grades-stat-card">
+                <span>میانگین کل</span>
+                <strong id="averageGrade">۱۸.۵۰</strong>
+                <small>از ۲۰</small>
+            </div>
+
+            <div class="grades-stat-card">
+                <span>بالاترین نمره</span>
+                <strong id="highestGrade">۲۰</strong>
+                <small id="highestSubject">درس علوم</small>
+            </div>
+
+            <div class="grades-stat-card">
+                <span>پایین‌ترین نمره</span>
+                <strong id="lowestGrade">۱۶.۵</strong>
+                <small id="lowestSubject">درس ریاضی</small>
+            </div>
+
+            <div class="grades-stat-card">
+                <span>تعداد دروس</span>
+                <strong id="subjectCount">۸</strong>
+                <small>درس آموزشی</small>
+            </div>
+
+        </section>
+
+        <!-- Grades Table -->
+        <section class="grades-section">
+
+            <div class="grades-section-heading">
+                <div>
+                    <h2>جدول نمرات دروس</h2>
+                    <p>جزئیات نمرات ثبت‌شده دانش‌آموز</p>
+                </div>
+            </div>
+
+            <div class="grades-table-wrapper">
+
+                <table class="grades-table">
+
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>نام درس</th>
+                            <th>نمره مستمر</th>
+                            <th>نمره پایانی</th>
+                            <th>نمره نهایی</th>
+                            <th>وضعیت</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="gradesTableBody">
+
+                        <tr>
+                            <td>۱</td>
+                            <td>ریاضی</td>
+                            <td>۱۷</td>
+                            <td>۱۶</td>
+                            <td class="final-grade">۱۶.۵</td>
+                            <td><span class="grade-status-pass">قبول</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>۲</td>
+                            <td>علوم</td>
+                            <td>۲۰</td>
+                            <td>۲۰</td>
+                            <td class="final-grade">۲۰</td>
+                            <td><span class="grade-status-pass">قبول</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>۳</td>
+                            <td>فارسی</td>
+                            <td>۱۹</td>
+                            <td>۱۸</td>
+                            <td class="final-grade">۱۸.۵</td>
+                            <td><span class="grade-status-pass">قبول</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>۴</td>
+                            <td>زبان انگلیسی</td>
+                            <td>۱۸</td>
+                            <td>۱۷</td>
+                            <td class="final-grade">۱۷.۵</td>
+                            <td><span class="grade-status-pass">قبول</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>۵</td>
+                            <td>مطالعات اجتماعی</td>
+                            <td>۱۹</td>
+                            <td>۱۹</td>
+                            <td class="final-grade">۱۹</td>
+                            <td><span class="grade-status-pass">قبول</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>۶</td>
+                            <td>عربی</td>
+                            <td>۱۸</td>
+                            <td>۱۸</td>
+                            <td class="final-grade">۱۸</td>
+                            <td><span class="grade-status-pass">قبول</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>۷</td>
+                            <td>پیام‌های آسمانی</td>
+                            <td>۱۹</td>
+                            <td>۱۹</td>
+                            <td class="final-grade">۱۹</td>
+                            <td><span class="grade-status-pass">قبول</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>۸</td>
+                            <td>فرهنگ و هنر</td>
+                            <td>۲۰</td>
+                            <td>۱۹</td>
+                            <td class="final-grade">۱۹.۵</td>
+                            <td><span class="grade-status-pass">قبول</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Teacher Feedback -->
+        <section class="grades-feedback">
+
+            <div>
+                <h2>نظر و بازخورد معلم</h2>
+                <p>
+                    عملکرد دانش‌آموز در این دوره تحصیلی مطلوب بوده است.
+                    با تمرین بیشتر در درس ریاضی می‌تواند نتایج بهتری کسب کند.
+                </p>
+            </div>
+
+            <span class="feedback-label">عملکرد خوب</span>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="parent-footer">
+            <p>سامانه مدیریت مدرسه | پنل والدین</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // تبدیل اعداد فارسی و عربی به انگلیسی برای محاسبات
+    function toEnglishNumber(value) {
+        const persian = "۰۱۲۳۴۵۶۷۸۹";
+        const arabic = "٠١٢٣٤٥٦٧٨٩";
+
+        return String(value)
+            .replace(/[۰-۹]/g, digit => persian.indexOf(digit))
+            .replace(/[٠-٩]/g, digit => arabic.indexOf(digit))
+            .replace("٫", ".");
+    }
+
+    // تبدیل اعداد انگلیسی به فارسی برای نمایش
+    function toPersianNumber(value) {
+        return String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+    }
+
+    // محاسبه آمار از جدول نمرات
+    const rows = document.querySelectorAll("#gradesTableBody tr");
+    const grades = [];
+
+    rows.forEach(function (row) {
+        const subject = row.cells[1].textContent.trim();
+        const gradeCell = row.querySelector(".final-grade");
+        const statusCell = row.cells[5].querySelector("span");
+
+        const grade = parseFloat(toEnglishNumber(gradeCell.textContent));
+
+        if (!Number.isNaN(grade)) {
+            grades.push({
+                subject: subject,
+                grade: grade
+            });
+
+            if (grade >= 10) {
+                statusCell.textContent = "قبول";
+                statusCell.className = "grade-status-pass";
+            } else {
+                statusCell.textContent = "مردود";
+                statusCell.className = "grade-status-fail";
+            }
+        }
+    });
+
+    if (grades.length > 0) {
+
+        const total = grades.reduce((sum, item) => sum + item.grade, 0);
+        const average = total / grades.length;
+
+        const highest = grades.reduce((a, b) =>
+            a.grade >= b.grade ? a : b
+        );
+
+        const lowest = grades.reduce((a, b) =>
+            a.grade <= b.grade ? a : b
+        );
+
+        document.getElementById("averageGrade").textContent =
+            toPersianNumber(average.toFixed(2));
+
+        document.getElementById("highestGrade").textContent =
+            toPersianNumber(highest.grade);
+
+        document.getElementById("lowestGrade").textContent =
+            toPersianNumber(lowest.grade);
+
+        document.getElementById("highestSubject").textContent =
+            "درس " + highest.subject;
+
+        document.getElementById("lowestSubject").textContent =
+            "درس " + lowest.subject;
+
+        document.getElementById("subjectCount").textContent =
+            toPersianNumber(grades.length);
+    }
+
+});
+</script>
+
+</body>
+</html>
