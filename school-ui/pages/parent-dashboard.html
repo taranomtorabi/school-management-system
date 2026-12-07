@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>داشبورد والدین | سامانه مدرسه</title>
-
     <link rel="stylesheet" href="../assets/css/parent.css">
 </head>
 <body class="parent-page">
@@ -21,33 +20,15 @@
             </div>
 
             <nav class="sidebar-menu">
-                <a href="parent-dashboard.html" class="active">
-                    داشبورد
-                </a>
-                <a href="parent-student.html">
-                    وضعیت تحصیلی فرزند
-                </a>
-                <a href="parent-grades.html">
-                    کارنامه و نمرات
-                </a>
-                <a href="parent-attendance.html">
-                    حضور و غیاب
-                </a>
-                <a href="parent-schedule.html">
-                    برنامه هفتگی
-                </a>
-                <a href="parent-homework.html">
-                    تکالیف
-                </a>
-                <a href="parent-notices.html">
-                    اطلاعیه‌ها
-                </a>
-                <a href="parent-messages.html">
-                    ارتباط با مدرسه
-                </a>
-                <a href="parent-profile.html">
-                    پروفایل والدین
-                </a>
+                <a href="parent-dashboard.html">داشبورد</a>
+                <a href="parent-student.html">وضعیت تحصیلی فرزند</a>
+                <a href="parent-grades.html">کارنامه و نمرات</a>
+                <a href="parent-attendance.html">حضور و غیاب</a>
+                <a href="parent-schedule.html">برنامه هفتگی</a>
+                <a href="parent-homework.html">تکالیف</a>
+                <a href="parent-notices.html">اطلاعیه‌ها</a>
+                <a href="parent-messages.html">ارتباط با مدرسه</a>
+                <a href="parent-profile.html">پروفایل والدین</a>
             </nav>
 
         </aside>
@@ -68,7 +49,7 @@
             </header>
 
             <section class="welcome-section">
-                <h2>سلام، خوش آمدید 👋</h2>
+                <h2 id="welcomeTitle">سلام، خوش آمدید 👋</h2>
                 <p>
                     در این قسمت می‌توانید وضعیت تحصیلی فرزند خود را بررسی کنید.
                 </p>
@@ -98,25 +79,29 @@
 
                 <div class="statistics-grid">
 
-                    <article class="stat-card">
+                    <article class="stat-card" data-page="parent-grades.html"
+                        tabindex="0" role="link" aria-label="مشاهده کارنامه و نمرات">
                         <span>میانگین نمرات</span>
                         <strong>۱۸.۵۰</strong>
                         <small>از ۲۰</small>
                     </article>
 
-                    <article class="stat-card">
+                    <article class="stat-card" data-page="parent-attendance.html"
+                        tabindex="0" role="link" aria-label="مشاهده حضور و غیاب">
                         <span>حضور در کلاس</span>
                         <strong>۹۵٪</strong>
                         <small>وضعیت حضور</small>
                     </article>
 
-                    <article class="stat-card">
+                    <article class="stat-card" data-page="parent-homework.html"
+                        tabindex="0" role="link" aria-label="مشاهده تکالیف">
                         <span>تکالیف باقی‌مانده</span>
                         <strong>۳</strong>
                         <small>تکلیف انجام‌نشده</small>
                     </article>
 
-                    <article class="stat-card">
+                    <article class="stat-card" data-page="parent-notices.html"
+                        tabindex="0" role="link" aria-label="مشاهده اطلاعیه‌ها">
                         <span>اطلاعیه‌های جدید</span>
                         <strong>۲</strong>
                         <small>اطلاعیه خوانده‌نشده</small>
@@ -132,12 +117,14 @@
                     <h2>آخرین فعالیت‌ها</h2>
                 </div>
 
-                <div class="activity-card">
+                <div class="activity-card" data-page="parent-homework.html"
+                    tabindex="0" role="link">
                     <h3>وضعیت تکالیف</h3>
                     <p>۳ تکلیف برای بررسی باقی مانده است.</p>
                 </div>
 
-                <div class="activity-card">
+                <div class="activity-card" data-page="parent-notices.html"
+                    tabindex="0" role="link">
                     <h3>اطلاعیه مدرسه</h3>
                     <p>اطلاعیه جدیدی از طرف مدرسه منتشر شده است.</p>
                 </div>
@@ -147,6 +134,62 @@
         </main>
 
     </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // تشخیص صفحه فعال در منو
+            const currentPage = window.location.pathname.split("/").pop();
+
+            document.querySelectorAll(".sidebar-menu a").forEach(link => {
+                link.classList.remove("active");
+
+                const linkPage = link.getAttribute("href");
+
+                if (linkPage === currentPage) {
+                    link.classList.add("active");
+                }
+            });
+
+            // پیام خوش‌آمدگویی متناسب با ساعت
+            const welcomeTitle = document.getElementById("welcomeTitle");
+            const hour = new Date().getHours();
+
+            if (hour >= 5 && hour < 12) {
+                welcomeTitle.textContent = "صبح بخیر، خوش آمدید 🌞";
+            } else if (hour >= 12 && hour < 18) {
+                welcomeTitle.textContent = "ظهر بخیر، خوش آمدید 👋";
+            } else {
+                welcomeTitle.textContent = "عصر بخیر، خوش آمدید 🌙";
+            }
+
+            // هدایت کارت‌ها به صفحات مربوطه
+            function navigateToPage(element) {
+                const page = element.dataset.page;
+
+                if (page) {
+                    window.location.href = page;
+                }
+            }
+
+            document.querySelectorAll("[data-page]").forEach(card => {
+
+                card.addEventListener("click", function () {
+                    navigateToPage(this);
+                });
+
+                card.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        navigateToPage(this);
+                    }
+                });
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>
