@@ -57,28 +57,45 @@
 
             <article class="student-stat-card stat-purple">
                 <h3>معلمان</h3>
-                <p>۶</p>
+                <p id="teacherCount">۶</p>
             </article>
 
             <article class="student-stat-card stat-blue">
                 <h3>مسئولان مدرسه</h3>
-                <p>۳</p>
+                <p id="staffCount">۳</p>
             </article>
 
             <article class="student-stat-card stat-green">
                 <h3>راه‌های ارتباطی</h3>
-                <p>۲</p>
+                <p id="contactCount">۳</p>
             </article>
 
         </section>
 
+        <!-- Search -->
         <section class="student-info-section">
+            <div class="section-heading">
+                <h2>جست‌وجوی کادر مدرسه</h2>
+                <p>نام معلم، درس یا مسئول موردنظر را وارد کنید.</p>
+            </div>
+
+            <input
+                type="search"
+                id="contactSearch"
+                placeholder="مثلاً ریاضی یا آقای احمدی..."
+                aria-label="جست‌وجوی معلم یا مسئول مدرسه"
+            >
+
+            <p id="searchResult" aria-live="polite"></p>
+        </section>
+
+        <section class="student-info-section" id="teachersSection">
             <div class="section-heading">
                 <h2>ارتباط با معلمان</h2>
                 <p>اطلاعات معلمان کلاس دانش‌آموز</p>
             </div>
 
-            <div class="activity-list">
+            <div class="activity-list" id="teachersList">
 
                 <div class="activity-item">
                     <div>
@@ -110,13 +127,13 @@
             </div>
         </section>
 
-        <section class="student-info-section">
+        <section class="student-info-section" id="staffSection">
             <div class="section-heading">
                 <h2>مسئولان مدرسه</h2>
                 <p>راه‌های پیگیری امور اداری و آموزشی</p>
             </div>
 
-            <div class="activity-list">
+            <div class="activity-list" id="staffList">
 
                 <div class="activity-item">
                     <div>
@@ -145,13 +162,13 @@
             </div>
         </section>
 
-        <section class="student-info-section">
+        <section class="student-info-section" id="contactSection">
             <div class="section-heading">
                 <h2>راه‌های ارتباطی مدرسه</h2>
                 <p>روش‌های پیگیری امور آموزشی و اداری</p>
             </div>
 
-            <div class="activity-list">
+            <div class="activity-list" id="contactList">
                 <div class="activity-item">
                     <p>مراجعه حضوری در ساعات اداری مدرسه</p>
                 </div>
@@ -172,6 +189,82 @@
 
     </main>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // دریافت اطلاعات معلمان و مسئولان
+    const teachers = Array.from(
+        document.querySelectorAll("#teachersList .activity-item")
+    );
+
+    const staff = Array.from(
+        document.querySelectorAll("#staffList .activity-item")
+    );
+
+    const contacts = Array.from(
+        document.querySelectorAll("#contactList .activity-item")
+    );
+
+    // بروزرسانی آمار
+    document.getElementById("teacherCount").textContent = teachers.length;
+    document.getElementById("staffCount").textContent = staff.length;
+    document.getElementById("contactCount").textContent = contacts.length;
+
+    // جست‌وجوی معلمان و مسئولان
+    const searchInput = document.getElementById("contactSearch");
+    const searchResult = document.getElementById("searchResult");
+
+    const searchableItems = teachers.concat(staff);
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = searchInput.value.trim().toLowerCase();
+
+        let foundCount = 0;
+
+        searchableItems.forEach(function (item) {
+
+            const itemText = item.textContent.toLowerCase();
+
+            const matches = itemText.includes(searchText);
+
+            item.style.display = matches ? "" : "none";
+
+            if (matches) {
+                foundCount++;
+            }
+        });
+
+        if (searchText === "") {
+            searchResult.textContent = "";
+            return;
+        }
+
+        if (foundCount === 0) {
+            searchResult.textContent = "موردی با این مشخصات پیدا نشد.";
+        } else {
+            searchResult.textContent =
+                foundCount + " مورد پیدا شد.";
+        }
+
+    });
+
+});
+</script>
 
 </body>
 </html>
