@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ارتباط با مدرسه | پنل والدین</title>
+    <link rel="stylesheet" href="../assets/css/parent.css">
+</head>
+
+<body class="parent-page">
+
+<div class="parent-layout">
+
+    <aside class="parent-sidebar">
+        <div class="sidebar-brand">
+            <h2>سامانه مدرسه</h2>
+            <p>پنل والدین</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="parent-dashboard.html">داشبورد</a>
+            <a href="parent-student.html">وضعیت تحصیلی فرزند</a>
+            <a href="parent-grades.html">کارنامه و نمرات</a>
+            <a href="parent-attendance.html">حضور و غیاب</a>
+            <a href="parent-schedule.html">برنامه هفتگی</a>
+            <a href="parent-homework.html">تکالیف</a>
+            <a href="parent-notices.html">اطلاعیه‌ها</a>
+            <a href="parent-messages.html" class="active">ارتباط با مدرسه</a>
+            <a href="parent-profile.html">پروفایل والدین</a>
+        </nav>
+    </aside>
+
+    <main class="parent-content">
+
+        <header class="page-header">
+            <div>
+                <h1>ارتباط با معلمان و مدرسه</h1>
+                <p>اطلاعات ارتباطی کادر آموزشی و مسئولان مدرسه</p>
+            </div>
+
+            <div class="parent-user">
+                <span>والد دانش‌آموز</span>
+            </div>
+        </header>
+
+        <section class="student-profile-card">
+            <div class="student-details">
+                <h3>اطلاعات دانش‌آموز</h3>
+                <p>نام: محمد رضایی</p>
+                <p>پایه: هشتم | کلاس: هشتم الف</p>
+            </div>
+            <span>سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+        </section>
+
+        <section class="student-stats">
+
+            <article class="student-stat-card stat-purple">
+                <h3>معلمان</h3>
+                <p id="teacherCount">۶</p>
+            </article>
+
+            <article class="student-stat-card stat-blue">
+                <h3>مسئولان مدرسه</h3>
+                <p id="staffCount">۳</p>
+            </article>
+
+            <article class="student-stat-card stat-green">
+                <h3>راه‌های ارتباطی</h3>
+                <p id="contactCount">۳</p>
+            </article>
+
+        </section>
+
+        <!-- Search -->
+        <section class="student-info-section">
+            <div class="section-heading">
+                <h2>جست‌وجوی کادر مدرسه</h2>
+                <p>نام معلم، درس یا مسئول موردنظر را وارد کنید.</p>
+            </div>
+
+            <input
+                type="search"
+                id="contactSearch"
+                placeholder="مثلاً ریاضی یا آقای احمدی..."
+                aria-label="جست‌وجوی معلم یا مسئول مدرسه"
+            >
+
+            <p id="searchResult" aria-live="polite"></p>
+        </section>
+
+        <section class="student-info-section" id="teachersSection">
+            <div class="section-heading">
+                <h2>ارتباط با معلمان</h2>
+                <p>اطلاعات معلمان کلاس دانش‌آموز</p>
+            </div>
+
+            <div class="activity-list" id="teachersList">
+
+                <div class="activity-item">
+                    <div>
+                        <h3>آقای احمدی</h3>
+                        <p>درس: ریاضی</p>
+                        <p>سمت: دبیر ریاضی پایه هشتم</p>
+                        <p>ساعات مراجعه: یکشنبه و سه‌شنبه</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div>
+                        <h3>خانم رضایی</h3>
+                        <p>درس: علوم</p>
+                        <p>سمت: دبیر علوم پایه هشتم</p>
+                        <p>ساعات مراجعه: شنبه و دوشنبه</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div>
+                        <h3>خانم کریمی</h3>
+                        <p>درس: فارسی</p>
+                        <p>سمت: دبیر فارسی پایه هشتم</p>
+                        <p>ساعات مراجعه: دوشنبه و چهارشنبه</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="student-info-section" id="staffSection">
+            <div class="section-heading">
+                <h2>مسئولان مدرسه</h2>
+                <p>راه‌های پیگیری امور اداری و آموزشی</p>
+            </div>
+
+            <div class="activity-list" id="staffList">
+
+                <div class="activity-item">
+                    <div>
+                        <h3>مدیر مدرسه</h3>
+                        <p>نام: آقای محمدی</p>
+                        <p>مسئولیت: مدیریت امور مدرسه</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div>
+                        <h3>معاون آموزشی</h3>
+                        <p>نام: خانم احمدی</p>
+                        <p>مسئولیت: پیگیری وضعیت تحصیلی دانش‌آموزان</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div>
+                        <h3>معاون اجرایی</h3>
+                        <p>نام: آقای رضایی</p>
+                        <p>مسئولیت: پیگیری امور اجرایی و اداری</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="student-info-section" id="contactSection">
+            <div class="section-heading">
+                <h2>راه‌های ارتباطی مدرسه</h2>
+                <p>روش‌های پیگیری امور آموزشی و اداری</p>
+            </div>
+
+            <div class="activity-list" id="contactList">
+                <div class="activity-item">
+                    <p>مراجعه حضوری در ساعات اداری مدرسه</p>
+                </div>
+
+                <div class="activity-item">
+                    <p>تماس با دفتر مدرسه در ساعات کاری</p>
+                </div>
+
+                <div class="activity-item">
+                    <p>پیگیری امور آموزشی از طریق مسئولان مربوطه</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="parent-footer">
+            <p>سامانه مدیریت مدرسه | پنل والدین</p>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // دریافت اطلاعات معلمان و مسئولان
+    const teachers = Array.from(
+        document.querySelectorAll("#teachersList .activity-item")
+    );
+
+    const staff = Array.from(
+        document.querySelectorAll("#staffList .activity-item")
+    );
+
+    const contacts = Array.from(
+        document.querySelectorAll("#contactList .activity-item")
+    );
+
+    // بروزرسانی آمار
+    document.getElementById("teacherCount").textContent = teachers.length;
+    document.getElementById("staffCount").textContent = staff.length;
+    document.getElementById("contactCount").textContent = contacts.length;
+
+    // جست‌وجوی معلمان و مسئولان
+    const searchInput = document.getElementById("contactSearch");
+    const searchResult = document.getElementById("searchResult");
+
+    const searchableItems = teachers.concat(staff);
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = searchInput.value.trim().toLowerCase();
+
+        let foundCount = 0;
+
+        searchableItems.forEach(function (item) {
+
+            const itemText = item.textContent.toLowerCase();
+
+            const matches = itemText.includes(searchText);
+
+            item.style.display = matches ? "" : "none";
+
+            if (matches) {
+                foundCount++;
+            }
+        });
+
+        if (searchText === "") {
+            searchResult.textContent = "";
+            return;
+        }
+
+        if (foundCount === 0) {
+            searchResult.textContent = "موردی با این مشخصات پیدا نشد.";
+        } else {
+            searchResult.textContent =
+                foundCount + " مورد پیدا شد.";
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,950 @@
+
+/* =========================================
+   SCHOOL MANAGEMENT SYSTEM
+   PARENT PANEL - COMPLETE STYLESHEET
+========================================= */
+
+/* ---------- Variables ---------- */
+
+:root {
+    --parent-primary: #7963a9;
+    --parent-primary-light: #f1edfa;
+    --parent-background: #f7f6fa;
+    --parent-white: #ffffff;
+    --parent-text: #393647;
+    --parent-muted: #858192;
+    --parent-border: #eeedf2;
+    --parent-shadow: 0 4px 18px rgba(57, 54, 71, 0.05);
+    --parent-radius: 16px;
+}
+
+/* ---------- Reset ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    direction: rtl;
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    background: var(--parent-background);
+    color: var(--parent-text);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- Main Layout ---------- */
+
+.parent-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.parent-main,
+.parent-content,
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+/* ---------- Sidebar ---------- */
+
+.parent-sidebar {
+    width: 255px;
+    min-width: 255px;
+    min-height: 100vh;
+    background: var(--parent-white);
+    border-left: 1px solid var(--parent-border);
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 12px 8px 25px;
+    border-bottom: 1px solid var(--parent-border);
+    margin-bottom: 22px;
+}
+
+.sidebar-brand h2 {
+    color: var(--parent-primary);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.sidebar-brand p,
+.sidebar-brand span {
+    display: block;
+    color: var(--parent-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--parent-text);
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+    background: var(--parent-primary-light);
+    color: var(--parent-primary);
+}
+
+.sidebar-menu a.active {
+    background: var(--parent-primary);
+    color: var(--parent-white);
+    font-weight: 700;
+}
+
+/* ---------- Header ---------- */
+
+.parent-topbar,
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.parent-topbar h1,
+.page-header h1 {
+    font-size: 23px;
+    color: var(--parent-text);
+    margin-bottom: 5px;
+}
+
+.parent-topbar p,
+.page-header p {
+    color: var(--parent-muted);
+    font-size: 13px;
+}
+
+.parent-user {
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: 12px;
+    padding: 10px 16px;
+    color: var(--parent-text);
+    font-size: 13px;
+}
+
+/* ---------- Common Sections ---------- */
+
+.welcome-section,
+.student-card,
+.student-profile-card,
+.grades-student-card,
+.attendance-student-card,
+.activity-card,
+.student-info-section,
+.grades-section,
+.attendance-records,
+.attendance-summary,
+.absence-information {
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: var(--parent-radius);
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--parent-shadow);
+}
+
+.welcome-section h2,
+.activity-card h2,
+.section-heading h2,
+.student-info-section h2 {
+    color: var(--parent-text);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p,
+.section-heading p {
+    color: var(--parent-muted);
+    font-size: 13px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+}
+
+/* ---------- Student Cards ---------- */
+
+.student-card,
+.student-profile-card,
+.grades-student-card,
+.attendance-student-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.student-card h3,
+.student-profile-card h2,
+.grades-student-card h2,
+.attendance-student-card h2 {
+    color: var(--parent-primary);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.student-card p,
+.student-profile-card p,
+.grades-student-card p,
+.attendance-student-card p {
+    color: var(--parent-muted);
+    font-size: 13px;
+}
+
+.student-card > span,
+.grades-year {
+    background: var(--parent-primary-light);
+    color: var(--parent-primary);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+/* ---------- Student Profile ---------- */
+
+.student-profile-card {
+    justify-content: flex-start;
+}
+
+.student-avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    border-radius: 50%;
+    background: var(--parent-primary-light);
+    color: var(--parent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.student-details {
+    flex: 1;
+    min-width: 150px;
+}
+
+.student-status,
+.status-active {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e8f6ed;
+    color: #27834b;
+    font-size: 12px;
+}
+
+/* ---------- Statistics ---------- */
+
+.statistics-grid,
+.student-stats,
+.grades-statistics,
+.attendance-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card,
+.student-stat-card,
+.grades-stat-card,
+.attendance-stat-card {
+    background: var(--parent-white);
+    border: 1px solid var(--parent-border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--parent-shadow);
+}
+
+.stat-card h3,
+.student-stat-card span,
+.grades-stat-card span,
+.attendance-stat-card span {
+    color: var(--parent-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stat-card p,
+.student-stat-card strong,
+.grades-stat-card strong,
+.attendance-stat-card strong {
+    display: block;
+    color: var(--parent-primary);
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.stat-purple {
+    border-top: 3px solid #7963a9;
+}
+
+.stat-blue {
+    border-top: 3px solid #42a5f5;
+}
+
+.stat-green {
+    border-top: 3px solid #48ad7a;
+}
+
+.stat-orange {
+    border-top: 3px solid #e6a34a;
+}
+
+/* ---------- Student Information ---------- */
+
+.student-info-grid,
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.info-item,
+.profile-info > div {
+    background: var(--parent-background);
+    border: 1px solid var(--parent-border);
+    border-radius: 11px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.info-item span,
+.info-item label,
+.profile-info label {
+    display: block;
+    color: var(--parent-muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.info-item strong,
+.info-item p,
+.profile-info p {
+    color: var(--parent-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.status-active {
+    margin-top: 5px;
+}
+
+/* ---------- Evaluation ---------- */
+
+.evaluation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.evaluation-card {
+    background: var(--parent-background);
+    border: 1px solid var(--parent-border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.evaluation-card h3 {
+    color: var(--parent-text);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* ---------- Tables ---------- */
+
+.schedule-table-wrapper,
+.grades-table-wrapper,
+.attendance-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.schedule-table,
+.grades-table,
+.attendance-table,
+.parent-layout table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    background: var(--parent-white);
+}
+
+.schedule-table th,
+.schedule-table td,
+.grades-table th,
+.grades-table td,
+.attendance-table th,
+.attendance-table td,
+.parent-layout table th,
+.parent-layout table td {
+    padding: 14px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--parent-border);
+    font-size: 13px;
+}
+
+.schedule-table th,
+.grades-table th,
+.attendance-table th,
+.parent-layout table th {
+    background: var(--parent-primary-light);
+    color: var(--parent-primary);
+    font-weight: 700;
+}
+
+.schedule-table tbody tr:hover,
+.grades-table tbody tr:hover,
+.attendance-table tbody tr:hover,
+.parent-layout table tbody tr:hover {
+    background: #faf9fc;
+}
+
+.schedule-table td:first-child {
+    font-weight: 700;
+    color: var(--parent-primary);
+}
+
+/* ---------- Status Labels ---------- */
+
+.status-completed,
+.grade-status-pass,
+.attendance-present,
+.absence-approved {
+    display: inline-block;
+    background: #e8f6ed;
+    color: #27834b;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status-pending,
+.attendance-late,
+.absence-pending {
+    display: inline-block;
+    background: #fff4df;
+    color: #a36a13;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status-not-done,
+.attendance-absent {
+    display: inline-block;
+    background: #fdeaea;
+    color: #c34444;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.attendance-excused {
+    display: inline-block;
+    background: #eaf2ff;
+    color: #3974bd;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* ---------- Grades Feedback ---------- */
+
+.grades-feedback {
+    background: var(--parent-primary-light);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 18px;
+}
+
+.feedback-label {
+    color: var(--parent-primary);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* ---------- Attendance ---------- */
+
+.attendance-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.attendance-summary h2 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.attendance-summary p {
+    color: var(--parent-muted);
+    font-size: 13px;
+}
+
+.attendance-percentage {
+    min-width: 125px;
+    text-align: center;
+    background: var(--parent-primary-light);
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.attendance-percentage strong {
+    display: block;
+    color: var(--parent-primary);
+    font-size: 30px;
+}
+
+.attendance-percentage span {
+    color: var(--parent-muted);
+    font-size: 12px;
+}
+
+.attendance-section-heading {
+    margin-bottom: 18px;
+}
+
+.attendance-section-heading h2 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.attendance-section-heading p {
+    color: var(--parent-muted);
+    font-size: 13px;
+}
+
+.absence-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--parent-border);
+}
+
+.absence-item:last-child {
+    border-bottom: none;
+}
+
+.absence-item strong {
+    font-size: 14px;
+}
+
+.absence-item p {
+    color: var(--parent-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* ---------- Notices ---------- */
+
+.notice-item {
+    background: var(--parent-background);
+    border: 1px solid var(--parent-border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.notice-item:last-child {
+    margin-bottom: 0;
+}
+
+.notice-item h3 {
+    font-size: 15px;
+    color: var(--parent-text);
+    margin: 8px 0;
+}
+
+.notice-item p {
+    color: var(--parent-muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.notice-item small {
+    display: block;
+    color: var(--parent-muted);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.notice-item > div > span {
+    display: inline-block;
+    color: var(--parent-primary);
+    background: var(--parent-primary-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* ---------- Activity List ---------- */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--parent-background);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.activity-dot {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    background: var(--parent-primary);
+    border-radius: 50%;
+}
+
+/* ---------- Profile Settings ---------- */
+
+.profile-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--parent-border);
+}
+
+.profile-setting:last-child {
+    border-bottom: none;
+}
+
+.profile-setting h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.profile-setting p {
+    color: var(--parent-muted);
+    font-size: 12px;
+}
+
+.profile-setting > span {
+    color: #27834b;
+    background: #e8f6ed;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* ---------- Buttons and Forms ---------- */
+
+.parent-layout button,
+.parent-content button,
+.parent-main button {
+    border: none;
+    background: var(--parent-primary);
+    color: var(--parent-white);
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.parent-layout input,
+.parent-layout textarea,
+.parent-layout select {
+    width: 100%;
+    border: 1px solid var(--parent-border);
+    border-radius: 9px;
+    padding: 11px 13px;
+    background: var(--parent-white);
+    color: var(--parent-text);
+    outline: none;
+}
+
+.parent-layout input:focus,
+.parent-layout textarea:focus,
+.parent-layout select:focus {
+    border-color: var(--parent-primary);
+}
+
+/* ---------- Footer ---------- */
+
+.parent-footer {
+    text-align: center;
+    color: var(--parent-muted);
+    font-size: 12px;
+    padding: 22px 10px;
+    margin-top: 25px;
+    border-top: 1px solid var(--parent-border);
+}
+
+/* ---------- Dashboard Sections ---------- */
+
+.student-section,
+.activities-section {
+    margin-bottom: 22px;
+}
+
+.student-section .student-card {
+    margin-bottom: 0;
+}
+
+.activity-card ul {
+    padding-right: 22px;
+}
+
+.activity-card li {
+    color: var(--parent-muted);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+/* ---------- Responsive: Tablet ---------- */
+
+@media (max-width: 1000px) {
+    .parent-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .parent-main,
+    .parent-content,
+    .main-content {
+        padding: 20px;
+    }
+
+    .statistics-grid,
+    .student-stats,
+    .grades-statistics,
+    .attendance-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Responsive: Mobile ---------- */
+
+@media (max-width: 768px) {
+    .parent-layout {
+        flex-direction: column;
+    }
+
+    .parent-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        border-left: none;
+        border-bottom: 1px solid var(--parent-border);
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        padding: 5px 5px 14px;
+        margin-bottom: 12px;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .sidebar-menu a {
+        text-align: center;
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+
+    .parent-main,
+    .parent-content,
+    .main-content {
+        padding: 16px;
+    }
+
+    .parent-topbar h1,
+    .page-header h1 {
+        font-size: 20px;
+    }
+
+    .parent-user {
+        width: 100%;
+    }
+
+    .student-info-grid,
+    .profile-info,
+    .evaluation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-card,
+    .student-profile-card,
+    .grades-student-card,
+    .attendance-student-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .attendance-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ---------- Responsive: Small Mobile ---------- */
+
+@media (max-width: 480px) {
+    body {
+        font-size: 13px;
+    }
+
+    .parent-main,
+    .parent-content,
+    .main-content {
+        padding: 12px;
+    }
+
+    .sidebar-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-grid,
+    .student-stats,
+    .grades-statistics,
+    .attendance-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section,
+    .student-card,
+    .student-profile-card,
+    .grades-student-card,
+    .attendance-student-card,
+    .activity-card,
+    .student-info-section,
+    .grades-section,
+    .attendance-records,
+    .attendance-summary,
+    .absence-information {
+        padding: 16px;
+    }
+
+    .stat-card,
+    .student-stat-card,
+    .grades-stat-card,
+    .attendance-stat-card {
+        padding: 16px;
+    }
+
+    .parent-topbar h1,
+    .page-header h1 {
+        font-size: 18px;
+    }
+
+    .absence-item,
+    .profile-setting {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ---------- Final Color Adjustments - Rana Design ---------- */
+
+.sidebar-brand h2,
+.sidebar-menu a:hover,
+.student-card h3,
+.student-profile-card h2,
+.grades-student-card h2,
+.attendance-student-card h2,
+.stat-card p,
+.student-stat-card strong,
+.grades-stat-card strong,
+.attendance-stat-card strong,
+.schedule-table td:first-child,
+.attendance-percentage strong,
+.feedback-label,
+.notice-item > div > span,
+.student-avatar {
+    color: var(--parent-text);
+}
+
+.schedule-table th,
+.grades-table th,
+.attendance-table th,
+.parent-layout table th {
+    background: var(--parent-primary-light);
+    color: var(--parent-text);
+}
+
+.sidebar-menu a:hover {
+    background: var(--parent-primary-light);
+}
+
+.activity-dot {
+    background: #b9a9d8;
+}
+
+/* رنگ ملایم برای بخش بنفش آمار */
+.stat-purple {
+    border-top-color: #c9bce3;
+}

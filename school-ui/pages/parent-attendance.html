@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حضور و غیاب | پنل والدین</title>
+
+    <link rel="stylesheet" href="../assets/css/parent.css">
+</head>
+
+<body class="parent-page">
+
+<div class="parent-layout">
+
+    <!-- Sidebar -->
+    <aside class="parent-sidebar">
+
+        <div class="sidebar-brand">
+            <h2>سامانه مدرسه</h2>
+            <span>پنل والدین</span>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="parent-dashboard.html">داشبورد</a>
+            <a href="parent-student.html">وضعیت تحصیلی فرزند</a>
+            <a href="parent-grades.html">کارنامه و نمرات</a>
+            <a href="parent-attendance.html" class="active">حضور و غیاب</a>
+            <a href="parent-schedule.html">برنامه هفتگی</a>
+            <a href="parent-homework.html">تکالیف</a>
+            <a href="parent-notices.html">اطلاعیه‌ها</a>
+            <a href="parent-messages.html">ارتباط با مدرسه</a>
+            <a href="parent-profile.html">پروفایل والدین</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="parent-content">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div>
+                <h1>حضور و غیاب</h1>
+                <p>بررسی وضعیت حضور، غیبت و تأخیر دانش‌آموز</p>
+            </div>
+
+            <div class="parent-user">
+                <span>والد دانش‌آموز</span>
+            </div>
+        </header>
+
+        <!-- Student Information -->
+        <section class="attendance-student-card">
+
+            <div>
+                <h2>محمد رضایی</h2>
+                <p>پایه هشتم | کلاس هشتم الف</p>
+            </div>
+
+            <div>
+                <span>سال تحصیلی</span>
+                <strong>۱۴۰۵ - ۱۴۰۶</strong>
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="attendance-statistics">
+
+            <div class="attendance-stat-card">
+                <span>روزهای حضور</span>
+                <strong id="presentCount">۸۷</strong>
+                <small>روز</small>
+            </div>
+
+            <div class="attendance-stat-card">
+                <span>غیبت موجه</span>
+                <strong id="excusedCount">۳</strong>
+                <small>روز</small>
+            </div>
+
+            <div class="attendance-stat-card">
+                <span>غیبت غیرموجه</span>
+                <strong id="absentCount">۱</strong>
+                <small>روز</small>
+            </div>
+
+            <div class="attendance-stat-card">
+                <span>تأخیر</span>
+                <strong id="lateCount">۲</strong>
+                <small>مرتبه</small>
+            </div>
+
+        </section>
+
+        <!-- Attendance Summary -->
+        <section class="attendance-summary">
+
+            <div>
+                <h2>وضعیت کلی حضور</h2>
+                <p>عملکرد حضور و غیاب دانش‌آموز در سال تحصیلی جاری</p>
+            </div>
+
+            <div class="attendance-percentage">
+                <strong id="attendancePercentage">۹۵٪</strong>
+                <span>درصد حضور</span>
+            </div>
+
+        </section>
+
+        <!-- Attendance Records -->
+        <section class="attendance-records">
+
+            <div class="attendance-section-heading">
+                <h2>سوابق حضور و غیاب</h2>
+                <p>آخرین وضعیت ثبت‌شده دانش‌آموز</p>
+            </div>
+
+            <div class="attendance-table-wrapper">
+
+                <table class="attendance-table">
+
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>تاریخ</th>
+                            <th>روز هفته</th>
+                            <th>وضعیت</th>
+                            <th>توضیحات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTableBody">
+
+                        <tr>
+                            <td>۱</td>
+                            <td>۱۴۰۵/۰۸/۲۵</td>
+                            <td>شنبه</td>
+                            <td><span class="attendance-present">حاضر</span></td>
+                            <td>حضور به‌موقع</td>
+                        </tr>
+
+                        <tr>
+                            <td>۲</td>
+                            <td>۱۴۰۵/۰۸/۲۶</td>
+                            <td>یکشنبه</td>
+                            <td><span class="attendance-late">با تأخیر</span></td>
+                            <td>۱۵ دقیقه تأخیر</td>
+                        </tr>
+
+                        <tr>
+                            <td>۳</td>
+                            <td>۱۴۰۵/۰۸/۲۷</td>
+                            <td>دوشنبه</td>
+                            <td><span class="attendance-absent">غایب</span></td>
+                            <td>غیبت غیرموجه</td>
+                        </tr>
+
+                        <tr>
+                            <td>۴</td>
+                            <td>۱۴۰۵/۰۸/۲۸</td>
+                            <td>سه‌شنبه</td>
+                            <td><span class="attendance-present">حاضر</span></td>
+                            <td>حضور به‌موقع</td>
+                        </tr>
+
+                        <tr>
+                            <td>۵</td>
+                            <td>۱۴۰۵/۰۸/۲۹</td>
+                            <td>چهارشنبه</td>
+                            <td><span class="attendance-excused">غیبت موجه</span></td>
+                            <td>بیماری</td>
+                        </tr>
+
+                        <tr>
+                            <td>۶</td>
+                            <td>۱۴۰۵/۰۹/۰۲</td>
+                            <td>شنبه</td>
+                            <td><span class="attendance-present">حاضر</span></td>
+                            <td>حضور به‌موقع</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Absence Information -->
+        <section class="absence-information">
+
+            <div>
+                <h2>اطلاعات غیبت‌ها</h2>
+                <p>وضعیت بررسی و ثبت دلایل غیبت دانش‌آموز</p>
+            </div>
+
+            <div class="absence-item">
+                <div>
+                    <strong>غیبت به دلیل بیماری</strong>
+                    <p>تاریخ: ۱۴۰۵/۰۸/۲۹</p>
+                </div>
+
+                <span class="absence-approved">تأیید شده</span>
+            </div>
+
+            <div class="absence-item">
+                <div>
+                    <strong>غیبت بدون ارائه دلیل</strong>
+                    <p>تاریخ: ۱۴۰۵/۰۸/۲۷</p>
+                </div>
+
+                <span class="absence-pending">غیرموجه</span>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="parent-footer">
+            <p>سامانه مدیریت مدرسه | پنل والدین</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // تبدیل اعداد فارسی و عربی به انگلیسی
+    function toEnglishNumber(value) {
+        const persian = "۰۱۲۳۴۵۶۷۸۹";
+        const arabic = "٠١٢٣٤٥٦٧٨٩";
+
+        return String(value)
+            .replace(/[۰-۹]/g, digit => persian.indexOf(digit))
+            .replace(/[٠-٩]/g, digit => arabic.indexOf(digit));
+    }
+
+    // تبدیل اعداد انگلیسی به فارسی
+    function toPersianNumber(value) {
+        return String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+    }
+
+    // محاسبه آمار از روی سوابق جدول
+    const rows = document.querySelectorAll("#attendanceTableBody tr");
+
+    let present = 0;
+    let late = 0;
+    let absent = 0;
+    let excused = 0;
+
+    rows.forEach(function (row) {
+        const status = row.cells[3].textContent.trim();
+
+        if (status.includes("حاضر")) {
+            present++;
+        } else if (status.includes("تأخیر") || status.includes("تاخیر")) {
+            late++;
+        } else if (status.includes("موجه")) {
+            excused++;
+        } else if (status.includes("غایب")) {
+            absent++;
+        }
+    });
+
+    // به‌روزرسانی آمار جدول در کارت‌ها
+    document.getElementById("presentCount").textContent =
+        toPersianNumber(present);
+
+    document.getElementById("lateCount").textContent =
+        toPersianNumber(late);
+
+    document.getElementById("absentCount").textContent =
+        toPersianNumber(absent);
+
+    document.getElementById("excusedCount").textContent =
+        toPersianNumber(excused);
+
+    // محاسبه درصد حضور بر اساس سوابق ثبت‌شده
+    const total = present + late + absent + excused;
+
+    if (total > 0) {
+        const percentage = Math.round(((present + late) / total) * 100);
+
+        document.getElementById("attendancePercentage").textContent =
+            toPersianNumber(percentage) + "٪";
+    }
+
+});
+</script>
+
+</body>
+</html>

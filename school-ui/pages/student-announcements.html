@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اطلاعیه‌ها و پیام‌ها</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', sans-serif;
+      background: #f7f6fa;
+      color: #393647;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+  .sidebar {
+  width: 245px;
+  background: linear-gradient(180deg, #6541A5, #452477);
+  border-left: 1px solid #452477;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
+
+    .logo {
+      color: #7963a9;
+      font-size: 21px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .menu a {
+  display: block;
+  padding: 13px 15px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  color: #F8FAFC;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: #5B3FD0;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin: 0 0 7px;
+    }
+
+    .subtitle {
+      color: #898493;
+      font-size: 13px;
+    }
+
+    .profile {
+      background: #fff;
+      padding: 10px 16px;
+      border: 1px solid #eeedf2;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .summary-card {
+      background: #fff;
+      border: 1px solid #eeedf2;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .summary-card p {
+      margin: 0 0 10px;
+      color: #898493;
+      font-size: 13px;
+    }
+
+    .summary-card strong {
+      font-size: 25px;
+    }
+
+    .purple { border-right: 4px solid #7963a9; }
+    .blue { border-right: 4px solid #8bb9e8; }
+    .pink { border-right: 4px solid #e9a6bd; }
+
+    .section-title {
+      font-size: 18px;
+      margin: 28px 0 15px;
+    }
+
+    .announcement-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .announcement {
+      background: #fff;
+      border: 1px solid #eeedf2;
+      border-radius: 17px;
+      padding: 20px;
+    }
+
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .announcement h3 {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .announcement p {
+      color: #777382;
+      font-size: 13px;
+      line-height: 2.2;
+      margin: 8px 0;
+    }
+
+    .date {
+      color: #9994a2;
+      font-size: 11px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .tag-purple {
+      background: #f1edfa;
+      color: #7963a9;
+    }
+
+    .tag-blue {
+      background: #eaf3fc;
+      color: #5285b7;
+    }
+
+    .tag-pink {
+      background: #fdebf1;
+      color: #bd6f8b;
+    }
+
+    .tag-green {
+      background: #e7f6ed;
+      color: #438d62;
+    }
+
+    .teacher {
+      font-size: 12px;
+      color: #7963a9;
+      font-weight: 600;
+    }
+
+    .note {
+      margin-top: 22px;
+      padding: 16px;
+      background: #f1edfa;
+      border-radius: 13px;
+      color: #6d5b91;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 11px 18px;
+      background: #7963a9;
+      color: #fff;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {width: 100%;
+        border-left: none;
+        border-bottom: 1px solid #eeedf2;
+        padding: 15px;
+      }
+
+      .logo {
+        margin-bottom: 15px;
+      }
+
+      .menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .menu a {
+        white-space: nowrap;
+        margin: 0;
+        padding: 10px;
+      }
+
+      .main {
+        padding: 20px 14px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="logo">مدرسه من</div>
+
+      <nav class="menu">
+        <a href="student-dashboard.html">داشبورد</a>
+        <a href="student-schedule.html">برنامه هفتگی</a>
+        <a href="student-homework.html">تکالیف</a>
+        <a href="student-grades.html">نمرات</a>
+        <a href="student-attendance.html">حضور و غیاب</a>
+        <a href="student-profile.html">پروفایل</a>
+        <a href="student-announcements.html" class="active">اطلاعیه‌ها</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1>اطلاعیه‌ها و پیام‌ها</h1>
+          <div class="subtitle">آخرین اخبار و اطلاعیه‌های مدرسه را دنبال کن.</div>
+        </div>
+
+        <div class="profile">👩‍🎓 سارا محمدی</div>
+      </header>
+
+      <section class="summary">
+
+        <div class="summary-card purple">
+          <p>کل اطلاعیه‌ها</p>
+          <strong>۸</strong>
+        </div>
+
+        <div class="summary-card blue">
+          <p>اطلاعیه‌های جدید</p>
+          <strong>۳</strong>
+        </div>
+
+        <div class="summary-card pink">
+          <p>پیام‌های معلم</p>
+          <strong>۴</strong>
+        </div>
+
+      </section>
+
+      <h2 class="section-title">آخرین اطلاعیه‌ها</h2>
+
+      <section class="announcement-list">
+
+        <article class="announcement">
+          <div class="announcement-header">
+            <h3>📢 برگزاری آزمون ریاضی</h3>
+            <span class="tag tag-purple">آموزشی</span>
+          </div>
+
+          <p>
+            دانش‌آموزان عزیز، آزمون فصل سوم ریاضی هفته آینده برگزار می‌شود.
+            لطفاً تمرین‌های کتاب را مرور کنید.
+          </p>
+
+          <div class="teacher">فرستنده: دبیر ریاضی</div>
+          <div class="date">تاریخ انتشار: ۱۴۰۵/۰۹/۱۸</div>
+        </article>
+
+        <article class="announcement">
+          <div class="announcement-header">
+            <h3>🎉 برنامه جشن مدرسه</h3>
+            <span class="tag tag-pink">فرهنگی</span>
+          </div>
+
+          <p>
+            به اطلاع دانش‌آموزان می‌رسانیم مراسم جشن مدرسه
+            روز چهارشنبه در سالن اجتماعات برگزار خواهد شد.
+          </p>
+
+          <div class="teacher">فرستنده: مدیریت مدرسه</div>
+          <div class="date">تاریخ انتشار: ۱۴۰۵/۰۹/۱۷</div>
+        </article>
+
+        <article class="announcement">
+          <div class="announcement-header">
+            <h3>📚 ارسال تکالیف علوم</h3>
+            <span class="tag tag-blue">تکالیف</span>
+          </div>
+
+          <p>
+            لطفاً خلاصه درس پنجم علوم را تا پایان هفته آماده کرده
+            و به دبیر مربوطه تحویل دهید.
+          </p>
+
+          <div class="teacher">فرستنده: دبیر علوم</div>
+          <div class="date">تاریخ انتشار: ۱۴۰۵/۰۹/۱۶</div>
+        </article>
+
+        <article class="announcement">
+          <div class="announcement-header">
+            <h3>🌱 مسابقه محیط زیست</h3>
+            <span class="tag tag-green">فرهنگی</span>
+          </div>
+
+          <p>
+            علاقه‌مندان می‌توانند در مسابقه نقاشی و مقاله‌نویسی
+            با موضوع حفاظت از محیط زیست شرکت کنند.
+          </p>
+
+          <div class="teacher">فرستنده: معاونت پرورشی</div>
+          <div class="date">تاریخ انتشار: ۱۴۰۵/۰۹/۱۵</div>
+        </article>
+
+      </section>
+
+      <div class="note">
+        توجه: اطلاعیه‌ها و تاریخ‌های این صفحه نمونه هستند و برای نمایش طراحی صفحه استفاده شده‌اند.
+      </div>
+
+      <a class="back" href="student-dashboard.html">بازگشت به داشبورد</a>
+
+    </main>
+  </div>
+</body>
+</html>

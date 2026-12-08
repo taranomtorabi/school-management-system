@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تکالیف و فعالیت‌ها | پنل والدین</title>
+    <link rel="stylesheet" href="../assets/css/parent.css">
+</head>
+
+<body class="parent-page">
+
+<div class="parent-layout">
+
+    <!-- Sidebar -->
+    <aside class="parent-sidebar">
+        <div class="sidebar-brand">
+            <h2>سامانه مدرسه</h2>
+            <span>پنل والدین</span>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="parent-dashboard.html">داشبورد</a>
+            <a href="parent-student.html">وضعیت تحصیلی فرزند</a>
+            <a href="parent-grades.html">کارنامه و نمرات</a>
+            <a href="parent-attendance.html">حضور و غیاب</a>
+            <a href="parent-schedule.html">برنامه هفتگی</a>
+            <a href="parent-homework.html" class="active">تکالیف</a>
+            <a href="parent-notices.html">اطلاعیه‌ها</a>
+            <a href="parent-messages.html">ارتباط با مدرسه</a>
+            <a href="parent-profile.html">پروفایل والدین</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="parent-content">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div>
+                <h1>تکالیف و فعالیت‌ها</h1>
+                <p>پیگیری تکالیف و فعالیت‌های آموزشی فرزند</p>
+            </div>
+
+            <div class="parent-user">
+                <span>والد دانش‌آموز</span>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2>وضعیت تکالیف دانش‌آموز</h2>
+            <p>در این بخش می‌توانید تکالیف ثبت‌شده و مهلت انجام آن‌ها را مشاهده کنید.</p>
+        </section>
+
+        <!-- Student Information -->
+        <section class="student-card">
+            <div>
+                <h3>اطلاعات دانش‌آموز</h3>
+                <p>نام: محمد رضایی</p>
+                <p>پایه: هشتم | کلاس: هشتم الف</p>
+            </div>
+            <span>سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+        </section>
+
+        <!-- Statistics -->
+        <section class="statistics-grid">
+
+            <article class="stat-card">
+                <h3>کل تکالیف</h3>
+                <p id="totalHomework">۱۲</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>انجام شده</h3>
+                <p id="completedHomework">۷</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>در حال انجام</h3>
+                <p id="pendingHomework">۲</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>انجام نشده</h3>
+                <p id="notDoneHomework">۳</p>
+            </article>
+
+        </section>
+
+        <!-- Homework List -->
+        <section class="activity-card">
+
+            <div class="section-heading">
+                <h2>فهرست تکالیف</h2>
+                <p>آخرین تکالیف ثبت‌شده توسط معلمان</p>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="homeworkFilter">فیلتر وضعیت تکالیف:</label>
+                <select id="homeworkFilter">
+                    <option value="all">همه تکالیف</option>
+                    <option value="completed">انجام شده</option>
+                    <option value="pending">در حال انجام</option>
+                    <option value="not-done">انجام نشده</option>
+                </select>
+            </div>
+
+            <div class="schedule-table-wrapper">
+                <table class="schedule-table">
+
+                    <thead>
+                        <tr>
+                            <th>عنوان تکلیف</th>
+                            <th>درس</th>
+                            <th>معلم</th>
+                            <th>مهلت تحویل</th>
+                            <th>وضعیت</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="homeworkTableBody">
+                        <tr>
+                            <td>حل تمرین صفحه ۴۵</td>
+                            <td>ریاضی</td>
+                            <td>آقای احمدی</td>
+                            <td>۱۴۰۵/۰۹/۱۲</td>
+                            <td><span class="status-completed">انجام شده</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>تحقیق درباره سلول‌ها</td>
+                            <td>علوم</td>
+                            <td>خانم رضایی</td>
+                            <td>۱۴۰۵/۰۹/۱۴</td>
+                            <td><span class="status-pending">در حال انجام</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>نوشتن درس پنجم</td>
+                            <td>فارسی</td>
+                            <td>خانم کریمی</td>
+                            <td>۱۴۰۵/۰۹/۱۵</td>
+                            <td><span class="status-completed">انجام شده</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>تمرین لغات درس سوم</td>
+                            <td>زبان انگلیسی</td>
+                            <td>آقای محمدی</td>
+                            <td>۱۴۰۵/۰۹/۱۷</td>
+                            <td><span class="status-pending">در حال انجام</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>حل سوالات فصل دوم</td>
+                            <td>ریاضی</td>
+                            <td>آقای احمدی</td>
+                            <td>۱۴۰۵/۰۹/۱۸</td>
+                            <td><span class="status-not-done">انجام نشده</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="homeworkResult" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Recent Activities -->
+        <section class="activity-card">
+            <h2>فعالیت‌های آموزشی اخیر</h2>
+
+            <ul>
+                <li>ثبت تکلیف جدید درس علوم توسط معلم</li>
+                <li>تکمیل تمرین‌های درس ریاضی</li>
+                <li>ثبت فعالیت کلاسی درس فارسی</li>
+            </ul>
+        </section>
+
+        <!-- Footer -->
+        <footer class="parent-footer">
+            <p>سامانه مدیریت مدرسه | پنل والدین</p>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // دریافت ردیف‌های جدول
+    const tableBody = document.getElementById("homeworkTableBody");
+    const rows = Array.from(tableBody.querySelectorAll("tr"));
+
+    // شمارش وضعیت تکالیف
+    function updateStatistics() {
+
+        let completed = 0;
+        let pending = 0;
+        let notDone = 0;
+
+        rows.forEach(function (row) {
+            const status = row.cells[4].textContent.trim();
+
+            if (status === "انجام شده") {
+                completed++;
+            } else if (status === "در حال انجام") {
+                pending++;
+            } else if (status === "انجام نشده") {
+                notDone++;
+            }
+        });
+
+        const total = completed + pending + notDone;
+
+        document.getElementById("totalHomework").textContent = total;
+        document.getElementById("completedHomework").textContent = completed;
+        document.getElementById("pendingHomework").textContent = pending;
+        document.getElementById("notDoneHomework").textContent = notDone;
+    }
+
+    // فیلتر تکالیف
+    const filter = document.getElementById("homeworkFilter");
+    const result = document.getElementById("homeworkResult");
+
+    filter.addEventListener("change", function () {
+
+        const selectedStatus = filter.value;
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+
+            const status = row.cells[4].textContent.trim();
+
+            let shouldShow = false;
+
+            if (selectedStatus === "all") {
+                shouldShow = true;
+            } else if (selectedStatus === "completed" && status === "انجام شده") {
+                shouldShow = true;
+            } else if (selectedStatus === "pending" && status === "در حال انجام") {
+                shouldShow = true;
+            } else if (selectedStatus === "not-done" && status === "انجام نشده") {
+                shouldShow = true;
+            }
+
+            row.style.display = shouldShow ? "" : "none";
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+        });
+
+        result.textContent = visibleCount + " تکلیف نمایش داده می‌شود.";
+    });
+
+    // اجرای محاسبات اولیه
+    updateStatistics();
+
+});
+</script>
+
+</body>
+</html>

@@ -4,162 +4,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>سامانه مدیریت مدرسه</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
     <link rel="stylesheet" href="./assets/css/style.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            font-family: 'Vazirmatn', sans-serif;
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #f7f6fb;
-            color: #39354b;
-        }
-
-        .panel-card {
-            background: white;
-            border: 1px solid #f0edf7;
-            border-radius: 20px;
-            padding: 25px 18px;
-            text-align: center;
-            transition: .25s;
-            box-shadow: 0 5px 20px rgba(50, 40, 90, .04);
-        }
-
-        .panel-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(50, 40, 90, .09);
-        }
-
-        .panel-icon {
-            width: 58px;
-            height: 58px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 17px;
-            margin: 0 auto 15px;
-            font-size: 27px;
-        }
-
-        .panel-button {
-            display: block;
-            margin-top: 18px;
-            padding: 11px;
-            border-radius: 11px;
-            background: #5947C8;
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            transition: .2s;
-        }
-
-        .panel-button:hover {
-            background: #4838ad;
-        }
-    </style>
 </head>
 
-<body>
+<body class="font-vazir">
 
-    <main class="min-h-screen flex flex-col items-center justify-center px-5 py-12">
+    <main class="min-h-screen flex items-center justify-center p-6">
 
-        <section class="w-full max-w-5xl">
+        <section class="bg-white rounded-2xl shadow-sm p-8 text-center max-w-lg w-full">
 
-            <header class="text-center mb-12">
-
-                <div class="w-20 h-20 rounded-3xl bg-purple-100 flex items-center justify-center mx-auto mb-5">
-                    <span class="text-4xl">🏫</span>
-                </div>
-
-                <h1 class="text-3xl font-bold mb-4 text-gray-800">
-                    سامانه مدیریت مدرسه
-                </h1>
-
-                <p class="text-gray-500 text-sm">
-                    به سامانه هوشمند مدیریت مدرسه خوش آمدید.
-                    برای ورود، پنل موردنظر خود را انتخاب کنید.
-                </p>
-
-            </header>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
-                <!-- پنل مدیریت -->
-                <div class="panel-card">
-                    <div class="panel-icon bg-purple-100">👩‍💼</div>
-
-                    <h2 class="font-bold text-lg mb-2">مدیریت</h2>
-
-                    <p class="text-gray-500 text-xs">
-                        مدیریت دانش‌آموزان، معلمان، کلاس‌ها و گزارش‌ها
-                    </p>
-
-                    <a href="./pages/admin-dashboard.html" class="panel-button">
-                        ورود به پنل مدیریت
-                    </a>
-                </div>
-
-                <!-- پنل معلم -->
-                <div class="panel-card">
-                    <div class="panel-icon bg-blue-100">👩‍🏫</div>
-
-                    <h2 class="font-bold text-lg mb-2">معلم</h2>
-
-                    <p class="text-gray-500 text-xs">
-                        مشاهده کلاس‌ها، ثبت حضور و غیاب و نمرات
-                    </p>
-
-                    <a href="./pages/teacher-dashboard.html" class="panel-button">
-                        ورود به پنل معلم
-                    </a>
-                </div>
-
-                <!-- پنل دانش‌آموز -->
-                <div class="panel-card">
-                    <div class="panel-icon bg-green-100">🎓</div>
-
-                    <h2 class="font-bold text-lg mb-2">دانش‌آموز</h2>
-
-                    <p class="text-gray-500 text-xs">
-                        مشاهده برنامه درسی، نمرات و کارنامه
-                    </p>
-
-                    <a href="./pages/student.html" class="panel-button">
-                        ورود به پنل دانش‌آموز
-                    </a>
-                </div>
-
-                <!-- پنل والدین -->
-                <div class="panel-card">
-                    <div class="panel-icon bg-pink-100">👨‍👩‍👧</div>
-
-                    <h2 class="font-bold text-lg mb-2">والدین</h2>
-
-                    <p class="text-gray-500 text-xs">
-                        پیگیری وضعیت تحصیلی و عملکرد دانش‌آموز
-                    </p>
-
-                    <a href="./pages/parent-dashboard.html" class="panel-button">
-                        ورود به پنل والدین
-                    </a>
-                </div>
-
+            <div class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center mx-auto mb-5">
+                <span class="text-3xl">🏫</span>
             </div>
 
-            <footer class="text-center mt-12 text-xs text-gray-400">
-                سامانه هوشمند مدیریت مدرسه
-            </footer>
+            <h1 class="text-2xl font-bold text-gray-800 mb-3">
+                سامانه مدیریت مدرسه
+            </h1>
+
+            <p class="text-gray-500 mb-6">
+                به سامانه مدیریت مدرسه خوش آمدید.
+            </p>
+
+            <a href="./pages/login.html"
+               class="inline-block bg-[#5947C8] text-white px-6 py-3 rounded-xl hover:opacity-90 transition">
+                شروع کار
+            </a>
+
+            <div class="mt-4">
+                <a href="./pages/parent-dashboard.html"
+                   class="text-[#5947C8] hover:underline">
+                    ورود به پنل والدین
+                </a>
+            </div>
 
         </section>
 

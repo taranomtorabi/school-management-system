@@ -4,347 +4,293 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>پروفایل دانش‌آموز</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/style.css">
-
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    * { box-sizing: border-box; }
+
     body {
+      margin: 0;
       font-family: 'Vazirmatn', sans-serif;
+      background: #f7f6fa;
+      color: #393647;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+  width: 245px;
+  background: linear-gradient(180deg, #6541A5, #452477);
+  border-left: 1px solid #452477;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
+
+    .logo {
+      color: #7963a9;
+      font-size: 21px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+  .menu a {
+  display: block;
+  padding: 13px 15px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  color: #F8FAFC;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: #5B3FD0;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    h1 { font-size: 25px; margin: 0 0 7px; }
+
+    .subtitle { color: #898493; font-size: 13px; }
+
+    .profile-card {
+      background: #fff;
+      border: 1px solid #eeedf2;
+      border-radius: 20px;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 25px;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #f1edfa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      flex-shrink: 0;
+    }
+
+    .profile-card h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .profile-card p {
+      margin: 5px 0;
+      font-size: 13px;
+      color: #898493;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin: 28px 0 15px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid #eeedf2;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .info-card span {
+      display: block;
+      color: #898493;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+
+    .info-card strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .purple { border-right: 4px solid #7963a9; }
+    .blue { border-right: 4px solid #8bb9e8; }
+    .green { border-right: 4px solid #8bc9a7; }
+    .pink { border-right: 4px solid #e9a6bd; }
+
+    .note {
+      margin-top: 22px;
+      padding: 16px;
+      background: #f1edfa;
+      border-radius: 13px;
+      color: #6d5b91;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 11px 18px;
+      background: #7963a9;
+      color: #fff;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .layout { display: block; }
+
+      .sidebar {
+        width: 100%;
+        border-left: none;
+        border-bottom: 1px solid #eeedf2;
+        padding: 15px;
+      }
+
+      .logo { margin-bottom: 15px; }
+
+      .menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .menu a {
+        white-space: nowrap;
+        margin: 0;
+        padding: 10px;
+      }
+
+      .main { padding: 20px 14px; }
+
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 450px) {
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
 
-<body class="bg-[#f5f6fb] text-gray-800">
+<body>
+  <div class="layout">
 
-<main class="p-6 md:p-8">
+    <aside class="sidebar">
+      <div class="logo">مدرسه من</div>
 
-  <!-- عنوان -->
-  <div class="mb-7">
-    <h1 class="text-2xl font-bold mb-2">پروفایل دانش‌آموز</h1>
-    <p class="text-gray-500 text-sm">مشاهده اطلاعات و عملکرد تحصیلی</p>
-  </div>
+      <nav class="menu">
+        <a href="student-dashboard.html">داشبورد</a>
+        <a href="student-schedule.html">برنامه هفتگی</a>
+        <a href="student-homework.html">تکالیف</a>
+        <a href="student-grades.html">نمرات</a>
+        <a href="student-attendance.html">حضور و غیاب</a>
+        <a href="student-profile.html" class="active">پروفایل</a>
+        <a href="student-announcements.html">اطلاعیه‌ها</a>
+      </nav>
+    </aside>
 
-  <!-- کارت اطلاعات دانش‌آموز -->
-  <section class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+    <main class="main">
 
-    <div class="flex flex-wrap items-center gap-5">
+      <header class="topbar">
+        <div>
+          <h1>پروفایل من</h1>
+          <div class="subtitle">اطلاعات شخصی و تحصیلی دانش‌آموز</div>
+        </div>
+      </header>
 
-      <div class="w-20 h-20 rounded-2xl bg-[#eeeafd] flex items-center justify-center text-4xl">
-        👩🏻‍🎓
-      </div>
+      <section class="profile-card">
+        <div class="avatar">👩🏻‍🎓</div>
 
-      <div class="flex-1">
-        <h2 class="text-xl font-bold mb-2">سارا محمدی</h2>
-        <p class="text-gray-500 text-sm">کد دانش‌آموزی: ۱۴۰۲۱</p>
-        <p class="text-gray-500 text-sm mt-1">پایه دهم | رشته تجربی</p>
-      </div>
+        <div>
+          <h2>سارا محمدی</h2>
+          <p>دانش‌آموز پایه نهم</p>
+          <p>کد دانش‌آموزی: ۱۴۰۵۱۲۳۴</p>
+        </div>
+      </section>
 
-      <span class="bg-emerald-50 text-emerald-600 px-4 py-2 rounded-full text-sm">
-        دانش‌آموز فعال
-      </span>
+      <h2 class="section-title">اطلاعات شخصی</h2>
 
-    </div>
-
-  </section>
-
-  <!-- اطلاعات آماری -->
-   <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
-
-  <div class="bg-gradient-to-br from-purple-50 to-white rounded-2xl p-5 shadow-sm border border-purple-100">
-    <div class="flex justify-between items-center mb-4">
-      <p class="text-purple-700 font-medium">معدل کل</p>
-      <span class="text-2xl">🎓</span>
-    </div>
-    <h3 class="text-3xl font-bold text-purple-700 mb-2">۱۸.۷۵</h3>
-    <p class="text-xs text-purple-500 mb-3">عملکرد تحصیلی دانش‌آموز</p>
-    <div class="h-1.5 bg-purple-100 rounded-full overflow-hidden">
-      <div class="h-full w-[93.75%] bg-purple-400 rounded-full"></div>
-    </div>
-  </div>
-
-  <div class="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-5 shadow-sm border border-emerald-100">
-    <div class="flex justify-between items-center mb-4">
-      <p class="text-emerald-700 font-medium">حضور در کلاس</p>
-      <span class="text-2xl">🌿</span>
-    </div>
-    <h3 class="text-3xl font-bold text-emerald-700 mb-2">۹۵٪</h3>
-    <p class="text-xs text-emerald-600 mb-3">میزان حضور در کلاس‌ها</p>
-    <div class="h-1.5 bg-emerald-100 rounded-full overflow-hidden">
-      <div class="h-full w-[95%] bg-emerald-400 rounded-full"></div>
-    </div>
-  </div>
-
-  <div class="bg-gradient-to-br from-sky-50 to-white rounded-2xl p-5 shadow-sm border border-sky-100">
-    <div class="flex justify-between items-center mb-4">
-      <p class="text-sky-700 font-medium">تعداد دروس</p>
-      <span class="text-2xl">📚</span>
-    </div>
-    <h3 class="text-3xl font-bold text-sky-700 mb-2">۱۲</h3>
-    <p class="text-xs text-sky-600 mb-3">درس ثبت‌شده در برنامه</p>
-    <span class="text-xs text-sky-700 font-medium">۱۲ درس فعال</span>
-  </div>
-
-  <div class="bg-gradient-to-br from-orange-50 to-white rounded-2xl p-5 shadow-sm border border-orange-100">
-    <div class="flex justify-between items-center mb-4">
-      <p class="text-orange-700 font-medium">غیبت‌ها</p>
-      <span class="text-2xl">📅</span>
-    </div>
-    <h3 class="text-3xl font-bold text-orange-700 mb-2">۳</h3>
-    <p class="text-xs text-orange-600 mb-3">تعداد غیبت‌های ثبت‌شده</p>
-    <span class="text-xs text-orange-700 font-medium">نیازمند بررسی</span>
-  </div>
-
-</section> 
-<!-- نمودار عملکرد درسی -->
-<section class="bg-white rounded-2xl p-6 shadow-sm mb-6">
-
-  <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-    <div>
-      <h3 class="font-bold text-lg mb-2">عملکرد درسی دانش‌آموز</h3>
-      <p class="text-sm text-gray-500">مقایسه نمرات دروس مختلف</p>
-    </div>
-
-    <span class="bg-purple-50 text-purple-600 px-4 py-2 rounded-xl text-sm">
-      نیم‌سال اول
-    </span>
-  </div>
-
-  <div class="student-chart">
-
-    <div class="chart-grid">
-      <span>۲۰</span>
-      <span>۱۵</span>
-      <span>۱۰</span>
-      <span>۵</span>
-      <span>۰</span>
-    </div>
-
-    <div class="chart-bars">
-
-      <div class="chart-column">
-        <div class="chart-bar bar-purple" style="height: 95%"></div>
-        <span>زیست</span>
-      </div>
-
-      <div class="chart-column">
-        <div class="chart-bar bar-blue" style="height: 90%"></div>
-        <span>ریاضی</span>
-      </div>
-
-      <div class="chart-column">
-        <div class="chart-bar bar-peach" style="height: 87.5%"></div>
-        <span>فیزیک</span>
-      </div>
-
-      <div class="chart-column">
-        <div class="chart-bar bar-green" style="height: 100%"></div>
-        <span>ادبیات</span>
-      </div>
-
-      <div class="chart-column">
-        <div class="chart-bar bar-pink" style="height: 92.5%"></div>
-        <span>شیمی</span>
-      </div>
-
-    </div>
-  </div>
-
-  <p class="text-xs text-gray-400 mt-5">
-    نمرات نمایش داده‌شده نمونه هستند.
-  </p>
-
-</section>
- 
-
-  <!-- اطلاعات فردی و تحصیلی -->
-  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-
-    <div class="bg-white rounded-2xl p-6 shadow-sm">
-      <h3 class="font-bold text-lg mb-5">اطلاعات فردی</h3>
-
-      <div class="space-y-4 text-sm">
-        <div class="flex justify-between gap-3">
-          <span class="text-gray-500">نام و نام خانوادگی</span>
-          <span class="font-medium">سارا محمدی</span>
+      <section class="info-grid">
+        <div class="info-card purple">
+          <span>نام و نام خانوادگی</span>
+          <strong>سارا محمدی</strong>
         </div>
 
-        <div class="flex justify-between gap-3">
-          <span class="text-gray-500">تاریخ تولد</span>
-          <span class="font-medium">۱۳۸۹/۰۵/۱۲</span>
+        <div class="info-card pink">
+          <span>تاریخ تولد</span>
+          <strong>۱۳۸۹/۰۵/۱۲</strong>
         </div>
 
-        <div class="flex justify-between gap-3">
-          <span class="text-gray-500">شماره تماس والدین</span>
-          <span class="font-medium">۰۹۱۲۱۲۳۴۵۶۷</span>
+        <div class="info-card blue">
+          <span>کد دانش‌آموزی</span>
+          <strong>۱۴۰۵۱۲۳۴</strong>
         </div>
 
-        <div class="flex justify-between gap-3">
-          <span class="text-gray-500">نام ولی</span>
-          <span class="font-medium">مریم محمدی</span>
+        <div class="info-card green">
+          <span>شماره تماس</span>
+          <strong>۰۹۱۲۱۲۳۴۵۶۷</strong>
         </div>
+      </section>
+
+      <h2 class="section-title">اطلاعات تحصیلی</h2>
+
+      <section class="info-grid">
+        <div class="info-card purple">
+          <span>نام مدرسه</span>
+          <strong>مدرسه نمونه</strong>
+        </div>
+
+        <div class="info-card blue">
+          <span>پایه تحصیلی</span>
+          <strong>نهم</strong>
+        </div>
+
+        <div class="info-card green">
+          <span>کلاس</span>
+          <strong>نهم الف</strong>
+        </div>
+
+        <div class="info-card pink">
+          <span>سال تحصیلی</span>
+          <strong>۱۴۰۵ - ۱۴۰۶</strong>
+        </div>
+      </section>
+
+      <div class="note">
+        توجه: اطلاعات این پروفایل نمونه هستند و برای نمایش طراحی صفحه استفاده شده‌اند.
       </div>
-    </div>
 
-    <div class="bg-white rounded-2xl p-6 shadow-sm">
-      <h3 class="font-bold text-lg mb-5">اطلاعات تحصیلی</h3>
+      <a class="back" href="student-dashboard.html">بازگشت به داشبورد</a>
 
-      <div class="space-y-4 text-sm">
-        <div class="flex justify-between gap-3">
-          <span class="text-gray-500">پایه تحصیلی</span>
-          <span class="font-medium">دهم</span>
-        </div>
-
-        <div class="flex justify-between gap-3">
-          <span class="text-gray-500">رشته</span>
-          <span class="font-medium">علوم تجربی</span>
-        </div>
-
-        <div class="flex justify-between gap-3">
-          <span class="text-gray-500">کلاس</span>
-          <span class="font-medium">۱۰۱</span>
-        </div>
-
-        <div class="flex justify-between gap-3">
-          <span class="text-gray-500">سال تحصیلی</span>
-          <span class="font-medium">۱۴۰۵-۱۴۰۶</span>
-        </div>
-      </div>
-    </div>
-
-  </section>
-<!-- تقویم حضور و غیاب -->
-<section class="bg-white rounded-2xl p-6 shadow-sm mb-6">
-
-  <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-    <div>
-      <h3 class="font-bold text-lg mb-2">حضور و غیاب دانش‌آموز</h3>
-      <p class="text-sm text-gray-500">گزارش وضعیت حضور در کلاس‌ها</p>
-    </div>
-    <span class="bg-purple-50 text-purple-600 px-4 py-2 rounded-xl text-sm">
-      آذر ۱۴۰۵
-    </span>
+    </main>
   </div>
-
-  <div class="flex flex-wrap gap-4 mb-6 text-sm">
-    <span class="text-emerald-600">● حاضر</span>
-    <span class="text-red-500">● غایب</span>
-    <span class="text-orange-500">● تأخیر</span>
-  </div>
-
-  <div class="attendance-calendar">
-
-    <div class="calendar-day-name">شنبه</div>
-    <div class="calendar-day-name">یکشنبه</div>
-    <div class="calendar-day-name">دوشنبه</div>
-    <div class="calendar-day-name">سه‌شنبه</div>
-    <div class="calendar-day-name">چهارشنبه</div>
-    <div class="calendar-day-name">پنجشنبه</div>
-    <div class="calendar-day-name">جمعه</div>
-
-    <div class="calendar-day empty"></div>
-    <div class="calendar-day empty"></div>
-
-    <div class="calendar-day present">۱</div>
-    <div class="calendar-day present">۲</div>
-    <div class="calendar-day absent">۳</div>
-    <div class="calendar-day present">۴</div>
-    <div class="calendar-day late">۵</div>
-
-    <div class="calendar-day present">۶</div>
-    <div class="calendar-day present">۷</div>
-    <div class="calendar-day present">۸</div>
-    <div class="calendar-day absent">۹</div>
-    <div class="calendar-day present">۱۰</div>
-    <div class="calendar-day present">۱۱</div>
-    <div class="calendar-day late">۱۲</div>
-
-    <div class="calendar-day present">۱۳</div>
-    <div class="calendar-day present">۱۴</div>
-    <div class="calendar-day present">۱۵</div>
-    <div class="calendar-day present">۱۶</div>
-    <div class="calendar-day present">۱۷</div>
-    <div class="calendar-day present">۱۸</div>
-    <div class="calendar-day present">۱۹</div>
-
-    <div class="calendar-day present">۲۰</div>
-    <div class="calendar-day present">۲۱</div>
-    <div class="calendar-day">۲۲</div>
-    <div class="calendar-day">۲۳</div>
-    <div class="calendar-day">۲۴</div>
-    <div class="calendar-day">۲۵</div>
-    <div class="calendar-day">۲۶</div>
-
-    <div class="calendar-day">۲۷</div>
-    <div class="calendar-day">۲۸</div>
-    <div class="calendar-day">۲۹</div>
-    <div class="calendar-day">۳۰</div>
-
-  </div>
-
-  <p class="text-xs text-gray-400 mt-5">
-    اطلاعات تقویم فعلاً نمونه هستند.
-  </p>
-
-</section>
-
-
-  <!-- جدول نمرات -->
-  <section class="bg-white rounded-2xl p-6 shadow-sm">
-
-    <h3 class="font-bold text-lg mb-5">آخرین نمرات</h3>
-
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm text-right">
-
-        <thead class="bg-[#f5f3fc] text-gray-600">
-          <tr>
-            <th class="p-4 rounded-r-xl">نام درس</th>
-            <th class="p-4">نمره</th>
-            <th class="p-4">وضعیت</th>
-            <th class="p-4 rounded-l-xl">توضیحات</th>
-          </tr>
-        </thead>
-
-        <tbody class="divide-y divide-gray-100">
-
-          <tr>
-            <td class="p-4">زیست‌شناسی</td>
-            <td class="p-4 font-bold">۱۹</td>
-            <td class="p-4 text-emerald-600">عالی</td>
-            <td class="p-4 text-gray-500">عملکرد خوب</td>
-          </tr>
-
-          <tr>
-            <td class="p-4">ریاضی</td>
-            <td class="p-4 font-bold">۱۸</td>
-            <td class="p-4 text-emerald-600">خوب</td>
-            <td class="p-4 text-gray-500">پیشرفت مناسب</td>
-          </tr>
-
-          <tr>
-            <td class="p-4">فیزیک</td>
-            <td class="p-4 font-bold">۱۷.۵</td>
-            <td class="p-4 text-sky-600">خوب</td>
-            <td class="p-4 text-gray-500">نیازمند تمرین بیشتر</td>
-          </tr>
-
-          <tr>
-            <td class="p-4">ادبیات</td>
-            <td class="p-4 font-bold">۲۰</td>
-            <td class="p-4 text-emerald-600">عالی</td>
-            <td class="p-4 text-gray-500">بسیار خوب</td>
-          </tr>
-
-        </tbody>
-      </table>
-    </div>
-
-  </section>
-
-</main>
-
 </body>
 </html>

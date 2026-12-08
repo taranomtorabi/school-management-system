@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اطلاعیه‌های مدرسه | پنل والدین</title>
+    <link rel="stylesheet" href="../assets/css/parent.css">
+</head>
+
+<body class="parent-page">
+
+<div class="parent-layout">
+
+    <!-- Sidebar -->
+    <aside class="parent-sidebar">
+        <div class="sidebar-brand">
+            <h2>سامانه مدرسه</h2>
+            <span>پنل والدین</span>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="parent-dashboard.html">داشبورد</a>
+            <a href="parent-student.html">وضعیت تحصیلی فرزند</a>
+            <a href="parent-grades.html">کارنامه و نمرات</a>
+            <a href="parent-attendance.html">حضور و غیاب</a>
+            <a href="parent-schedule.html">برنامه هفتگی</a>
+            <a href="parent-homework.html">تکالیف</a>
+            <a href="parent-notices.html" class="active">اطلاعیه‌ها</a>
+            <a href="parent-messages.html">ارتباط با مدرسه</a>
+            <a href="parent-profile.html">پروفایل والدین</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="parent-content">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div>
+                <h1>اطلاعیه‌های مدرسه</h1>
+                <p>آخرین اخبار و اطلاعیه‌های مدرسه را دنبال کنید.</p>
+            </div>
+
+            <div class="parent-user">
+                <span>والد دانش‌آموز</span>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2>مرکز اطلاعیه‌ها</h2>
+            <p>در این بخش اطلاعیه‌های آموزشی، اجرایی و برنامه‌های مدرسه نمایش داده می‌شوند.</p>
+        </section>
+
+        <!-- Student Information -->
+        <section class="student-card">
+            <div>
+                <h3>اطلاعیه‌های مرتبط با دانش‌آموز</h3>
+                <p>نام: محمد رضایی</p>
+                <p>پایه: هشتم | کلاس: هشتم الف</p>
+            </div>
+
+            <span>سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span>
+        </section>
+
+        <!-- Statistics -->
+        <section class="statistics-grid">
+
+            <article class="stat-card">
+                <h3>کل اطلاعیه‌ها</h3>
+                <p id="totalNotices">۸</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>اطلاعیه‌های آموزشی</h3>
+                <p id="educationalNotices">۳</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>اطلاعیه‌های اجرایی</h3>
+                <p id="executiveNotices">۳</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>برنامه‌های مدرسه</h3>
+                <p id="schoolNotices">۲</p>
+            </article>
+
+        </section>
+
+        <!-- Latest Notices -->
+        <section class="activity-card">
+
+            <div class="section-heading">
+                <h2>آخرین اطلاعیه‌ها</h2>
+                <p>اطلاعیه‌های منتشرشده توسط مدیریت مدرسه</p>
+            </div>
+
+            <!-- Notice Filter -->
+            <div style="margin-bottom: 15px;">
+                <label for="noticeFilter">فیلتر اطلاعیه‌ها:</label>
+                <select id="noticeFilter">
+                    <option value="all">همه اطلاعیه‌ها</option>
+                    <option value="آموزشی">آموزشی</option>
+                    <option value="اجرایی">اجرایی</option>
+                    <option value="برنامه مدرسه">برنامه مدرسه</option>
+                </select>
+            </div>
+
+            <div id="noticeList">
+
+                <article class="notice-item">
+                    <div>
+                        <span>آموزشی</span>
+                        <h3>برگزاری آزمون میان‌ترم</h3>
+                        <p>
+                            آزمون میان‌ترم دانش‌آموزان پایه هشتم طبق برنامه اعلام‌شده
+                            در مدرسه برگزار خواهد شد.
+                        </p>
+                        <small>تاریخ انتشار: ۱۴۰۵/۰۹/۱۰</small>
+                    </div>
+                </article>
+
+                <article class="notice-item">
+                    <div>
+                        <span>اجرایی</span>
+                        <h3>تغییر ساعت شروع کلاس‌ها</h3>
+                        <p>
+                            به اطلاع والدین گرامی می‌رساند ساعت شروع کلاس‌ها
+                            از هفته آینده مطابق برنامه جدید خواهد بود.
+                        </p>
+                        <small>تاریخ انتشار: ۱۴۰۵/۰۹/۰۸</small>
+                    </div>
+                </article>
+
+                <article class="notice-item">
+                    <div>
+                        <span>برنامه مدرسه</span>
+                        <h3>برگزاری مراسم روز دانش‌آموز</h3>
+                        <p>
+                            مراسم ویژه روز دانش‌آموز با حضور دانش‌آموزان
+                            و کادر آموزشی مدرسه برگزار می‌شود.
+                        </p>
+                        <small>تاریخ انتشار: ۱۴۰۵/۰۹/۰۵</small>
+                    </div>
+                </article>
+
+                <article class="notice-item">
+                    <div>
+                        <span>آموزشی</span>
+                        <h3>یادآوری تحویل تکالیف</h3>
+                        <p>
+                            دانش‌آموزان باید تکالیف تعیین‌شده را در زمان مقرر
+                            به معلمان خود تحویل دهند.
+                        </p>
+                        <small>تاریخ انتشار: ۱۴۰۵/۰۹/۰۲</small>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="noticeResult" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="parent-footer">
+            <p>سامانه مدیریت مدرسه | پنل والدین</p>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // تشخیص صفحه فعال در منوی کناری
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".sidebar-menu a").forEach(function (link) {
+        link.classList.remove("active");
+
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // دریافت اطلاعیه‌ها
+    const noticeList = document.getElementById("noticeList");
+    const notices = Array.from(noticeList.querySelectorAll(".notice-item"));
+
+    // شمارش دسته‌بندی اطلاعیه‌ها
+    let educational = 0;
+    let executive = 0;
+    let school = 0;
+
+    notices.forEach(function (notice) {
+        const category = notice.querySelector("span").textContent.trim();
+
+        if (category === "آموزشی") {
+            educational++;
+        } else if (category === "اجرایی") {
+            executive++;
+        } else if (category === "برنامه مدرسه") {
+            school++;
+        }
+    });
+
+    document.getElementById("totalNotices").textContent = notices.length;
+    document.getElementById("educationalNotices").textContent = educational;
+    document.getElementById("executiveNotices").textContent = executive;
+    document.getElementById("schoolNotices").textContent = school;
+
+    // فیلتر اطلاعیه‌ها
+    const filter = document.getElementById("noticeFilter");
+    const result = document.getElementById("noticeResult");
+
+    filter.addEventListener("change", function () {
+
+        const selectedCategory = filter.value;
+        let visibleCount = 0;
+
+        notices.forEach(function (notice) {
+
+            const category = notice.querySelector("span").textContent.trim();
+
+            const shouldShow =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            notice.style.display = shouldShow ? "" : "none";
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+        });
+
+        result.textContent = visibleCount + " اطلاعیه نمایش داده می‌شود.";
+    });
+
+    // باز و بسته کردن متن اطلاعیه با کلیک روی عنوان
+    notices.forEach(function (notice) {
+
+        const heading = notice.querySelector("h3");
+        const description = notice.querySelector("p");
+
+        heading.style.cursor = "pointer";
+        heading.setAttribute("tabindex", "0");
+        heading.setAttribute("role", "button");
+        heading.setAttribute("aria-expanded", "true");
+
+        function toggleDescription() {
+            const isOpen = description.hidden;
+
+            description.hidden = !isOpen;
+            heading.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        heading.addEventListener("click", toggleDescription);
+
+        heading.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggleDescription();
+            }
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>
